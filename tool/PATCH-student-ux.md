@@ -472,3 +472,13 @@ Verified by puppeteer high-DPI crop; validate.py passes.
 
 Verified by puppeteer: high-DPI tip crop, 390px options (44px min-height),
 800px pad layout (rail + grid + answered cells all rendering); validate.py passes.
+
+## Pass 31 — phone home overlap fix (same day)
+
+The count ("114 questions") was colliding with course titles on phones: a later
+cascade rule (`.rows .row{padding:14px 6px}` from the tightening pass) was overriding
+the phone row's 118px right reserve. Consolidated winning rule appended at the end of
+the stylesheet: block layout, 118px right reserve, count pinned top-right.
+
+Verified: title box right edge (211px) clears count left edge (252px) — no overlap;
+screenshot confirmed; validate.py passes.

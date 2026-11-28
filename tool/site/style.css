@@ -476,3 +476,20 @@ pre{background:var(--hl);border-radius:6px;padding:12px 16px;overflow-x:auto}pre
   .cols{grid-template-columns:minmax(0,1fr) 210px;gap:32px}
   .wrap{padding:0 26px}
 }
+/* phone/tablet home: tighter vertical rhythm, roomier touch rows */
+@media(max-width:1100px){
+  main{padding-top:14px}
+  h1.lab{margin:20px 0 10px}
+}
+@media(max-width:759px){
+  .rows .row{padding:14px 6px}
+  .row b{font-size:1em}
+  .row small{font-size:.8em}
+  .row .r{font-size:.8em}
+}
+/* phone home rows: count pinned top-right, so the title always reserves room for it
+   (must win the cascade - earlier blocks set 6px right padding) */
+@media(max-width:759px){
+  .rows .row{display:block;position:relative;padding:14px 118px 14px 6px}
+  .rows .row .r{position:absolute;top:14px;right:8px;margin:0}
+}
