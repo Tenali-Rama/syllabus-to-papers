@@ -64,7 +64,7 @@ def page(title, rel, main, rail, crumbs=None, search=False, math=False, main_att
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 {THEME_INIT_JS}<title>{html.escape(title)}</title>
 <link rel="preload" href="{rel}fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="{rel}fonts/newsreader-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{rel}fonts/atkinson-hyperlegible-next-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{rel}style.css">{kx}</head><body>
 <div class="wrap"><header class="hd">{head}{extra_hd}<button class="tg" id="tg" type="button" aria-label="Switch light or dark">{MOON}</button></header>
 <div class="sp" id="sp" hidden><i></i></div>
@@ -158,8 +158,8 @@ def main():
     kdist = os.path.join(ROOT, "tool", "node_modules", "katex", "dist")
     if not os.path.isdir(kdist):
         sys.exit("katex missing: run `npm install --prefix tool` first")
-    os.makedirs(os.path.join(OUT, "fonts"))       # Inter for the interface, Newsreader for reading surfaces
-    for pkg, faces in (("inter", ("inter",)), ("newsreader", ("newsreader",))):
+    os.makedirs(os.path.join(OUT, "fonts"))       # Inter for the interface, Atkinson Hyperlegible Next for reading surfaces
+    for pkg, faces in (("inter", ("inter",)), ("atkinson-hyperlegible-next", ("atkinson-hyperlegible-next",))):
         fdir = os.path.join(ROOT, "tool", "node_modules", "@fontsource-variable", pkg, "files")
         for face in faces:
             for style in ("normal", "italic"):

@@ -236,3 +236,25 @@ tints, Newsreader across paper + guide, validate.py passes, no JS errors.
   "#" prefix in the accent colour (# machine learning, # python).
 - Accent moved from GitHub purple to **Linear indigo**: #5e6ad2 light / #8f96f3 dark —
   softer and calmer against the GitHub neutrals in both modes, still clearly visible.
+
+## Pass 13 — Atkinson Hyperlegible Next, keyboard control, options v3 (same day)
+
+- **Reading font: Atkinson Hyperlegible Next** (34KB normal + 38KB italic — smaller than
+  Inter). Designed by the Braille Institute specifically so every letterform is
+  distinguishable; matches the "readable from distance" requirement directly. Newsreader
+  replaced after one iteration; Inter keeps the UI chrome.
+- **MCQ options v3** — separated rows with round letter badges and thin dividers between
+  options; hover tint; answered states keep the light green/red tint + inline labels.
+  Clearly distinguishable without reintroducing boxes.
+- **Keyboard control** (all pages; typing in inputs never triggers shortcuts):
+  - j / k: next / previous question (papers) or section (guides), with landing flash
+  - a b c d or 1 2 3 4: pick that option on the current question
+  - s or Enter: reveal the answer on the current written question (two-tap guard intact)
+  - t: toggle the timer; ? or Esc: help overlay listing everything
+- **Question grid numerals in monospace** — tabular digits suit the grid; zero bytes
+  (system mono stack).
+
+Verified by puppeteer at 1440px: j navigates + flashes, letter pick works, s arms then
+reveals the current written question, help overlay opens (?)/closes (Esc/click), timer
+via t, typing in the timer input doesn't trigger shortcuts, guide j/j lands with TOC
+spy active; validate.py passes; no JS errors.

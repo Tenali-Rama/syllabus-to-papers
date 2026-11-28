@@ -250,6 +250,37 @@
       lastY = y;
     }, { passive: true });
 
+    /* keyboard: j/k question navigation, letters/1-4 pick, s or Enter reveals */
+    function gotoQ(i) {
+      i = Math.max(0, Math.min(qs.length - 1, i));
+      var el = qs[i];
+      el.scrollIntoView({ behavior: glide, block: "start" });
+      el.classList.add("flash"); setTimeout(function () { el.classList.remove("flash"); }, 1000);
+    }
+    document.addEventListener("keydown", function (ev) {
+      if (ev.ctrlKey || ev.metaKey || ev.altKey) return;
+      var a = document.activeElement, typing = a && (/^(input|textarea|select)$/i.test(a.tagName) || a.isContentEditable);
+      if (typing) return;
+      var onScreen = 0;
+      qs.forEach(function (x, i) { if (x.getBoundingClientRect().top < 140) onScreen = i; });
+      if (ev.key === "j") { ev.preventDefault(); gotoQ(onScreen + 1); }
+      else if (ev.key === "k") { ev.preventDefault(); gotoQ(onScreen - 1); }
+      else {
+        var x = qs[onScreen], L = { a: 0, b: 1, c: 2, d: 3, "1": 0, "2": 1, "3": 2, "4": 3 };
+        if (L[ev.key.toLowerCase()] !== undefined && x.querySelector(".opts")) {
+          var ob = x.querySelectorAll(".opt")[L[ev.key.toLowerCase()]];
+          if (ob) { ev.preventDefault(); ob.click(); }
+        } else if (ev.key === "s" || ev.key === "Enter") {
+          if (a && /^(button|a)$/i.test(a.tagName)) return;
+          var sb2 = x.querySelector("button.show");
+          if (sb2 && !sb2.hidden) { ev.preventDefault(); sb2.click(); }
+        } else if (ev.key === "t") {
+          var tb = document.getElementById("tmb");
+          if (tb) { ev.preventDefault(); tb.click(); }
+        }
+      }
+    });
+
     draw();
   }
 
@@ -308,6 +339,23 @@
     tdraw();
   }
 
+  /* ---- keyboard help (?) ---- */
+  var kh = document.createElement("div");
+  kh.id = "khelp"; kh.hidden = true;
+  kh.innerHTML = '<div class="kpanel"><h3>Keyboard</h3><table>'
+    + '<tr><td>j / k</td><td>next / previous question or section</td></tr>'
+    + '<tr><td>a b c d / 1 2 3 4</td><td>pick an answer (papers)</td></tr>'
+    + '<tr><td>s or Enter</td><td>reveal the answer (papers)</td></tr>'
+    + '<tr><td>t</td><td>timer</td></tr>'
+    + '<tr><td>? / Esc</td><td>this help</td></tr></table>'
+    + '<p class="ks">Click anywhere or press Esc to close.</p></div>';
+  document.body.appendChild(kh);
+  document.addEventListener("keydown", function (ev) {
+    if (ev.key === "?") kh.hidden = !kh.hidden;
+    else if (ev.key === "Escape" && !kh.hidden) kh.hidden = true;
+  });
+  kh.addEventListener("click", function () { kh.hidden = true; });
+
   /* ---- study guide: contents list, its scroll spy and the reading-percentage chip ---- */
   $$(".toc [data-h]").forEach(function (a) {
     a.addEventListener("click", function (ev) {
@@ -328,6 +376,21 @@
     };
     addEventListener("scroll", tocSync, { passive: true });
     tocSync();
+    document.addEventListener("keydown", function (ev) {
+      if (ev.ctrlKey || ev.metaKey || ev.altKey) return;
+      var a = document.activeElement, typing = a && (/^(input|textarea|select)$/i.test(a.tagName) || a.isContentEditable);
+      if (typing) return;
+      var on = -1;
+      tocl.forEach(function (x, i) { var el = document.getElementById("h" + x.dataset.h); if (el && el.getBoundingClientRect().top < 140) on = i; });
+      function gotoSec(i) {
+        i = Math.max(0, Math.min(tocl.length - 1, i));
+        var el = document.getElementById("h" + tocl[i].dataset.h);
+        if (el) el.scrollIntoView({ behavior: glide, block: "start" });
+      }
+      if (ev.key === "j") { ev.preventDefault(); gotoSec(on + 1); }
+      else if (ev.key === "k") { ev.preventDefault(); gotoSec(on - 1); }
+      else if (ev.key === "t") { var tb = document.getElementById("tmb"); if (tb) { ev.preventDefault(); tb.click(); } }
+    });
   }
   var rd = document.getElementById("rd");
   if (rd) {
