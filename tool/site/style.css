@@ -161,7 +161,7 @@ h1.lab{line-height:1.5;letter-spacing:0;font-size:.88em;font-weight:600}
 .front summary::-webkit-details-marker{display:none}.front summary:hover{text-decoration-color:var(--tx)}
 .front[open]{background:var(--hl);border:1px solid var(--ln);border-radius:8px;padding:10px 16px 12px}
 .front[open] summary{margin-bottom:4px}
-main>h2{font-size:.88em;font-weight:600;color:var(--tx);margin:30px 0 4px;line-height:1.5;letter-spacing:0;padding:9px 14px;background:var(--hl);border-radius:8px}
+main>h2{font-size:.88em;font-weight:700;color:var(--pg);margin:36px 0 6px;line-height:1.5;letter-spacing:0;padding:10px 14px;background:color-mix(in srgb,var(--pg) 8%,var(--bg));border-left:3px solid var(--pg);border-radius:0 8px 8px 0;scroll-margin-top:72px}
 /* tables (instructions, formula sheets), code */
 .front table,.note table,.qx table,.ans table{display:block;max-width:100%;overflow-x:auto;border-collapse:collapse;font-size:.95em}
 .front td,.front th,.note td,.note th,.qx td,.qx th,.ans td,.ans th{padding:4px 16px 4px 0;text-align:left;vertical-align:top;border-bottom:1px solid var(--ln)}
@@ -178,7 +178,8 @@ pre{background:var(--hl);border-radius:6px;padding:12px 16px;overflow-x:auto}pre
 .note summary,.note .nx{font-family:var(--ft)}
 .note hr{border:0;border-top:1px solid var(--ln);margin:1.4em 0}.note hr:has(+h2){display:none}
 .note details{margin:.5em 0}
-.note summary{display:inline-flex;align-items:center;min-height:36px;cursor:pointer;color:var(--lk);font-weight:600}
+.note summary{display:inline-flex;align-items:center;min-height:34px;cursor:pointer;color:var(--pg);font-weight:700;font-size:.8em;letter-spacing:.07em;text-transform:uppercase;text-decoration:underline;text-underline-offset:3px;text-decoration-color:color-mix(in srgb,var(--pg) 40%,transparent)}
+.note summary:hover{text-decoration-color:var(--pg)}
 .note details[open]{background:var(--hl);border-radius:6px;padding:10px 16px}
 .note details[open] summary{margin-bottom:4px}
 /* study guide: make emphasis actually look different — the serif's italics plus a tinted chip for bold */

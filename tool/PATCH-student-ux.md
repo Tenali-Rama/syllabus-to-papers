@@ -279,3 +279,17 @@ spy active; validate.py passes; no JS errors.
 Verified by puppeteer at 1440px: gallery renders + keyboard selection + Enter opens a
 course; dark timer popover shows "59:59 left · Pause · Reset" (wrapper-visibility bug
 fixed); validate.py passes.
+
+## Pass 15 — section clarity + reveal-answer styling (same day)
+
+- **Section markers made unmissable** — paper section headings are now accent-tinted
+  chips with a solid accent left bar (Section A/B/... in the accent colour). Root cause
+  of "Section A is not marked": section h2s had no scroll-margin-top, so when scrolling
+  or jumping landed on a section, the heading slid under the frozen header and vanished.
+  All five sections verified visible at their landing positions.
+- **Guide "reveal answer" restyled** — the plain lowercase text is now a small-caps
+  accent label (REVEAL ANSWER) with an underline, matching the site's tag/label language;
+  the opened answer keeps its tinted panel.
+
+Verified by puppeteer at 1440px: section chips visible at scroll-landing, guide labels
+styled; validate.py passes.
