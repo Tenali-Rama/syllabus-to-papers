@@ -31,8 +31,9 @@ def front_matter(body):
     Only the bold "Paper 1 (Easy) · Total marks: 100 · Duration: 3 hours" line and the instructions table are
     kept. The title is dropped (the breadcrumb already names the course and paper) and so is the note explaining
     the (Mn, marks) tag, because the page shows each question's marks by the question."""
-    m = FIRST_PART.search(body, body.find("\n") + 1)
-    head, rest = (body[:m.start()], body[m.start():]) if m else ("", body)
+    body = body.lstrip("\n")                                           # the split can leave leading newlines; if the
+    m = FIRST_PART.search(body, body.find("\n") + 1)                   # scan starts on the title line, head comes
+    head, rest = (body[:m.start()], body[m.start():]) if m else ("", body)   # out empty and meta/leak into the questions
     meta = META.search(head)
     table = "\n".join(l for l in head.splitlines() if l.startswith("|"))
     rest = "\n".join(l for l in rest.splitlines()                      # drop the generator's internal (Mn, marks, Sk) note;
@@ -85,7 +86,7 @@ def instructions_md(table):
     if not items:
         items = ["Answer all questions"]
     items.append("The marks for each question are shown beside it.")
-    return "**Instructions**\n\n" + "\n".join(f"- {i}" for i in items)
+    return "\n".join(f"- {i}" for i in items)
 
 
 def parse_key(key):

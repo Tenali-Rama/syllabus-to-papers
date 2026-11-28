@@ -388,3 +388,15 @@ Verified by puppeteer at 1440px dark + light (11/37 answered, bar at ~30%).
 - Progress bar keeps its shape (8px, bouncy white knob) but the shiny pastel shimmer
   is gone: calm blue gradient (55% bg -> accent) with a blue-ringed white knob;
   shimmer keyframes removed, reduced-motion = no transition.
+
+## Pass 24 — paper top-section parsing fix (same day)
+
+Fixed the long-standing front-matter boundary bug at its root: split_frontmatter leaves
+a leading newline on the body, so FIRST_PART matched the title line itself, the head
+came out empty, and the meta line + instructions table leaked into the questions
+markdown (double "Instructions", misplaced meta). practice.front_matter now strips
+leading newlines before scanning; instructions_md no longer prints its own
+"Instructions" heading (the summary already says it).
+
+Paper top now reads: Question Paper → meta line → folded Instructions. Verified by
+screenshot; validate.py passes.
