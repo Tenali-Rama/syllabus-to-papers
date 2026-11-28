@@ -213,3 +213,19 @@ Sans/IBM Plex all removed from node_modules and the build.
 Measured after the swap: ~272KB total page weight incl. KaTeX css+fonts on a formula-
 heavy paper; fonts 48KB blocking + italic on demand. validate.py passes; light+dark
 screenshots verified.
+
+## Pass 11 — reading font research + boxless options (same day)
+
+- **Reading font: Newsreader Variable** (58KB normal, italic on demand). Research
+  process: Charter (Butterick's top screen-body-text pick) is not on fontsource; among
+  available candidates measured - Newsreader 58KB, Vollkorn 47KB, Merriweather 97KB -
+  Newsreader is the one engineered specifically for long-form reading (Production Type
+  for the Google News Initiative). Inter stays for UI chrome; Newsreader serves
+  questions, answers and study guides, preloaded alongside Inter.
+- **MCQ options: quiet rows instead of boxes** - the bordered boxes added visual
+  complexity. Options are now plain rows (letter + text, hover tint); when answered,
+  correct/your-answer get a whisper-light green/red tint plus an inline
+  check/cross label. Same information, a fraction of the visual noise.
+
+Verified by puppeteer at 1440px light+dark: boxless rows with correct/your-answer
+tints, Newsreader across paper + guide, validate.py passes, no JS errors.

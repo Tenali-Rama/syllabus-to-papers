@@ -64,6 +64,7 @@ def page(title, rel, main, rail, crumbs=None, search=False, math=False, main_att
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 {THEME_INIT_JS}<title>{html.escape(title)}</title>
 <link rel="preload" href="{rel}fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{rel}fonts/newsreader-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{rel}style.css">{kx}</head><body>
 <div class="wrap"><header class="hd">{head}{extra_hd}<button class="tg" id="tg" type="button" aria-label="Switch light or dark">{MOON}</button></header>
 <div class="sp" id="sp" hidden><i></i></div>
@@ -157,10 +158,12 @@ def main():
     kdist = os.path.join(ROOT, "tool", "node_modules", "katex", "dist")
     if not os.path.isdir(kdist):
         sys.exit("katex missing: run `npm install --prefix tool` first")
-    os.makedirs(os.path.join(OUT, "fonts"))                              # self-hosted UI font: Inter
-    fdir = os.path.join(ROOT, "tool", "node_modules", "@fontsource-variable", "inter", "files")
-    for style in ("normal", "italic"):
-        shutil.copy(os.path.join(fdir, f"inter-latin-wght-{style}.woff2"), os.path.join(OUT, "fonts"))
+    os.makedirs(os.path.join(OUT, "fonts"))       # Inter for the interface, Newsreader for reading surfaces
+    for pkg, faces in (("inter", ("inter",)), ("newsreader", ("newsreader",))):
+        fdir = os.path.join(ROOT, "tool", "node_modules", "@fontsource-variable", pkg, "files")
+        for face in faces:
+            for style in ("normal", "italic"):
+                shutil.copy(os.path.join(fdir, f"{face}-latin-wght-{style}.woff2"), os.path.join(OUT, "fonts"))
     os.makedirs(os.path.join(OUT, "katex"))
     shutil.copy(os.path.join(kdist, "katex.min.css"), os.path.join(OUT, "katex"))
     shutil.copytree(os.path.join(kdist, "fonts"), os.path.join(OUT, "katex", "fonts"))
