@@ -312,6 +312,7 @@
     function tstart(sec) { T = { left: sec, end: Date.now() + sec * 1000 }; trun(); tdraw(); tset.hidden = true; tsheet.hidden = true; }
     function tpanel() {
       var q2 = function (id) { return tsheet.querySelector(id); };
+      q2("#trunrow").hidden = !T;
       q2("#tpause").hidden = !T || !T.end;
       q2("#tresume").hidden = !T || !!T.end || T.left === 0;
       q2("#treset").hidden = !T;
@@ -355,6 +356,34 @@
     else if (ev.key === "Escape" && !kh.hidden) kh.hidden = true;
   });
   kh.addEventListener("click", function () { kh.hidden = true; });
+
+  /* ---- list pages (home, course): j/k through the rows, Enter opens the selection ---- */
+  var rowsAll = $$(".rows .row");
+  if (rowsAll.length) {
+    var sel = -1;
+    function selRow(i) {
+      rowsAll.forEach(function (r) { r.classList.remove("kbsel"); });
+      var n = rowsAll.length, step = i >= sel ? 1 : -1, j = sel;
+      for (var c = 0; c < n; c++) {                                            // land on the next visible row
+        j = (j + step + n) % n;
+        if (!rowsAll[j].hidden) break;
+      }
+      sel = j;
+      rowsAll[sel].classList.add("kbsel");
+      rowsAll[sel].scrollIntoView({ behavior: glide, block: "center" });
+    }
+    document.addEventListener("keydown", function (ev) {
+      if (ev.ctrlKey || ev.metaKey || ev.altKey) return;
+      var a = document.activeElement, typing = a && (/^(input|textarea|select)$/i.test(a.tagName) || a.isContentEditable);
+      var sug = document.getElementById("sug");
+      if (typing || (sug && !sug.hidden)) return;                              // let search + suggestions own the keys
+      if (!rowsAll.some(function (r) { return !r.hidden; })) return;
+      if (ev.key === "j" || ev.key === "ArrowDown") { ev.preventDefault(); selRow(sel < 0 ? 0 : sel + 1); }
+      else if (ev.key === "k" || ev.key === "ArrowUp") { ev.preventDefault(); selRow(sel < 0 ? 0 : sel - 1); }
+      else if (ev.key === "Enter" && sel > -1 && !rowsAll[sel].hidden) { location.href = rowsAll[sel].href; }
+    });
+    document.addEventListener("click", function () { rowsAll.forEach(function (r) { r.classList.remove("kbsel"); }); });
+  }
 
   /* ---- study guide: contents list, its scroll spy and the reading-percentage chip ---- */
   $$(".toc [data-h]").forEach(function (a) {

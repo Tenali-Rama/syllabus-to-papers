@@ -258,3 +258,24 @@ Verified by puppeteer at 1440px: j navigates + flashes, letter pick works, s arm
 reveals the current written question, help overlay opens (?)/closes (Esc/click), timer
 via t, typing in the timer input doesn't trigger shortcuts, guide j/j lands with TOC
 spy active; validate.py passes; no JS errors.
+
+## Pass 14 — home gallery, palette v3, Linear timer, list keyboard nav (same day)
+
+- **Grid font reverted** — the monospace numerals were rejected; back to the default face.
+- **Home page is now a gallery** — course cards (Notion-style grid: title, tag line,
+  question count) instead of list rows. The search/filter JS is untouched: cards are
+  still `.row` elements, so hiding/marking continues to work.
+- **Keyboard on list pages** — j/k (or arrows) walk the visible rows with a highlighted
+  selection, Enter opens the selected course/paper. Search suggestions keep priority:
+  while the suggestion dropdown is open, keys stay with search. Typing in inputs never
+  triggers shortcuts.
+- **Timer redesigned in Linear's ghost language** — borderless text buttons, accent
+  primary Start, tighter popover. Fixed: the running-state row never un-hid itself
+  (tpanel toggled the buttons but not the wrapper), which rendered an empty popover.
+- **Palette v3** — dark background is blue-tinged (#0d1522, surfaces #172233, borders
+  #2b3a52, muted #92a0b3); accent is a calm focus teal (#147d74 light / #4cc2b8 dark).
+- **Light-mode base weight bumped to 450** so Atkinson carries more presence on white.
+
+Verified by puppeteer at 1440px: gallery renders + keyboard selection + Enter opens a
+course; dark timer popover shows "59:59 left · Pause · Reset" (wrapper-visibility bug
+fixed); validate.py passes.
