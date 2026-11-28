@@ -192,9 +192,11 @@
       var label = "Questions \u00b7 " + d + "/" + qs.length + " answered";
       $$(".rail h3, .panel h3").forEach(function (h) { h.textContent = label; });
       $$(".gr [data-j]").forEach(function (b) {
-        var i = +b.dataset.j;
-        b.classList.toggle("d", done(i));
-        b.setAttribute("aria-label", "Question " + qs[i].querySelector(".nn").textContent + (done(i) ? ", answered" : ""));
+        var i = +b.dataset.j, x = qs[i], e = A.q[x.dataset.q] || {};
+        var wrong = !!(e.pick && x.dataset.mcq && e.pick !== x.dataset.ans);
+        b.classList.toggle("d", done(i) && !wrong);
+        b.classList.toggle("w", wrong);
+        b.setAttribute("aria-label", "Question " + x.querySelector(".nn").textContent + (wrong ? ", wrong" : (done(i) ? ", answered" : "")));
         b.title = b.getAttribute("aria-label");
       });
       var pct = qs.length ? d / qs.length * 100 : 0, full = d > 0 && d === qs.length;
@@ -216,7 +218,7 @@
     }
     document.addEventListener("click", function (ev) {                  // on document, not main: the desktop rail (with its
       var t = ev.target, b = t.closest(".opt"), x, jump;                // question grid) is an <aside> outside main, so clicks
-      if (b) { x = b.closest(".q"); var e = A.q[x.dataset.q] || (A.q[x.dataset.q] = {}); if (!e.pick) e.pick = b.dataset.k; draw(); }
+      if (b) { x = b.closest(".q"); var e = A.q[x.dataset.q] || (A.q[x.dataset.q] = {}); e.pick = b.dataset.k; draw(); }
       else if (t.closest(".show")) {                                          // two taps: stray clicks don't spoil the answer
         var sb = t.closest(".show");
         if (sb.dataset.arm) { delete sb.dataset.arm; sb.classList.remove("arm"); sb.textContent = "Show answer"; A.q[sb.dataset.s] = { open: 1 }; draw(); }
@@ -246,12 +248,17 @@
       }
     });
     addEventListener("scroll", sync, { passive: true });
-    var lastY = scrollY;
-    addEventListener("scroll", function () {                    // hide the floating button while scrolling down:
-      var y = scrollY;                                          // it covered option text and marks pills on phones
+    var lastY = scrollY, fabT = null;
+    function fabIdle() {                                        // reading pause: tuck the button away so it
+      if (fabT) clearTimeout(fabT);                             // never sits on option text or explanations
+      fabT = setTimeout(function () { if (scrollY > 160) fab.classList.add("hide"); }, 1800);
+    }
+    addEventListener("scroll", function () {
+      var y = scrollY;
       if (y > lastY + 4 && y > 160) fab.classList.add("hide");
       else if (y < lastY - 4 || y <= 160) fab.classList.remove("hide");
       lastY = y;
+      fabIdle();
     }, { passive: true });
 
     /* keyboard: j/k question navigation, letters/1-4 pick, s or Enter reveals */
@@ -328,6 +335,7 @@
       else if (c.closest("#tpause")) { if (T && T.end) { T.left = Math.max(0, Math.round((T.end - Date.now()) / 1000)); T.end = null; tstop(); tdraw(); tpanel(); } }
       else if (c.closest("#tresume")) { if (T && !T.end && T.left > 0) { T.end = Date.now() + T.left * 1000; trun(); tdraw(); tpanel(); } }
       else if (c.closest("#treset")) { T = null; tstop(); tdraw(); tset.hidden = true; tsheet.hidden = true; }
+      else if (c.closest("#tclose")) { tsheet.hidden = true; }
       else if (c.closest("#tmb")) {
         if (!T) { tset.hidden = !tset.hidden; if (!tset.hidden) tmin.focus(); }   // idle: type the duration in the top bar
         else { tsheet.hidden = !tsheet.hidden; if (!tsheet.hidden) tpanel(); }    // running: pause/resume/reset in the popover
@@ -360,6 +368,18 @@
     else if (ev.key === "Escape" && !kh.hidden) kh.hidden = true;
   });
   kh.addEventListener("click", function () { kh.hidden = true; });
+
+  /* one-time nudge so the shortcuts are discoverable */
+  if (M.dataset.kind === "paper" && !get("papers-kbd-tip", false)) {
+    var tip = document.createElement("div");
+    tip.className = "ktip";
+    tip.innerHTML = 'Tip: press <b>?</b> for keyboard shortcuts';
+    document.body.appendChild(tip);
+    put("papers-kbd-tip", 1);
+    setTimeout(function () { tip.classList.add("show"); }, 500);
+    setTimeout(function () { tip.classList.add("bye"); setTimeout(function () { tip.remove(); }, 600); }, 5600);
+    tip.addEventListener("click", function () { tip.remove(); });
+  }
 
   /* ---- list pages (home, course): j/k through the rows, Enter opens the selection ---- */
   var rowsAll = $$(".rows .row");

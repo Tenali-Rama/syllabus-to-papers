@@ -207,7 +207,8 @@ def main():
                      f'<span class="tset" id="tset" hidden><input id="tmin" type="text" inputmode="numeric" placeholder="Minutes, e.g. 90" aria-label="Timer minutes">'
                      f'<button type="button" id="tgo">Start</button></span>')
             tm_sheet = ('<div class="tpop" id="tsheet" hidden>'
-                        '<div class="trow" id="trunrow" hidden><span id="tstat"></span>'
+                        '<button type="button" class="tclose" id="tclose" aria-label="Close timer">\u00d7</button>'
+                            + '<div class="trow" id="trunrow" hidden><span id="tstat"></span>'
                         '<button type="button" id="tpause" hidden>Pause</button>'
                         '<button type="button" id="tresume" hidden>Resume</button>'
                         '<button type="button" id="treset" hidden>Reset</button></div>'

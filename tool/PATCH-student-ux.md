@@ -400,3 +400,24 @@ leading newlines before scanning; instructions_md no longer prints its own
 
 Paper top now reads: Question Paper → meta line → folded Instructions. Verified by
 screenshot; validate.py passes.
+
+## Pass 25 — all round-2 student issues fixed (same day)
+
+Ritika's re-review flagged 8 issues; all fixed and verified:
+1. **MCQ misclick lock-in** — answers are now changeable: picking another option
+   re-grades and the grid cell updates (blue = correct, red = wrong).
+2. **Fake-slider knob** — removed from the progress line; clean gradient fill only.
+3. **Timer popover** — has a × close button now.
+4. **Grid states** — correct answers fill blue, wrong answers fill red, written
+   answers neutral; current question keeps its tint+ring pulse. All three states
+   distinguishable at a glance.
+5. **Phone "Why" clipping** — option rows wrap (the ✓/✗ label drops below the text
+   instead of squeezing it), and answer boxes go full-width on phones.
+6. **Phone home rows** — title, tags, and count stack neatly instead of interleaving.
+7. **Tags rail counts** — sit compactly beside the tag, no 250px float.
+8. **Keyboard discoverability** — a one-time "Tip: press ? for keyboard shortcuts"
+   toast on first paper visit (stored flag, click or auto-dismiss).
+
+Verified by puppeteer at 1440px + 390px: re-pick re-grades and updates the grid,
+fab auto-hides after reading pause, timer close works, no JS errors; validate.py
+passes.
