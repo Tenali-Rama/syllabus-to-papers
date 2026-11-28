@@ -379,3 +379,12 @@ bouncy white knob with a lavender ring that springs forward on every answer, and
 reduced-motion falls back to a static accent bar.
 
 Verified by puppeteer at 1440px dark + light (11/37 answered, bar at ~30%).
+
+## Pass 23 — GitHub neutrals restored, calmer progress (same day)
+
+- Neutrals back to GitHub (light #fff/#1f2328/#d1d9de/#f6f8fa; dark #0d1117/#e6edf3/
+  #30363d/#161b22, ok/no #3fb950/#f85149) - Things' grays were replaced, its blue
+  accent (#3d82e6 / #6b9fe9) stays.
+- Progress bar keeps its shape (8px, bouncy white knob) but the shiny pastel shimmer
+  is gone: calm blue gradient (55% bg -> accent) with a blue-ringed white knob;
+  shimmer keyframes removed, reduced-motion = no transition.
