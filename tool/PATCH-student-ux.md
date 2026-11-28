@@ -441,3 +441,12 @@ no emoji, no image file. It sits tilted at the tip of the bar and slides along w
 the bouncy fill animation.
 
 Verified by puppeteer at 1440px light + dark; validate.py passes.
+
+## Pass 28 — smiley face on the progress tip (same day)
+
+The tip character is now a tiny face: accent-blue circle with two eye dots and a
+smile arc painted via radial-gradients (no mask quirks; pure background layers).
+It rides the tip of the bar and springs along with each answer. Reduced-motion
+keeps it static.
+
+Verified by puppeteer zoom crops, light + dark; validate.py passes.
