@@ -555,3 +555,11 @@ horizontally (the pill strip never got to scroll). Fixed: aside stretches, is ca
 at 100%, and the section/strip chain gets min-width:0. The strip now scrolls inside
 the viewport at 800/834/768px portrait. (Remaining "overflowing elements" are hidden
 KaTeX screen-reader markup and the strip's own scrollable edge - intentional.)
+
+## Pass 36 — sticky pill strip specificity fix (same day)
+
+The fixed-bar rule for the ≤1100px guide strip was being beaten by the pill rule's
+`position:static` (`aside.rail` = higher specificity), so the strip scrolled away with
+the page — the "not visible at all when scrolling" report. The fixed rule now matches
+`>aside.rail` (equal specificity, later in file = wins). Verified: strip pinned at
+y70 under the header at deep scroll on tablet portrait and phone.
