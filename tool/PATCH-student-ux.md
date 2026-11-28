@@ -194,3 +194,22 @@ screenshots clean; validate.py passes; no JS errors.
 
 Verified by puppeteer: ~230KB total page weight, fonts 56KB, light+dark screenshots
 clean; validate.py passes.
+
+## Pass 10 — font research + decision: Inter (same day)
+
+Jost (Futura revival) was rejected in use. Researched by measuring the latin variable
+woff2 payloads of the realistic candidates on this exact site:
+- Inter 96KB (48 normal + 52 italic) - designed for on-screen long reading, tall
+  x-height (readable from distance), the de-facto standard for UI/docs sites, native
+  fit with the GitHub aesthetic
+- IBM Plex Sans 96KB - warm humanist, but busier at small sizes
+- Public Sans 55KB - smallest, but flatter and less crisp
+- Jost 57KB - geometric Futura clone, rejected by the reader
+
+Decision: **Inter Variable, one family** (normal preloaded; italic fetched on demand,
+only pages that actually use italics pay for it). Lora/Jost/Source Serif 4/Public
+Sans/IBM Plex all removed from node_modules and the build.
+
+Measured after the swap: ~272KB total page weight incl. KaTeX css+fonts on a formula-
+heavy paper; fonts 48KB blocking + italic on demand. validate.py passes; light+dark
+screenshots verified.
