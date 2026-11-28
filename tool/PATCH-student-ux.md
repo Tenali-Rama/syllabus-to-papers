@@ -459,3 +459,16 @@ accent-coloured Feather send glyph via CSS mask, tilted at the tip, sliding with
 bouncy fill.
 
 Verified by puppeteer high-DPI crop; validate.py passes.
+
+## Pass 30 — plane presentation + touch targets + tablet band (same day)
+
+- **Progress tip presented properly** — plane mask padded (viewBox -3 -3 30 30, no
+  glyph clipping), sized 20px, offset clear of the bar's rounded cap, drop shadow
+  strengthened. High-DPI crop verified.
+- **Touch targets** — grid cells 44px (46px in the sheet), options min-height 44px
+  on phones (recommended minimum for touch).
+- **Tablet band (760-1100px, iPad/Xiaomi Pad class)** — rail slimmed to 210px,
+  gutter 32px, wrap padding 26px.
+
+Verified by puppeteer: high-DPI tip crop, 390px options (44px min-height),
+800px pad layout (rail + grid + answered cells all rendering); validate.py passes.
