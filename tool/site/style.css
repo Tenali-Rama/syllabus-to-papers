@@ -82,7 +82,9 @@ h1{font-size:1.75em;line-height:1.2;margin:0 0 4px;font-weight:700;letter-spacin
 .gr button{height:40px;font-size:.82em;font-weight:650;display:flex;align-items:center;justify-content:center;border:1px solid var(--ln);border-radius:6px;font-variant-numeric:tabular-nums;transition:background .18s ease,color .18s ease,border-color .18s ease,transform .18s ease}
 .gr button:not(.d):hover{background:var(--hl)}.gr .d:hover{opacity:.85}
 .gr .d{background:var(--pg);color:#fff;border-color:var(--pg);animation:gr-pop .25s ease}
-.gr .c{outline:2px solid var(--lk);outline-offset:2px;font-weight:700;animation:gr-ring .5s ease}
+.gr .c{border-color:var(--pg);background:color-mix(in srgb,var(--pg) 12%,var(--bg));color:var(--pg);font-weight:700;animation:gr-pulse .5s ease}
+.gr .d.c{background:var(--pg);color:#fff;border-color:var(--pg)}
+@keyframes gr-pulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--pg) 50%,transparent);transform:scale(.9)}55%{box-shadow:0 0 0 7px color-mix(in srgb,var(--pg) 0%,transparent);transform:scale(1)}100%{box-shadow:0 0 0 0 transparent}}
 @keyframes gr-pop{50%{transform:scale(.86)}}
 @keyframes gr-ring{0%{outline-color:transparent;outline-offset:6px}}
 /* mobile sheet: cells fade in with a small per-cell delay */
@@ -211,13 +213,8 @@ pre{background:var(--hl);border-radius:6px;padding:12px 16px;overflow-x:auto}pre
 .rd{display:inline-flex;align-items:center;min-height:38px;padding:0 10px;border:1px solid var(--ln);border-radius:99px;color:var(--sub);font-size:.85em;font-weight:600;font-variant-numeric:tabular-nums;flex:none}
 /* progress line pinned under the frozen header: scroll % on guides, answered % on papers.
    Cozy edition: inset track, gradient fill, milestone dots that light up, knob at the tip */
-.sp{position:fixed;top:56px;left:0;right:0;height:16px;z-index:9;pointer-events:none;display:flex;align-items:center;padding:0 18px}
-.sp .track{position:relative;flex:1;height:6px;border-radius:99px;background:color-mix(in srgb,var(--ln) 55%,var(--bg));box-shadow:inset 0 1px 2px rgba(0,0,0,.07)}
-.sp i{position:relative;display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,color-mix(in srgb,var(--pg) 40%,var(--bg)),var(--pg));transition:width .35s ease}
-.sp i::after{content:"";position:absolute;right:-5px;top:50%;transform:translateY(-50%);width:12px;height:12px;border-radius:50%;background:var(--pg);box-shadow:0 0 8px color-mix(in srgb,var(--pg) 55%,transparent),0 1px 3px rgba(0,0,0,.2)}
-.sp .dot{position:absolute;top:50%;transform:translate(-50%,-50%);width:8px;height:8px;border-radius:50%;background:var(--bg);border:1.5px solid var(--ln);transition:background .3s ease,border-color .3s ease,box-shadow .3s ease}
-.sp .dot.lit{background:var(--pg);border-color:var(--pg);box-shadow:0 0 6px color-mix(in srgb,var(--pg) 50%,transparent)}
-.sp.full .track{box-shadow:inset 0 1px 2px rgba(0,0,0,.07),0 0 10px color-mix(in srgb,var(--pg) 35%,transparent)}
+.sp{position:fixed;top:56px;left:0;right:0;height:3px;z-index:9;pointer-events:none}
+.sp i{display:block;height:100%;width:0;background:var(--pg);transition:width .3s ease}
 
 /* ---- PATCH-student-ux: exam timer, guarded reveal, tablet fixes ---- */
 /* exam timer chip in the header */
@@ -271,7 +268,9 @@ pre{background:var(--hl);border-radius:6px;padding:12px 16px;overflow-x:auto}pre
 .gr button{height:40px;font-size:.82em;font-weight:650;display:flex;align-items:center;justify-content:center;border:1px solid var(--ln);border-radius:6px;font-variant-numeric:tabular-nums;transition:background .18s ease,color .18s ease,border-color .18s ease,transform .18s ease}
 .gr button:not(.d):hover{background:var(--hl)}.gr .d:hover{opacity:.85}
 .gr .d{background:var(--pg);color:#fff;border-color:var(--pg);animation:gr-pop .25s ease}
-.gr .c{outline:2px solid var(--lk);outline-offset:2px;font-weight:700;animation:gr-ring .5s ease}
+.gr .c{border-color:var(--pg);background:color-mix(in srgb,var(--pg) 12%,var(--bg));color:var(--pg);font-weight:700;animation:gr-pulse .5s ease}
+.gr .d.c{background:var(--pg);color:#fff;border-color:var(--pg)}
+@keyframes gr-pulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--pg) 50%,transparent);transform:scale(.9)}55%{box-shadow:0 0 0 7px color-mix(in srgb,var(--pg) 0%,transparent);transform:scale(1)}100%{box-shadow:0 0 0 0 transparent}}
 @keyframes gr-pop{50%{transform:scale(.86)}}
 @keyframes gr-ring{0%{outline-color:transparent;outline-offset:6px}}
 /* mobile sheet: cells fade in with a small per-cell delay */
@@ -400,13 +399,8 @@ pre{background:var(--hl);border-radius:6px;padding:12px 16px;overflow-x:auto}pre
 .rd{display:inline-flex;align-items:center;min-height:38px;padding:0 10px;border:1px solid var(--ln);border-radius:99px;color:var(--sub);font-size:.85em;font-weight:600;font-variant-numeric:tabular-nums;flex:none}
 /* progress line pinned under the frozen header: scroll % on guides, answered % on papers.
    Cozy edition: inset track, gradient fill, milestone dots that light up, knob at the tip */
-.sp{position:fixed;top:56px;left:0;right:0;height:16px;z-index:9;pointer-events:none;display:flex;align-items:center;padding:0 18px}
-.sp .track{position:relative;flex:1;height:6px;border-radius:99px;background:color-mix(in srgb,var(--ln) 55%,var(--bg));box-shadow:inset 0 1px 2px rgba(0,0,0,.07)}
-.sp i{position:relative;display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,color-mix(in srgb,var(--pg) 40%,var(--bg)),var(--pg));transition:width .35s ease}
-.sp i::after{content:"";position:absolute;right:-5px;top:50%;transform:translateY(-50%);width:12px;height:12px;border-radius:50%;background:var(--pg);box-shadow:0 0 8px color-mix(in srgb,var(--pg) 55%,transparent),0 1px 3px rgba(0,0,0,.2)}
-.sp .dot{position:absolute;top:50%;transform:translate(-50%,-50%);width:8px;height:8px;border-radius:50%;background:var(--bg);border:1.5px solid var(--ln);transition:background .3s ease,border-color .3s ease,box-shadow .3s ease}
-.sp .dot.lit{background:var(--pg);border-color:var(--pg);box-shadow:0 0 6px color-mix(in srgb,var(--pg) 50%,transparent)}
-.sp.full .track{box-shadow:inset 0 1px 2px rgba(0,0,0,.07),0 0 10px color-mix(in srgb,var(--pg) 35%,transparent)}
+.sp{position:fixed;top:56px;left:0;right:0;height:3px;z-index:9;pointer-events:none}
+.sp i{display:block;height:100%;width:0;background:var(--pg);transition:width .3s ease}
 
 /* ---- PATCH-student-ux: exam timer, guarded reveal, tablet fixes ---- */
 /* exam timer chip in the header */

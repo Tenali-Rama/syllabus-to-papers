@@ -204,7 +204,6 @@
         sp.hidden = false;
         sp.querySelector("i").style.width = pct + "%";
         sp.classList.toggle("full", full);
-        $$(".sp .dot").forEach(function (d2, di) { d2.classList.toggle("lit", pct >= (di + 1) * 25); });
       }
       fab.querySelector("span").textContent = d + "/" + qs.length;
       fab.querySelector(".rf").setAttribute("stroke-dasharray", pct + " 100");
@@ -437,7 +436,6 @@
         sp.hidden = false;
         sp.querySelector("i").style.width = f * 100 + "%";
         sp.classList.toggle("full", f >= 1);
-        $$(".sp .dot").forEach(function (d2, di) { d2.classList.toggle("lit", f * 100 >= (di + 1) * 25); });
       }
     };
     addEventListener("scroll", rdSync, { passive: true });

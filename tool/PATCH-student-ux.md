@@ -343,3 +343,17 @@ Full palette re-skin to Things 3's design language:
   "checked todo" moment; current cell keeps its outline
 
 Verified by puppeteer at 1440px light + dark; validate.py passes.
+
+## Pass 20 — grid pulse + minimal hairline progress (same day)
+
+- **Grid "current question" state rebuilt** — the old outline-ring animation was
+  invisible in practice. Now the current cell tints accent-blue with an accent border
+  and plays a scale + expanding-ring pulse on arrival; if the cell is also answered,
+  the Things-blue fill stays on top. Reduced-motion keeps it static.
+- **Progress line simplified** — dots + knob + gradient retired (gimmicky); it's now a
+  flush 3px accent hairline directly under the header. Answered % on papers, scroll %
+  on guides, nothing else.
+
+Verified by puppeteer at 1440px light + dark: mid-pulse capture shows the expanding
+ring; answered cells keep the blue fill; hairline fills with answers; validate.py
+passes.

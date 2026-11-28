@@ -67,7 +67,7 @@ def page(title, rel, main, rail, crumbs=None, search=False, math=False, main_att
 <link rel="preload" href="{rel}fonts/atkinson-hyperlegible-next-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{rel}style.css">{kx}</head><body>
 <div class="wrap"><header class="hd">{head}{extra_hd}<button class="tg" id="tg" type="button" aria-label="Switch light or dark">{MOON}</button></header>
-<div class="sp" id="sp" hidden><div class="track"><i></i><span class="dot" style="left:25%"></span><span class="dot" style="left:50%"></span><span class="dot" style="left:75%"></span></div></div>
+<div class="sp" id="sp" hidden><i></i></div>
 <div class="cols"><main{main_attrs}>{main}</main><aside class="rail">{rail}</aside></div></div>
 <script src="{rel}practice.js" defer></script></body></html>"""
 
