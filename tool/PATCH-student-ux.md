@@ -450,3 +450,12 @@ It rides the tip of the bar and springs along with each answer. Reduced-motion
 keeps it static.
 
 Verified by puppeteer zoom crops, light + dark; validate.py passes.
+
+## Pass 29 — cleanup (same day)
+
+Removed a stale duplicate smiley rule that had survived an earlier pass and was
+overriding the paper-plane tip (cascade order). The plane now renders correctly:
+accent-coloured Feather send glyph via CSS mask, tilted at the tip, sliding with the
+bouncy fill.
+
+Verified by puppeteer high-DPI crop; validate.py passes.
