@@ -189,7 +189,7 @@ pre{background:var(--hl);border-radius:6px;padding:12px 16px;overflow-x:auto}pre
 .note details[open]{background:var(--hl);border-radius:6px;padding:10px 16px}
 .note details[open] summary{margin-bottom:4px}
 /* study guide: make emphasis actually look different — the serif's italics plus a tinted chip for bold */
-.note strong{font-weight:700;background:var(--hl);padding:1px 5px;border-radius:5px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.note strong{font-weight:700;background:color-mix(in srgb,var(--pg) 13%,var(--bg));padding:1px 6px;border-radius:5px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .note em{font-weight:520}
 
 /* ---- pass 6: reading surface, TOC, grid, timer-in-bar, reading % ---- */
@@ -384,7 +384,7 @@ pre{background:var(--hl);border-radius:6px;padding:12px 16px;overflow-x:auto}pre
 .note details[open]{background:var(--hl);border-radius:6px;padding:10px 16px}
 .note details[open] summary{margin-bottom:4px}
 /* study guide: make emphasis actually look different — the serif's italics plus a tinted chip for bold */
-.note strong{font-weight:700;background:var(--hl);padding:1px 5px;border-radius:5px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.note strong{font-weight:700;background:color-mix(in srgb,var(--pg) 13%,var(--bg));padding:1px 6px;border-radius:5px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .note em{font-weight:520}
 
 /* ---- pass 6: reading surface, TOC, grid, timer-in-bar, reading % ---- */
@@ -493,3 +493,15 @@ pre{background:var(--hl);border-radius:6px;padding:12px 16px;overflow-x:auto}pre
   .rows .row{display:block;position:relative;padding:14px 118px 14px 6px}
   .rows .row .r{position:absolute;top:14px;right:8px;margin:0}
 }
+
+/* guides <=1100px: the TOC rail becomes a horizontal pill strip above the content */
+@media(max-width:1100px){
+  .cols:has(main[data-kind="study"]){display:flex;flex-direction:column}
+  .cols:has(main[data-kind="study"])>aside.rail{display:block;order:-1;position:static;padding:10px 0 0}
+  .cols:has(main[data-kind="study"]) .rail section{margin:0}
+  .cols:has(main[data-kind="study"]) .rail h3{margin:0 0 8px;font-size:.82em}
+  .cols:has(main[data-kind="study"]) .toc{display:flex;flex-direction:row;flex-wrap:nowrap;overflow-x:auto;gap:6px;padding-bottom:6px;scrollbar-width:thin}
+  .cols:has(main[data-kind="study"]) .toc a{white-space:nowrap;flex:none;border:1px solid var(--ln);border-radius:99px;padding:5px 12px;margin:0}
+  .cols:has(main[data-kind="study"]) .toc a.on{border-color:var(--pg)}
+}
+.sp:not(.started) i::after{display:none}

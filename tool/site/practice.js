@@ -205,6 +205,7 @@
       if (sp) {
         sp.hidden = false;
         sp.querySelector("i").style.width = pct + "%";
+        sp.classList.toggle("started", pct > 0);
         sp.classList.toggle("full", full);
       }
       fab.querySelector("span").textContent = d + "/" + qs.length;
@@ -310,12 +311,35 @@
       put(TK, T);
     }
     function tstop() { if (iv) { clearInterval(iv); iv = null; } }
+    function tAlarm() {                                         // double chime + spoken notice, no assets needed
+      try {
+        var ac = new (window.AudioContext || window.webkitAudioContext)();
+        var beep = function (at, f) {
+          var o = ac.createOscillator(), g = ac.createGain();
+          o.type = "sine"; o.frequency.value = f;
+          o.connect(g); g.connect(ac.destination);
+          g.gain.setValueAtTime(0.001, at);
+          g.gain.exponentialRampToValueAtTime(0.25, at + 0.03);
+          g.gain.exponentialRampToValueAtTime(0.001, at + 0.45);
+          o.start(at); o.stop(at + 0.5);
+        };
+        var now = ac.currentTime + 0.05;
+        [0, 0.65, 1.3].forEach(function (d) { beep(now + d, 880); beep(now + d + 0.28, 1174); });
+      } catch (e) {}
+      try {
+        if (window.speechSynthesis) {
+          var u = new SpeechSynthesisUtterance("Time's up! Time's up!");
+          u.rate = 1; u.volume = 1;
+          speechSynthesis.speak(u);
+        }
+      } catch (e) {}
+    }
     function trun() {
       tstop();
       iv = setInterval(function () {
         if (T && T.end) {
           T.left = Math.max(0, Math.round((T.end - Date.now()) / 1000));
-          if (T.left === 0) T.end = null;
+          if (T.left === 0) { T.end = null; if (!T.rang) { T.rang = 1; tAlarm(); } }
           tdraw();
         }
       }, 500);
@@ -455,6 +479,7 @@
       if (sp) {
         sp.hidden = false;
         sp.querySelector("i").style.width = f * 100 + "%";
+        sp.classList.toggle("started", f > 0);
         sp.classList.toggle("full", f >= 1);
       }
     };

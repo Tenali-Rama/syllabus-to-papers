@@ -492,3 +492,20 @@ screenshot confirmed; validate.py passes.
 
 Verified: TOC hover decoration none + tinted highlight; plane fully visible at the tip
 during scroll; validate.py passes.
+
+## Pass 33 — time's-up alarm, visible emphasis, tablet/phone TOC strip (same day)
+
+- **Time's-up alarm** — when the timer expires: a double high-low chime plays three
+  times (Web Audio oscillators, no assets) and the browser speaks
+  "Time's up! Time's up!" via speechSynthesis. Chip shows "Time is up".
+  Verified: forced 1.5s expiry → chip flips to "Time is up", no JS errors.
+- **Guide emphasis actually visible** — strong chips were grey-on-grey (invisible in
+  both modes); now accent-tinted (13% Things blue) in light and dark.
+- **"In this guide" redesigned for <=1100px** — instead of the awkward rail, guides
+  get a horizontal pill strip above the content: numbered scroll-spy pills,
+  horizontally scrollable, active pill accent-bordered. Works on tablet portrait,
+  tablet landscape, and phone.
+- **Plane hidden at 0%** — the tip character no longer pokes out at the left edge of
+  an untouched bar; appears with the first answer / first scroll.
+
+Verified by puppeteer at 1440/800/390px; validate.py passes.
