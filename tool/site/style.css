@@ -4,14 +4,14 @@
 @font-face{font-family:"Source Sans 3 Variable";font-style:italic;font-weight:200 900;font-display:swap;src:url(fonts/source-sans-3-latin-wght-italic.woff2) format("woff2-variations"),url(fonts/source-sans-3-latin-wght-italic.woff2) format("woff2")}
 @font-face{font-family:"Source Serif 4 Variable";font-style:normal;font-weight:200 900;font-display:swap;src:url(fonts/source-serif-4-latin-wght-normal.woff2) format("woff2-variations"),url(fonts/source-serif-4-latin-wght-normal.woff2) format("woff2")}
 @font-face{font-family:"Source Serif 4 Variable";font-style:italic;font-weight:200 900;font-display:swap;src:url(fonts/source-serif-4-latin-wght-italic.woff2) format("woff2-variations"),url(fonts/source-serif-4-latin-wght-italic.woff2) format("woff2")}
-@font-face{font-family:"Literata Variable";font-style:normal;font-weight:200 900;font-display:swap;src:url(fonts/literata-latin-wght-normal.woff2) format("woff2-variations"),url(fonts/literata-latin-wght-normal.woff2) format("woff2")}
-@font-face{font-family:"Literata Variable";font-style:italic;font-weight:200 900;font-display:swap;src:url(fonts/literata-latin-wght-italic.woff2) format("woff2-variations"),url(fonts/literata-latin-wght-italic.woff2) format("woff2")}
+@font-face{font-family:"Lora Variable";font-style:normal;font-weight:400 700;font-display:swap;src:url(fonts/lora-latin-wght-normal.woff2) format("woff2-variations"),url(fonts/lora-latin-wght-normal.woff2) format("woff2")}
+@font-face{font-family:"Lora Variable";font-style:italic;font-weight:400 700;font-display:swap;src:url(fonts/lora-latin-wght-italic.woff2) format("woff2-variations"),url(fonts/lora-latin-wght-italic.woff2) format("woff2")}
 
 /* Papers. The stylesheet of the prototype (Papers – prototype v8.html) carried over as is, followed by the few rules
    real papers and study guides need (marked "real content"). Where the prototype uses <button>, rows, tag pills and
    breadcrumbs are links here, so those selectors read "a, button". */
 
-:root{--bg:#fff;--tx:#1b1f23;--sub:#5f6770;--ln:#dfe2e6;--lk:#1b1f23;--ok:#1a7f37;--no:#c62828;--hl:#f3f5f6;--pg:#2f6f73;--okbg:#f1f8f3;--ft:"Source Sans 3 Variable",system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;--fs:"Source Serif 4 Variable",Charter,"Iowan Old Style",Georgia,serif;--fs2:"Literata Variable",Charter,"Iowan Old Style",Georgia,serif;color-scheme:light}
+:root{--bg:#fff;--tx:#1b1f23;--sub:#5f6770;--ln:#dfe2e6;--lk:#1b1f23;--ok:#1a7f37;--no:#c62828;--hl:#f3f5f6;--pg:#2f6f73;--okbg:#f1f8f3;--ft:"Source Sans 3 Variable",system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;--fs:"Source Serif 4 Variable",Charter,"Iowan Old Style",Georgia,serif;--fs2:"Lora Variable",Charter,"Iowan Old Style",Georgia,serif;color-scheme:light}
 html[data-mode=dark]{--bg:#16181a;--tx:#e6e8ea;--sub:#9aa1a8;--ln:#2f3336;--lk:#e6e8ea;--ok:#5ec27d;--no:#ff8a80;--hl:#1e2124;--pg:#6cc3c8;--okbg:#18261d;color-scheme:dark}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--tx);font:17px/1.55 var(--ft);padding-bottom:56px}
@@ -25,10 +25,11 @@ svg{display:block}
 /* brand + breadcrumbs */
 .wm{display:flex;align-items:center;gap:8px;font-weight:700;font-size:1.1em;letter-spacing:-.01em;flex:none;color:var(--tx)}
 .cr{display:none;align-items:center;font-size:.92em;min-width:0;white-space:nowrap;overflow:hidden}
+/* breadcrumbs: quiet trail, the current page carries the single accent colour */
 .cr a,.cr button{display:inline-flex;align-items:center;min-height:44px;color:var(--sub)}.cr a:hover,.cr button:hover{color:var(--tx)}
-.cr .wm{color:var(--tx);font-size:1em}
+.cr .wm{color:var(--sub);font-size:1em}
 .cr i{font-style:normal;margin:0 10px;color:var(--ln);font-size:1.2em}
-.cr [aria-current]{font-weight:600;overflow:hidden;text-overflow:ellipsis}
+.cr [aria-current]{color:var(--pg);font-weight:600;overflow:hidden;text-overflow:ellipsis}
 .bk{display:flex;align-items:center;gap:8px;min-height:44px;color:var(--tx);font-weight:600}
 .bk svg{width:18px;height:18px;flex:none}
 .bk{min-width:0}.bk span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}   /* one line like the prototype, however long the course title */
@@ -101,8 +102,9 @@ h1{font-size:1.75em;line-height:1.2;margin:0 0 4px;font-weight:700;letter-spacin
 .scrim{position:absolute;inset:0;background:rgba(0,0,0,.4)}
 .panel{position:relative;width:100%;max-height:70vh;overflow:auto;background:var(--bg);border-radius:16px 16px 0 0;padding:20px 20px calc(24px + env(safe-area-inset-bottom,0px))}
 .panel .gr{grid-template-columns:repeat(auto-fill,minmax(44px,1fr))}.panel .gr button{height:44px}
-/* questions: soft cards, so sections and questions separate by space and surface, not a wall of dividers */
-.q{padding:16px 16px 18px;margin:14px 0;border:1px solid var(--ln);border-radius:12px;scroll-margin-top:84px}
+/* questions: hairline dividers and space, like the original — no boxes */
+.q{padding:20px 0;border-bottom:1px solid var(--ln);scroll-margin-top:72px}
+.q:first-of-type{border-top:1px solid var(--ln)}
 .q.flash{animation:q-flash 1s ease}
 @keyframes q-flash{0%,55%{background:var(--hl)}}
 .qt{display:grid;grid-template-columns:auto 1fr auto;gap:0 12px;align-items:baseline;margin:0 0 10px}
@@ -116,19 +118,18 @@ h1{font-size:1.75em;line-height:1.2;margin:0 0 4px;font-weight:700;letter-spacin
 .ans{margin-top:12px;padding:12px 16px;background:var(--okbg);border:1px solid var(--ln);border-left:4px solid var(--ok);border-radius:4px 8px 8px 4px;max-width:62ch;font-family:var(--fs2)}
 .ans .al{display:block;font-size:.8em;font-weight:700;color:var(--ok);margin-bottom:2px}
 .ans p{margin:0}
-.show{display:inline-flex;align-items:center;gap:7px;min-height:38px;padding:6px 14px;border:1px solid var(--ln);border-radius:8px;font-weight:600;font-size:.92em;color:var(--tx);background:var(--bg)}
-.show svg{color:var(--sub);flex:none}
-.show:hover{border-color:var(--lk);background:var(--hl)}
-.rs{display:inline-flex;align-items:center;gap:7px;min-height:38px;padding:6px 14px;border:1px solid var(--ln);border-radius:8px;font-weight:600;font-size:.92em;color:var(--no);background:var(--bg);margin-top:10px}
-.rs svg{flex:none;opacity:.75}
-.rs:hover{border-color:var(--no);background:var(--hl)}
+.show{min-height:44px;font-weight:600;text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--ln)}
+.show:hover{text-decoration-color:var(--tx)}
+.rs{color:var(--sub);font-size:.88em;min-height:44px;margin-top:8px}
+.rs:hover{color:var(--tx);text-decoration:underline}
 .note h1+p{margin-top:1.4em}   /* real guides open with a lead paragraph; the prototype's opens with a heading */
 .note p{margin:.7em 0}.note ul{padding-left:1.2em}.note li{margin:.4em 0}
 .f{background:var(--hl);padding:12px 16px;margin:1em 0;border-radius:6px;overflow-x:auto;white-space:nowrap;font-family:Georgia,serif;font-style:italic}
 .def{border-left:3px solid var(--ln);padding-left:16px;margin:1.1em 0}.def b{display:block}
 .tip{background:var(--hl);border-radius:6px;padding:12px 16px;margin:1.4em 0}
-.nx{display:flex;justify-content:space-between;width:100%;margin-top:2em;padding:14px 16px;background:var(--tx);color:var(--bg);border-radius:6px;font-weight:600}
-.nx:hover{opacity:.9}
+.nx{display:inline-flex;align-items:center;gap:10px;margin-top:2em;padding:9px 14px;border:1px solid var(--ln);border-radius:8px;font-weight:600;font-size:.95em;color:var(--tx);background:var(--bg)}
+.nx:hover{border-color:var(--lk);background:var(--hl)}
+.nx span:last-child{color:var(--sub)}
 .toc a,.toc button{display:block;padding:5px 0;line-height:1.35;color:var(--lk)}.toc a:hover,.toc button:hover{text-decoration:underline}
 
 /* ---- static pages: rows, tags, crumbs and the contents list are links ---- */
@@ -185,11 +186,9 @@ pre{background:var(--hl);border-radius:6px;padding:12px 16px;overflow-x:auto}pre
 .toc a:hover,.toc button:hover{background:var(--hl);color:var(--tx)}
 .toc .on{background:var(--hl);color:var(--tx)}
 .toc .on::before{color:var(--lk)}
-/* question grid: rounder, calmer cells */
-.gr{gap:7px}
-.gr button{height:40px;border-radius:9px}
-.panel{border:1px solid var(--ln);border-bottom:0}
-.pb{height:8px}
+/* question grid: back to the original calm cells */
+.gr{gap:8px}
+.gr button{height:40px;border-radius:6px}
 /* timer duration typed directly in the frozen top bar */
 .tset{display:inline-flex;align-items:center;gap:6px;flex:none}
 .hd>.cr,.hd>.bk{flex:1 1 0;min-width:0}
@@ -198,6 +197,9 @@ pre{background:var(--hl);border-radius:6px;padding:12px 16px;overflow-x:auto}pre
 .tset button{min-height:36px;padding:4px 12px;border:1px solid var(--tx);border-radius:8px;background:var(--tx);color:var(--bg);font-weight:600;font-size:.9em}
 /* study-guide reading progress in the top bar */
 .rd{display:inline-flex;align-items:center;min-height:38px;padding:0 10px;border:1px solid var(--ln);border-radius:99px;color:var(--sub);font-size:.85em;font-weight:600;font-variant-numeric:tabular-nums;flex:none}
+/* thin progress line pinned under the frozen header: scroll % on guides, answered % on papers */
+.sp{position:fixed;top:56px;left:0;right:0;height:3px;z-index:9;pointer-events:none}
+.sp i{display:block;height:100%;width:0;background:var(--pg);transition:width .3s ease}
 
 /* ---- PATCH-student-ux: exam timer, guarded reveal, tablet fixes ---- */
 /* exam timer chip in the header */
@@ -217,11 +219,8 @@ pre{background:var(--hl);border-radius:6px;padding:12px 16px;overflow-x:auto}pre
 .trow #tgo{background:var(--tx);color:var(--bg);border-color:var(--tx)}
 .trow #tgo:hover{opacity:.9;background:var(--tx)}
 .trow #tstat{flex:1;color:var(--sub);font-variant-numeric:tabular-nums;font-size:.95em;min-width:0}
-/* armed guards: solid confirm state, no second looks needed */
-.show.arm{background:var(--tx);border-color:var(--tx);color:var(--bg)}
-.show.arm svg{color:inherit}
-.rs.arm{background:var(--no);border-color:var(--no);color:var(--bg)}
-.rs.arm svg{opacity:1}
+/* armed guards: the label itself changes; a quiet colour hint, no boxes */
+.show.arm,.rs.arm{color:var(--no);text-decoration-color:var(--no)}
 /* phone density: shorter title block, tighter questions and option rows */
 @media(max-width:759px){
   main h1{font-size:1.28em;margin-bottom:2px}

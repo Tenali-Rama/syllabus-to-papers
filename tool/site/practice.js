@@ -199,6 +199,8 @@
       });
       var pct = qs.length ? d / qs.length * 100 : 0, full = d > 0 && d === qs.length;
       $$(".pb").forEach(function (b) { b.setAttribute("aria-valuenow", d); b.classList.toggle("full", full); b.querySelector("i").style.width = pct + "%"; });
+      var sp = document.getElementById("sp");                              // the thin line under the header
+      if (sp) { sp.hidden = false; sp.querySelector("i").style.width = pct + "%"; }
       fab.querySelector("span").textContent = d + "/" + qs.length;
       fab.querySelector(".rf").setAttribute("stroke-dasharray", pct + " 100");
       fab.classList.toggle("full", full);
@@ -216,19 +218,19 @@
         if (sb.dataset.arm) { delete sb.dataset.arm; A.q[sb.dataset.s] = { open: 1 }; draw(); }
         else {
           sb.dataset.arm = 1; sb.classList.add("arm");
-          sb.querySelector(".lb").textContent = "Tap again to reveal";
+          sb.textContent = "Tap again to reveal the answer";
           setTimeout(function () {                                            // disarm if the second tap never comes
-            if (sb.dataset.arm) { delete sb.dataset.arm; sb.classList.remove("arm"); sb.querySelector(".lb").textContent = "Show answer"; }
+            if (sb.dataset.arm) { delete sb.dataset.arm; sb.classList.remove("arm"); sb.textContent = "Show answer"; }
           }, 3500);
         }
       }
       else if (t.closest(".rs")) {                                            // two taps: a stray click must not wipe answers
         var rb = t.closest(".rs");
-        if (rb.dataset.arm) { delete rb.dataset.arm; A.q = {}; draw(); }
+        if (rb.dataset.arm) { delete rb.dataset.arm; rb.textContent = "Reset this paper"; A.q = {}; draw(); }
         else {
-          rb.dataset.arm = 1; rb.classList.add("arm");
-          rb.querySelector(".lb").textContent = "Tap again to erase all answers";
-          setTimeout(function () { if (rb.dataset.arm) { delete rb.dataset.arm; rb.classList.remove("arm"); rb.querySelector(".lb").textContent = "Reset this paper"; } }, 3500);
+          rb.dataset.arm = 1;
+          rb.textContent = "Tap again to erase all answers";
+          setTimeout(function () { if (rb.dataset.arm) { delete rb.dataset.arm; rb.textContent = "Reset this paper"; } }, 3500);
         }
       }
       else if (t.closest(".fab")) { sheet.hidden = false; }
@@ -331,7 +333,10 @@
   if (rd) {
     var rdSync = function () {
       var max = document.documentElement.scrollHeight - innerHeight;
-      rd.textContent = Math.round(Math.min(1, Math.max(0, max > 0 ? scrollY / max : 0)) * 100) + "%";
+      var f = Math.min(1, Math.max(0, max > 0 ? scrollY / max : 0));
+      rd.textContent = Math.round(f * 100) + "%";
+      var sp = document.getElementById("sp");                              // the thin line under the header
+      if (sp) { sp.hidden = false; sp.querySelector("i").style.width = f * 100 + "%"; }
     };
     addEventListener("scroll", rdSync, { passive: true });
     rdSync();

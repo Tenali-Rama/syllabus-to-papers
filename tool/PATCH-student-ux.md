@@ -128,3 +128,31 @@ Verified by puppeteer at 390px + 1440px: title present; timer input sits inside 
 frozen bar and fits (no overlap with the theme toggle); 90-min Enter-start works;
 study page shows the % chip (41% mid-read, 100% at end), TOC scroll spy marks one
 active item; no JS errors.
+
+## Pass 7 — tone-down pass (same day)
+
+- **Starter meta-instruction removed** — "Every worked number above … then attempt the
+  … paper cold" is stripped at build time (existing runs fixed without touching sources);
+  generator_pipeline.md constraint 11 bans it and validate.py rejects it in runs dated
+  2026-11-28+, so it can never appear again.
+- **"Start the … paper" CTA redesigned** — the heavy dark full-width bar is now a quiet
+  outline button ("Next: the Easy paper ›") in the site's standard button language.
+- **Question grid reverted** to the original calm cells (gap 8, radius 6, no panel border).
+- **Question boxes reverted** to hairline dividers — the boxed-card look was rejected;
+  back to space + thin rules, minimal.
+- **Guard buttons reverted to plain links** — no icons, no fills; the two-tap confirm
+  remains but armed state is just a label change with a quiet red tint.
+- **Progress line under the frozen header** — a 3px teal line: scroll % on study guides,
+  answered % on papers (drives with each answer).
+- **Breadcrumb accent** — the trail is quiet grey, and only the current page carries the
+  teal accent.
+- **Font: Literata → Lora** — calmer and less "book-design"; still a variable serif,
+  self-hosted.
+
+On shadcn: it's a React/Tailwind component library and this site is deliberately
+dependency-free vanilla CSS, so it can't be used directly — but its design language
+(neutral greys, 1px borders, quiet fills) is what these passes converge toward.
+
+Verified by puppeteer at 390px: guard arm→confirm in plain style, answered-% bar moves
+(5.4% after one MCQ), study end shows 100% chip + full bar, meta-instruction gone,
+validate.py passes, no JS errors.

@@ -41,6 +41,9 @@ Mandatory constraints (each violation = automatic failure):
    options as tappable rows and inline options break that; validate.py rejects such lines.
 10. The instructions table carries one instruction per row in its first column ("| Answer all
     questions | |"); the site normalises rendering, but sparse or multi-instruction rows are a FAIL.
+11. No closing meta-instructions in the starter ("practise the skills here, then attempt the
+    … paper cold", "Every worked number above …" etc.). The site already links the next paper;
+    editorial asides like that are redundant. validate.py rejects them in new runs.
 
 ## Stage 2b — Consistency adjudication (trace-derived rule)
 For every numerical: derive the answer from the printed stem ONLY (parse the stem; never transcribe expected values from the key) and compare to the key. Any disagreement = spec/key divergence = FAIL. Ban constant-vs-constant assertions (check(a, a) style) — a tautological check is a FAIL.

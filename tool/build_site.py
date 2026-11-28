@@ -65,6 +65,7 @@ def page(title, rel, main, rail, crumbs=None, search=False, math=False, main_att
 {THEME_INIT_JS}<title>{html.escape(title)}</title>
 <link rel="stylesheet" href="{rel}style.css">{kx}</head><body>
 <div class="wrap"><header class="hd">{head}{extra_hd}<button class="tg" id="tg" type="button" aria-label="Switch light or dark">{MOON}</button></header>
+<div class="sp" id="sp" hidden><i></i></div>
 <div class="cols"><main{main_attrs}>{main}</main><aside class="rail">{rail}</aside></div></div>
 <script src="{rel}practice.js" defer></script></body></html>"""
 
@@ -156,7 +157,7 @@ def main():
     if not os.path.isdir(kdist):
         sys.exit("katex missing: run `npm install --prefix tool` first")
     os.makedirs(os.path.join(OUT, "fonts"))                              # self-hosted UI and reading fonts
-    for pkg, face in (("source-sans-3", "source-sans-3"), ("source-serif-4", "source-serif-4"), ("literata", "literata")):
+    for pkg, face in (("source-sans-3", "source-sans-3"), ("source-serif-4", "source-serif-4"), ("lora", "lora")):
         fdir = os.path.join(ROOT, "tool", "node_modules", "@fontsource-variable", pkg, "files")
         for style in ("normal", "italic"):
             shutil.copy(os.path.join(fdir, f"{face}-latin-wght-{style}.woff2"), os.path.join(OUT, "fonts"))
@@ -210,9 +211,11 @@ def main():
                         '</div>')
             if kind == "study":
                 body = re.sub(r"^#[^\n]*\n", "", p["body"], count=1)       # the page's own title is "Study guide"
+                body = "\n".join(l for l in body.splitlines()              # drop closing meta-instructions; the site
+                                 if "does not appear in the exam papers" not in l)   # already links the next paper
                 h, toc = practice.study_toc(practice.tag_study_html(md_to_html(body)))
                 nxt = next((k for k in ["easy", "medium", "hard"] if k in pages), None)
-                nx = f'<a class="nx" href="{k_file(nxt)}"><span>Start the {difficulty_label(nxt)} paper</span><span>\u203a</span></a>' if nxt else ""
+                nx = f'<a class="nx" href="{k_file(nxt)}"><span>Next: the {difficulty_label(nxt)} paper</span><span>\u203a</span></a>' if nxt else ""
                 main_html = f'<article class="note"><h1>Study guide</h1>{h}{nx}</article>' + tm_sheet
                 attrs = ' data-kind="study"'
                 rail = ('<section><h3>In this guide</h3><div class="toc">'
@@ -230,8 +233,7 @@ def main():
                 ring = ('<svg class="ring" viewBox="0 0 44 44" aria-hidden="true"><circle class="rt" cx="22" cy="22" r="19"/>'
                         '<circle class="rf" cx="22" cy="22" r="19" pathLength="100" stroke-dasharray="0 100"/></svg>')
                 main_html = ('<h1>Question Paper</h1>' + md_to_html(front + chr(10) + chr(10) + q_md) +
-                             f'<button type="button" class="rs" data-r="1" hidden>'
-                             f'{svg("<path d=\'M3 12a9 9 0 1 0 2.6-6.4L3 8\'/><path d=\'M3 3v5h5\'/>", 15)}<span class="lb">Reset this paper</span></button>'
+                             '<button type="button" class="rs" data-r="1" hidden>Reset this paper</button>'
                              f'<button type="button" class="fab" data-g="1" aria-label="Question list, 0 of {st["n"]} answered">{ring}<span>0/{st["n"]}</span></button>'
                              f'<div class="sheet qsheet" hidden><div class="scrim" data-g="0"></div><div class="panel"><h3>{counted}</h3>{bar}<div class="gr">{cells}</div></div></div>'
                              + tm_sheet)

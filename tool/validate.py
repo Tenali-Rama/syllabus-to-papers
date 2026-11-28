@@ -158,6 +158,11 @@ for slug in sorted(os.listdir(papers_root)):
                     if len(re.findall(r"\((?:A|B|C|D)\)", line)) >= 2:
                         err(f"{rel}:{i}: MCQ options written inline on one line "
                             f"(generator_pipeline.md constraint 9: one option per line)")
+                if kind == "study" or f == "starter.md":
+                    for i, line in enumerate(body.splitlines(), 1):
+                        if "does not appear in the exam papers" in line or re.search(r"[Tt]hen attempt the \w+ paper cold", line):
+                            err(f"{rel}:{i}: closing meta-instruction in the starter "
+                                f"(generator_pipeline.md constraint 11: the site links the next paper itself)")
             score = str(fm.get("reviewer_score", ""))
             m = re.match(r"^(\d{1,2})/90$", score)
             if not m:
