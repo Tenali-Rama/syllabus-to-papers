@@ -229,3 +229,10 @@ screenshots verified.
 
 Verified by puppeteer at 1440px light+dark: boxless rows with correct/your-answer
 tints, Newsreader across paper + guide, validate.py passes, no JS errors.
+
+## Pass 12 — hashtags on tags + Linear indigo accent (same day)
+
+- Tags everywhere (course-list rail, course pages, inline tag chips) now render with a
+  "#" prefix in the accent colour (# machine learning, # python).
+- Accent moved from GitHub purple to **Linear indigo**: #5e6ad2 light / #8f96f3 dark —
+  softer and calmer against the GitHub neutrals in both modes, still clearly visible.
