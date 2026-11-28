@@ -577,3 +577,16 @@ y70 under the header at deep scroll on tablet portrait and phone.
 
 Verified by puppeteer at 1440px (idle/focus/suggestions, light + dark) and 390px
 (phone focus ring, full-width field).
+
+## Pass 38 — dropdown icons + footer + empty state (same day)
+
+- Suggestion rows: leading icon chip per group (book = Courses, file = Papers,
+  ? = Questions, clock = Recent), chip turns solid accent with white icon on
+  hover/selection.
+- Footer bar in the panel: "↵ open · esc close" key hints.
+- Empty state styled: centred muted "NO MATCHES" panel.
+
+Found + fixed during verification: a missing SUG_ICONS definition (patch script
+failure) threw ReferenceErrors and silently killed the dropdown — search-index
+suggestions never appeared. Now verified: 12 items with icons, footer, empty state,
+no JS errors, light + dark.

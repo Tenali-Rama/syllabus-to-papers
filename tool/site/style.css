@@ -50,8 +50,14 @@ svg{display:block}
 .sg{padding:8px 10px 4px;font-size:.7em;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--sub)}
 .su{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 10px;min-height:38px;border-radius:8px}
 .su:hover,.su.on{background:var(--hl)}
+.sui{display:flex;align-items:center;justify-content:center;width:26px;height:26px;flex:none;border-radius:6px;background:var(--hl);color:var(--sub)}
+.su:hover .sui,.su.on .sui{background:var(--pg);color:#fff}
 .su span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:550;font-size:.95em}
 .su small{flex:none;max-width:45%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--sub);font-size:.8em}
+.suf{display:flex;gap:14px;justify-content:flex-end;align-items:center;border-top:1px solid var(--ln);padding:7px 12px 4px;font-size:.72em;color:var(--sub)}
+.suf kbd{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;border:1px solid var(--ln);border-radius:4px;padding:1px 5px;background:var(--hl);font-size:.9em}
+.sno{padding:14px;text-align:center;color:var(--sub);font-size:.9em}
+.sug{scrollbar-width:thin}
 mark{background:none;color:var(--tx);font-weight:700;text-decoration:underline;text-decoration-color:var(--pg);text-underline-offset:3px}
 .tg{width:44px;height:44px;display:flex;align-items:center;justify-content:center;color:var(--sub);flex:none;margin-right:-10px}
 .tg:hover{color:var(--tx)}

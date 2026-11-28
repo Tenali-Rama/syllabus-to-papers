@@ -12,6 +12,12 @@
   var glide = matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
   function icon(p, z) { return '<svg width="' + z + '" height="' + z + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' + p + "</svg>"; }
   var SUN = icon('<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>', 22);
+  var SUG_ICONS = {
+    Courses: icon('<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>', 15),
+    Papers: icon('<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/>', 15),
+    Questions: icon('<circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/>', 15),
+    Recent: icon('<circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>', 15)
+  };
   var MOON = icon('<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/>', 22);
 
   /* ---- theme: follows the system until the visitor picks light or dark ---- */
@@ -84,11 +90,15 @@
       sugList.forEach(function (it, i) {
         if (it.g !== g) { g = it.g; var h = document.createElement("div"); h.className = "sg"; h.textContent = g; sug.appendChild(h); }
         var a = document.createElement("a"); a.className = "su" + (i === sugSel ? " on" : ""); a.href = it.u;
+        var ic = document.createElement("span"); ic.className = "sui"; ic.innerHTML = SUG_ICONS[it.g] || SUG_ICONS.Questions; a.appendChild(ic);
         var sp = document.createElement("span"); sp.textContent = it.t; a.appendChild(sp);
         var sm = document.createElement("small"); sm.textContent = it.d || ""; a.appendChild(sm);
         a.addEventListener("mousedown", function (ev) { ev.preventDefault(); remember(it); location.href = it.u; });
         sug.appendChild(a);
       });
+      var f = document.createElement("div"); f.className = "suf";
+      f.innerHTML = '<span><kbd>\u21b5</kbd> open</span><span><kbd>esc</kbd> close</span>';
+      sug.appendChild(f);
       sug.hidden = false;
     }
     function moveSug(d) {
