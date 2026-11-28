@@ -516,3 +516,15 @@ Papers end with a `---` before the answer key; after the key is split off, that 
 rule rendered as a second divider below the last question's own border. transform()
 now strips trailing `---` from the question markdown. Verified: single divider at
 paper bottom across all pages (build-wide fix); validate.py passes.
+
+## Pass 35 — tablet-vertical overhaul verified + popover placement (same day)
+
+- Full audit at 800x1280 (tablet portrait) across home/paper/guide/course: no layout
+  breaks, no horizontal overflow (only KaTeX glyph edges), pill TOC strip, rail grid,
+  keyboard tip all rendering correctly.
+- **Timer popover placement** — it was covering the question-grid rail on tablet
+  portrait/laptop (fixed to the viewport's right edge, right on top of the rail).
+  Now offset: right 240px in the 760-1100px band, 256px above 1100px - always clear
+  of the rail. Verified at 800px, 1280px, 1440px.
+- Also fixed during the audit: stale duplicate http servers were serving a mix of
+  repo-root 404s and the real site (explains earlier flaky test captures).
