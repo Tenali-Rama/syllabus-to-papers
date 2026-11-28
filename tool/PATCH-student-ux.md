@@ -421,3 +421,14 @@ Ritika's re-review flagged 8 issues; all fixed and verified:
 Verified by puppeteer at 1440px + 390px: re-pick re-grades and updates the grid,
 fab auto-hides after reading pause, timer close works, no JS errors; validate.py
 passes.
+
+## Pass 26 — rocket tip + phone list layout (same day)
+
+- Progress tip character: the knob dot is now a tiny rocket emoji riding the tip of
+  the bar (accent-independent, drop-shadowed; bounces along with the fill).
+- Phone list rows rebuilt: display-block layout with the question count pinned
+  top-right, title and #tags flowing below - no more collisions between long titles
+  and the count (118px right reserve).
+
+Verified by puppeteer at 1440px (rocket rides the bar after answers, light+dark) and
+390px (stacked rows, no overlap); validate.py passes.
