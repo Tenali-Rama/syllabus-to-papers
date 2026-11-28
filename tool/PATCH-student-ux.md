@@ -528,3 +528,20 @@ paper bottom across all pages (build-wide fix); validate.py passes.
   of the rail. Verified at 800px, 1280px, 1440px.
 - Also fixed during the audit: stale duplicate http servers were serving a mix of
   repo-root 404s and the real site (explains earlier flaky test captures).
+
+## Pass 34b — compatibility + cache-busting (same day)
+
+Root cause identified for the "messed up on my tablet" report: two issues stack on
+real Xiaomi/Android browsers:
+1. **color-mix() backgrounds** — unsupported on older Chromium builds (many Xiaomi
+   browsers ship older engines); every declaration silently failed, stripping the
+   tinted backgrounds from section chips, guide blocks, grid states and the progress
+   fill. Every color-mix background now has a solid fallback declared before it.
+2. **Stale cache** — deployments update CSS/JS without changing their URLs, so
+   browsers can serve days-old files mixed with new markup. style.css and practice.js
+   are now served with ?v=YYYYMMDD-HHMM cache-busting params; every deploy forces a
+   fresh fetch.
+Also restored the .gr .w grid wrong-state rule lost in duplicate-block cleanup.
+
+Verified: re-pick flow, fab idle-hide, timer close, fallback rendering, cache-busted
+asset URLs; validate.py passes.
