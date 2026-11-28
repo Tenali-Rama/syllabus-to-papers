@@ -59,11 +59,15 @@ main{padding:28px 0 40px;min-width:0;max-width:800px}
 h1{font-size:1.75em;line-height:1.2;margin:0 0 4px;font-weight:700;letter-spacing:-.01em}
 .sub{color:var(--sub);font-size:.92em}
 .lab{font-size:.88em;font-weight:600;color:var(--sub);margin:30px 0 6px}
-.row{display:flex;justify-content:space-between;align-items:center;gap:16px;width:100%;padding:12px 10px;min-height:56px;border-bottom:1px solid var(--ln);margin:0}
-.rows{border-top:1px solid var(--ln)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:16px;width:100%;padding:13px 8px;border-bottom:1px solid color-mix(in srgb,var(--ln) 60%,transparent);margin:0;border-radius:8px;transition:background .15s ease}
+.rows{border-top:0}
 .row:hover{background:var(--hl)}
-.row b{font-weight:600}.row small{display:block;color:var(--sub);font-size:.88em}
-.row .r{color:var(--sub);font-size:.9em;white-space:nowrap}
+.row b{font-weight:550}.row small{display:inline;color:var(--sub);font-size:.85em;margin-left:12px;font-weight:450}
+.row .r{color:var(--sub);font-size:.86em;white-space:nowrap;font-variant-numeric:tabular-nums;display:flex;align-items:center;gap:10px}
+.row .r::after{content:"\203A";color:var(--ln);font-size:1.3em;line-height:1}
+.row:hover .r::after{color:var(--pg)}
+.row.kbsel{background:color-mix(in srgb,var(--pg) 8%,var(--bg));box-shadow:inset 3px 0 0 var(--pg)}
+.row.kbsel .r::after{color:var(--pg)}
 .rail{display:none}
 @media(min-width:760px){.rail{display:block;position:sticky;top:56px;align-self:start;padding:24px 0}.inl{display:none!important}main .fab,main .qsheet{display:none!important}}
 .rail h3,.inl h3,.panel h3{font-size:.88em;font-weight:600;color:var(--sub);margin:0 0 8px}
@@ -205,12 +209,204 @@ pre{background:var(--hl);border-radius:6px;padding:12px 16px;overflow-x:auto}pre
 .tset button{min-height:36px;padding:4px 12px;border:1px solid var(--tx);border-radius:8px;background:var(--tx);color:var(--bg);font-weight:600;font-size:.9em}
 /* study-guide reading progress in the top bar */
 .rd{display:inline-flex;align-items:center;min-height:38px;padding:0 10px;border:1px solid var(--ln);border-radius:99px;color:var(--sub);font-size:.85em;font-weight:600;font-variant-numeric:tabular-nums;flex:none}
-/* thin progress line pinned under the frozen header: scroll % on guides, answered % on papers.
-   Cozy version: soft gradient with a little knob riding the tip */
-.sp{position:fixed;top:56px;left:0;right:0;height:4px;z-index:9;pointer-events:none}
-.sp i{position:relative;display:block;height:100%;width:0;border-radius:0 99px 99px 0;background:linear-gradient(90deg,color-mix(in srgb,var(--pg) 45%,var(--bg)),var(--pg));transition:width .35s ease}
-.sp i::after{content:"";position:absolute;right:-4px;top:50%;transform:translateY(-50%);width:10px;height:10px;border-radius:50%;background:var(--pg);box-shadow:0 0 8px color-mix(in srgb,var(--pg) 60%,transparent)}
-.sp.full i::after{box-shadow:0 0 10px color-mix(in srgb,var(--pg) 80%,transparent)}
+/* progress line pinned under the frozen header: scroll % on guides, answered % on papers.
+   Cozy edition: inset track, gradient fill, milestone dots that light up, knob at the tip */
+.sp{position:fixed;top:56px;left:0;right:0;height:16px;z-index:9;pointer-events:none;display:flex;align-items:center;padding:0 18px}
+.sp .track{position:relative;flex:1;height:6px;border-radius:99px;background:color-mix(in srgb,var(--ln) 55%,var(--bg));box-shadow:inset 0 1px 2px rgba(0,0,0,.07)}
+.sp i{position:relative;display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,color-mix(in srgb,var(--pg) 40%,var(--bg)),var(--pg));transition:width .35s ease}
+.sp i::after{content:"";position:absolute;right:-5px;top:50%;transform:translateY(-50%);width:12px;height:12px;border-radius:50%;background:var(--pg);box-shadow:0 0 8px color-mix(in srgb,var(--pg) 55%,transparent),0 1px 3px rgba(0,0,0,.2)}
+.sp .dot{position:absolute;top:50%;transform:translate(-50%,-50%);width:8px;height:8px;border-radius:50%;background:var(--bg);border:1.5px solid var(--ln);transition:background .3s ease,border-color .3s ease,box-shadow .3s ease}
+.sp .dot.lit{background:var(--pg);border-color:var(--pg);box-shadow:0 0 6px color-mix(in srgb,var(--pg) 50%,transparent)}
+.sp.full .track{box-shadow:inset 0 1px 2px rgba(0,0,0,.07),0 0 10px color-mix(in srgb,var(--pg) 35%,transparent)}
+
+/* ---- PATCH-student-ux: exam timer, guarded reveal, tablet fixes ---- */
+/* exam timer chip in the header */
+.tmb{display:flex;align-items:center;gap:6px;min-height:38px;padding:0 12px;border:1px solid var(--ln);border-radius:99px;color:var(--sub);font-variant-numeric:tabular-nums;font-size:.88em;font-weight:600;flex:none;min-width:0}
+.tmb svg{flex:none}
+.tmb:hover{color:var(--tx)}
+.tmb.on{color:var(--tx);border-color:var(--tx)}
+.tmb.up{color:var(--no);border-color:var(--no)}
+@media(max-width:759px){.tmb:not(.on):not(.up) span{display:none}.tmb{padding:0 10px}}
+/* timer popover: one input to set, one row to run */
+.tpop{position:fixed;top:calc(56px + 6px);right:16px;z-index:40;width:min(280px,calc(100vw - 24px));background:var(--bg);border:1px solid var(--ln);border-radius:12px;box-shadow:0 12px 32px rgba(0,0,0,.22);padding:14px}
+.trow{display:flex;gap:8px;align-items:center}
+.trow input{flex:1;min-width:0;height:38px;padding:0 12px;border:1px solid var(--ln);border-radius:8px;background:var(--hl);color:var(--tx);font:inherit}
+.trow input:focus{outline:0;border-color:var(--lk);background:var(--bg)}
+.trow button{min-height:38px;padding:4px 12px;border:1px solid var(--ln);border-radius:8px;font-weight:600;font-size:.92em;white-space:nowrap}
+.trow button:hover{background:var(--hl);color:var(--tx)}
+.trow #tgo{background:var(--pg);color:#fff;border-color:var(--pg)}
+.trow #tgo:hover{opacity:.9;background:var(--pg)}
+.trow #tstat{flex:1;color:var(--sub);font-variant-numeric:tabular-nums;font-size:.95em;min-width:0}
+/* armed guards: the label itself changes; a quiet colour hint, no boxes */
+.show.arm,.rs.arm{color:var(--no);text-decoration-color:var(--no)}
+/* phone density: shorter title block, tighter questions and option rows */
+@media(max-width:759px){
+  main h1{font-size:1.28em;margin-bottom:2px}
+  .sub{font-size:.86em}
+  .q{padding:14px 0}
+  .qt{margin-bottom:8px}
+  .qx{font-size:1em}
+  .opt{min-height:40px;padding:6px 12px;margin-top:5px}
+}
+
+/* keyboard help (?) */
+#khelp{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.3);display:flex;align-items:center;justify-content:center}
+#khelp .kpanel{background:var(--bg);border:1px solid var(--ln);border-radius:12px;padding:18px 22px;box-shadow:0 12px 32px rgba(0,0,0,.3);min-width:320px}
+.kpanel h3{margin:0 0 10px;font-size:.9em}
+.kpanel table{border-collapse:collapse;font-size:.92em}
+.kpanel td{padding:4px 16px 4px 0;color:var(--sub)}
+.kpanel td:first-child{color:var(--tx);font-weight:600;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:nowrap}
+.kpanel .ks{margin:10px 0 0;font-size:.8em;color:var(--sub)}
+.rail{display:none}
+@media(min-width:760px){.rail{display:block;position:sticky;top:56px;align-self:start;padding:24px 0}.inl{display:none!important}main .fab,main .qsheet{display:none!important}}
+.rail h3,.inl h3,.panel h3{font-size:.88em;font-weight:600;color:var(--sub);margin:0 0 8px}
+.rail section{margin-bottom:26px}
+.tl{display:flex;flex-direction:column}
+.tl a,.tl button{display:flex;justify-content:flex-start;gap:4px;padding:6px 10px;margin:0 -10px;border-radius:5px;min-height:34px;align-items:center}
+.tl a::before,.tl button::before{content:"#";color:var(--pg);opacity:.75;font-weight:600}
+.tl a:hover,.tl button:hover{background:var(--hl)}.tl .on{background:var(--tx);color:var(--bg)}.tl .on::before{color:inherit;opacity:.9}.tl em{font-style:normal;margin-left:auto;color:var(--sub);font-size:.88em}.tl .on em{color:inherit}
+.inl{margin-top:12px}.inl .tl{flex-direction:row;flex-wrap:wrap;gap:6px}.inl .tl a,.inl .tl button{border:1px solid var(--ln);margin:0;border-radius:99px;padding:3px 12px}.inl .tl em{display:none}
+/* question number grid */
+.gr{display:grid;grid-template-columns:repeat(auto-fill,minmax(40px,1fr));gap:8px}
+.gr button{height:40px;font-size:.82em;font-weight:650;display:flex;align-items:center;justify-content:center;border:1px solid var(--ln);border-radius:6px;font-variant-numeric:tabular-nums;transition:background .18s ease,color .18s ease,border-color .18s ease,transform .18s ease}
+.gr button:not(.d):hover{background:var(--hl)}.gr .d:hover{opacity:.85}
+.gr .d{background:var(--tx);color:var(--bg);border-color:var(--tx);animation:gr-pop .25s ease}
+.gr .c{outline:2px solid var(--lk);outline-offset:2px;font-weight:700;animation:gr-ring .5s ease}
+@keyframes gr-pop{50%{transform:scale(.86)}}
+@keyframes gr-ring{0%{outline-color:transparent;outline-offset:6px}}
+/* mobile sheet: cells fade in with a small per-cell delay */
+.sheet:not([hidden]) .panel .gr button{animation:gr-rise .3s ease backwards;animation-delay:calc(var(--i,0)*12ms)}
+@keyframes gr-rise{from{opacity:0;transform:translateY(6px)}}
+/* mobile: floating button + bottom sheet */
+.fab{position:fixed;right:14px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:5;width:48px;height:48px;padding:0;border-radius:50%;background:var(--bg);color:var(--tx);border:1px solid var(--ln);box-shadow:0 2px 10px rgba(0,0,0,.18);display:flex;align-items:center;justify-content:center;text-align:center;font-variant-numeric:tabular-nums}
+.fab .ring{position:absolute;inset:3px;width:calc(100% - 6px);height:calc(100% - 6px);transform:rotate(-90deg)}
+.fab circle{fill:none;stroke-width:3.5}
+.fab .rt{stroke:var(--ln)}.fab .rf{stroke:var(--pg);transition:stroke-dasharray .35s ease}.fab.full .rf{stroke:var(--ok)}
+.fab span{position:relative;font-size:.66em;font-weight:700;letter-spacing:-.01em}
+.fab{transition:opacity .25s ease,transform .25s ease}
+.fab.hide{opacity:0;pointer-events:none;transform:scale(.88)}
+/* progress bar (rail and mobile sheet) */
+.pb{height:7px;border-radius:99px;background:var(--ln);overflow:hidden;margin:0 0 16px}
+.pb i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,color-mix(in srgb,var(--pg) 45%,var(--bg)),var(--pg));transition:width .35s ease}
+.pb.full i{background:var(--ok)}
+@media(prefers-reduced-motion:reduce){.pb i,.sp i,.fab,.fab .rf{transition:none}.gr button{transition:none}.gr .d,.gr .c,.sheet:not([hidden]) .panel .gr button,.q.flash{animation:none}}
+.sheet{position:fixed;inset:0;z-index:20;display:flex;align-items:flex-end}
+.scrim{position:absolute;inset:0;background:rgba(0,0,0,.4)}
+.panel{position:relative;width:100%;max-height:70vh;overflow:auto;background:var(--bg);border-radius:16px 16px 0 0;padding:20px 20px calc(24px + env(safe-area-inset-bottom,0px))}
+.panel .gr{grid-template-columns:repeat(auto-fill,minmax(44px,1fr))}.panel .gr button{height:44px}
+/* questions: hairline dividers and space, like the original — no boxes */
+.q{padding:26px 0;border-bottom:1px solid var(--ln);scroll-margin-top:72px}
+.q:first-of-type{border-top:1px solid var(--ln)}
+.q.flash{animation:q-flash 1s ease}
+@keyframes q-flash{0%,55%{background:var(--hl)}}
+.qt{display:grid;grid-template-columns:auto 1fr auto;gap:0 12px;align-items:baseline;margin:0 0 10px}
+.nn{color:var(--pg);font-weight:700;font-variant-numeric:tabular-nums;min-width:1.2em}
+.qx{font-size:1.08em;line-height:1.6;max-width:62ch;font-family:var(--fs2)}
+.mk{font-size:.78em;font-weight:600;line-height:1.4;color:var(--sub);white-space:nowrap;padding:2px 10px;border:1px solid var(--ln);border-radius:99px;background:var(--hl)}.mk:empty{display:none}
+/* options: separated rows with round letter badges - distinct without boxes */
+.opt{display:flex;gap:12px;width:100%;padding:8px 10px;min-height:42px;margin:0;align-items:center;border-bottom:1px solid color-mix(in srgb,var(--ln) 55%,transparent)}
+.opts{margin-top:8px}
+.opts .opt:last-child{border-bottom:0}
+.opt:hover{background:var(--hl)}
+.opt b{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;flex:none;border:1px solid var(--ln);border-radius:50%;color:var(--sub);font-weight:600;font-size:.8em;align-self:center}
+.opt:hover b{border-color:var(--sub)}.opt span{flex:1}
+.opt.ok{background:var(--okbg)}.opt.ok::after{content:"\2713\  correct";color:var(--ok);font-size:.88em;white-space:nowrap}
+.opt.no{background:color-mix(in srgb,var(--no) 6%,var(--bg))}.opt.no::after{content:"\2717\  your answer";color:var(--no);font-size:.88em;white-space:nowrap}
+.ans{margin-top:12px;padding:12px 16px;background:var(--okbg);border:1px solid var(--ln);border-left:4px solid var(--ok);border-radius:4px 8px 8px 4px;max-width:62ch;font-family:var(--fs2)}
+.ans .al{display:block;font-size:.8em;font-weight:700;color:var(--ok);margin-bottom:2px}
+.ans p{margin:0}
+.show{min-height:44px;font-weight:600;text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--ln)}
+.show:hover{text-decoration-color:var(--tx)}
+.rs{color:var(--sub);font-size:.88em;min-height:44px;margin-top:8px}
+.rs:hover{color:var(--tx);text-decoration:underline}
+.note h1+p{margin-top:1.4em}   /* real guides open with a lead paragraph; the prototype's opens with a heading */
+.note p{margin:.7em 0}.note ul{padding-left:1.2em}.note li{margin:.4em 0}
+.f{background:var(--hl);padding:12px 16px;margin:1em 0;border-radius:6px;overflow-x:auto;white-space:nowrap;font-family:Georgia,serif;font-style:italic}
+/* guide blocks: colour-coded, with a small-caps tag instead of a loud first word */
+.def{border-left:3px solid var(--pg);background:color-mix(in srgb,var(--pg) 6%,var(--bg));border-radius:0 8px 8px 0;padding:12px 16px;margin:1.2em 0}
+.def>b:first-child{display:block;font-family:var(--ft);font-size:.72em;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--pg);margin-bottom:6px}
+.tip{background:color-mix(in srgb,var(--no) 5%,var(--bg));border-left:3px solid var(--no);border-radius:0 8px 8px 0;padding:12px 16px;margin:1.4em 0}
+.tip>b:first-child{display:block;font-family:var(--ft);font-size:.72em;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--no);margin-bottom:6px}
+.nx{display:inline-flex;align-items:center;gap:10px;margin-top:2em;padding:9px 14px;border:1px solid var(--ln);border-radius:8px;font-weight:600;font-size:.95em;color:var(--tx);background:var(--bg)}
+.nx:hover{border-color:var(--lk);background:var(--hl)}
+.nx span:last-child{color:var(--sub)}
+.toc a,.toc button{display:block;padding:5px 0;line-height:1.35;color:var(--lk)}.toc a:hover,.toc button:hover{text-decoration:underline}
+
+/* ---- static pages: rows, tags, crumbs and the contents list are links ---- */
+[hidden]{display:none!important}
+a{color:inherit;text-decoration:none}
+h1.lab{line-height:1.5;letter-spacing:0;font-size:.88em;font-weight:600}
+
+/* ---- real content (the prototype's sample data has none of this) ---- */
+/* question text is Markdown (paragraphs, tables, formulas): keep it flush like the prototype's one-line stems */
+.qx{min-width:0}
+.qx p,.qx ul,.qx ol,.qx table,.ans p,.ans ul,.ans ol,.ans table{margin:0}
+.qx>*+*,.ans>*+*{margin-top:.6em}
+.qx ul,.qx ol,.ans ul,.ans ol{padding-left:1.2em}
+.katex{font-size:1.08em}.katex-display{overflow-x:auto;overflow-y:hidden;padding:2px 0;margin:.8em 0}
+/* worked solutions: inline maths a touch larger, display maths on its own light panel with room above and below */
+.ans .katex{font-size:1.12em}
+.ans .katex-display{margin:1em 0;padding:.6em .9em;background:var(--bg);border:1px solid var(--ln);border-radius:6px}
+/* a paper's meta line, its instructions (folded away, like the prototype's hidden answers) and its section headings,
+   which read like the prototype's "Courses" / "Papers" labels */
+.front{margin-top:8px;max-width:62ch;font-size:.92em;color:var(--sub)}
+.front summary{display:inline-flex;align-items:center;min-height:36px;cursor:pointer;font-weight:600;color:var(--tx);text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--ln);list-style:none}
+.front summary::-webkit-details-marker{display:none}.front summary:hover{text-decoration-color:var(--tx)}
+.front[open]{background:var(--hl);border:1px solid var(--ln);border-radius:8px;padding:10px 16px 12px}
+.front[open] summary{margin-bottom:4px}
+main>h2{font-size:.88em;font-weight:700;color:var(--pg);margin:36px 0 6px;line-height:1.5;letter-spacing:0;padding:10px 14px;background:color-mix(in srgb,var(--pg) 8%,var(--bg));border-left:3px solid var(--pg);border-radius:0 8px 8px 0;scroll-margin-top:72px}
+/* tables (instructions, formula sheets), code */
+.front table,.note table,.qx table,.ans table{display:block;max-width:100%;overflow-x:auto;border-collapse:collapse;font-size:.95em}
+.front td,.front th,.note td,.note th,.qx td,.qx th,.ans td,.ans th{padding:4px 16px 4px 0;text-align:left;vertical-align:top;border-bottom:1px solid var(--ln)}
+.front th,.note th,.qx th,.ans th{font-weight:600}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.9em;background:var(--hl);padding:1px 5px;border-radius:4px}
+pre{background:var(--hl);border-radius:6px;padding:12px 16px;overflow-x:auto}pre code{background:none;padding:0}
+/* study guide: serif, larger, with a clear step from h1 to h2 to h3 */
+.note{font-family:var(--fs2);font-size:1.16rem;line-height:1.8;max-width:66ch}
+.note h1{font-size:1.8em;line-height:1.2;margin:0 0 .5em;letter-spacing:-.015em}
+.note h2{position:relative;font-size:1.5em;line-height:1.25;font-weight:650;letter-spacing:-.01em;margin:2.6em 0 .5em;padding-top:1em;border-top:1px solid var(--ln);scroll-margin-top:72px}
+.note h2::before{content:"";position:absolute;top:-1px;left:0;width:48px;height:3px;background:var(--pg)}
+.note h1+h2{margin-top:1.2em}
+.note h3{font-family:var(--ft);font-size:1.18em;line-height:1.3;margin:2.8em 0 .7em;font-weight:700;letter-spacing:0;scroll-margin-top:72px;padding-left:12px;border-left:3px solid var(--pg)}
+.note summary,.note .nx{font-family:var(--ft)}
+.note hr{border:0;border-top:1px solid var(--ln);margin:1.4em 0}.note hr:has(+h2){display:none}
+.note details{margin:.5em 0}
+.note summary{display:inline-flex;align-items:center;min-height:34px;cursor:pointer;color:var(--pg);font-weight:700;font-size:.8em;letter-spacing:.07em;text-transform:uppercase;text-decoration:underline;text-underline-offset:3px;text-decoration-color:color-mix(in srgb,var(--pg) 40%,transparent)}
+.note summary:hover{text-decoration-color:var(--pg)}
+.note details[open]{background:var(--hl);border-radius:6px;padding:10px 16px}
+.note details[open] summary{margin-bottom:4px}
+/* study guide: make emphasis actually look different — the serif's italics plus a tinted chip for bold */
+.note strong{font-weight:700;background:var(--hl);padding:1px 5px;border-radius:5px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.note em{font-weight:520}
+
+/* ---- pass 6: reading surface, TOC, grid, timer-in-bar, reading % ---- */
+/* "In this guide": numbered, calmer, with a scroll-spy current state */
+.toc{counter-reset:toc}
+.toc a,.toc button{counter-increment:toc;display:flex;gap:9px;padding:6px 10px;margin:0 -10px;border-radius:6px;color:var(--sub);line-height:1.35}
+.toc a::before,.toc button::before{content:counter(toc);flex:none;min-width:1.5em;color:var(--pg);font-weight:600;font-variant-numeric:tabular-nums;font-size:.85em}
+.toc a:hover,.toc button:hover{background:var(--hl);color:var(--tx)}
+.toc .on{background:var(--hl);color:var(--tx)}
+.toc .on::before{color:var(--lk)}
+/* question grid: back to the original calm cells */
+.gr{gap:8px}
+.gr button{height:40px;border-radius:6px}
+/* timer duration typed directly in the frozen top bar */
+.tset{display:inline-flex;align-items:center;gap:6px;flex:none}
+.hd>.cr,.hd>.bk{flex:1 1 0;min-width:0}
+.tset input{width:min(150px,32vw);height:36px;padding:0 10px;border:1px solid var(--ln);border-radius:8px;background:var(--hl);color:var(--tx);font:inherit;font-size:.9em}
+.tset input:focus{outline:0;border-color:var(--lk);background:var(--bg)}
+.tset button{min-height:36px;padding:4px 12px;border:1px solid var(--tx);border-radius:8px;background:var(--tx);color:var(--bg);font-weight:600;font-size:.9em}
+/* study-guide reading progress in the top bar */
+.rd{display:inline-flex;align-items:center;min-height:38px;padding:0 10px;border:1px solid var(--ln);border-radius:99px;color:var(--sub);font-size:.85em;font-weight:600;font-variant-numeric:tabular-nums;flex:none}
+/* progress line pinned under the frozen header: scroll % on guides, answered % on papers.
+   Cozy edition: inset track, gradient fill, milestone dots that light up, knob at the tip */
+.sp{position:fixed;top:56px;left:0;right:0;height:16px;z-index:9;pointer-events:none;display:flex;align-items:center;padding:0 18px}
+.sp .track{position:relative;flex:1;height:6px;border-radius:99px;background:color-mix(in srgb,var(--ln) 55%,var(--bg));box-shadow:inset 0 1px 2px rgba(0,0,0,.07)}
+.sp i{position:relative;display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,color-mix(in srgb,var(--pg) 40%,var(--bg)),var(--pg));transition:width .35s ease}
+.sp i::after{content:"";position:absolute;right:-5px;top:50%;transform:translateY(-50%);width:12px;height:12px;border-radius:50%;background:var(--pg);box-shadow:0 0 8px color-mix(in srgb,var(--pg) 55%,transparent),0 1px 3px rgba(0,0,0,.2)}
+.sp .dot{position:absolute;top:50%;transform:translate(-50%,-50%);width:8px;height:8px;border-radius:50%;background:var(--bg);border:1.5px solid var(--ln);transition:background .3s ease,border-color .3s ease,box-shadow .3s ease}
+.sp .dot.lit{background:var(--pg);border-color:var(--pg);box-shadow:0 0 6px color-mix(in srgb,var(--pg) 50%,transparent)}
+.sp.full .track{box-shadow:inset 0 1px 2px rgba(0,0,0,.07),0 0 10px color-mix(in srgb,var(--pg) 35%,transparent)}
 
 /* ---- PATCH-student-ux: exam timer, guarded reveal, tablet fixes ---- */
 /* exam timer chip in the header */

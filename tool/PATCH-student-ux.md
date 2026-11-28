@@ -316,3 +316,18 @@ Verified by puppeteer at 1440px, light + dark; validate.py passes.
 
 Verified by puppeteer at 1440px, light + dark incl. keyboard selection and hover;
 validate.py passes.
+
+## Pass 19 — list view v2, gallery retired (same day)
+
+The gallery was rejected ("AI slop") - list view is the right pattern for this content,
+so the gallery CSS/markup is gone (avatar data-i included) and the list got a real
+upgrade instead:
+- rows: comfortable padding, soft thin dividers, rounded hover/kbsel states
+- title + inline #hashtags beside it, question count + chevron right-aligned in
+  tabular numerals; chevron turns accent on hover/selection
+- keyboard selection: tinted row + accent inset bar (visible in light mode too)
+- milestone-dot progress line from the previous pass included (dots light at
+  25/50/75%, knob rides the tip)
+
+Verified by puppeteer at 1440px, light + dark: rows, # tags, chevron, kbsel highlight;
+validate.py passes.

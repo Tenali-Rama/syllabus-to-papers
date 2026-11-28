@@ -67,7 +67,7 @@ def page(title, rel, main, rail, crumbs=None, search=False, math=False, main_att
 <link rel="preload" href="{rel}fonts/atkinson-hyperlegible-next-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{rel}style.css">{kx}</head><body>
 <div class="wrap"><header class="hd">{head}{extra_hd}<button class="tg" id="tg" type="button" aria-label="Switch light or dark">{MOON}</button></header>
-<div class="sp" id="sp" hidden><i></i></div>
+<div class="sp" id="sp" hidden><div class="track"><i></i><span class="dot" style="left:25%"></span><span class="dot" style="left:50%"></span><span class="dot" style="left:75%"></span></div></div>
 <div class="cols"><main{main_attrs}>{main}</main><aside class="rail">{rail}</aside></div></div>
 <script src="{rel}practice.js" defer></script></body></html>"""
 
@@ -295,12 +295,12 @@ def main():
             f.write(doc)
 
         n_q = sum(latest["pages"][k]["nq"] for k in latest["pages"] if k != "study")
-        home_rows.append(f'<a class="row" data-c="{slug}" data-i="{html.escape(title[0].upper(), quote=True)}" data-n="{html.escape(title, quote=True)}" data-s="{html.escape((title + " " + " ".join(tags)).lower(), quote=True)}" href="{slug}/index.html">'
-                         f'<span><b>{html.escape(title)}</b><small>{html.escape(" \u00b7 ".join(tags))}</small></span><span class="r">{n_q} question{"s" if n_q != 1 else ""}</span></a>')
+        home_rows.append(f'<a class="row" data-c="{slug}" data-n="{html.escape(title, quote=True)}" data-s="{html.escape((title + " " + " ".join(tags)).lower(), quote=True)}" href="{slug}/index.html">'
+                         f'<span><b>{html.escape(title)}</b><small>{html.escape(" \u00b7 ".join("#" + t for t in tags))}</small></span><span class="r">{n_q} question{"s" if n_q != 1 else ""}</span></a>')
 
     main_html = (f'<div id="nav" hidden><div class="lab">Continue</div><div class="rows"><a class="row" href="#">'
                  f'<span><b></b><small></small></span><span class="r"></span></a></div></div>'
-                 f'<h1 class="lab" id="cl">Courses</h1><div class="rows cards" id="lst">{"".join(home_rows)}</div>'
+                 f'<h1 class="lab" id="cl">Courses</h1><div class="rows" id="lst">{"".join(home_rows)}</div>'
                  '<p class="sub" id="none" hidden>Nothing matches. Try a course name or tag.</p>')
     rail = f'<section><h3>Tags</h3>{tag_list(tag_n, None)}</section>'
     with open(os.path.join(OUT, "index.html"), "w", encoding="utf-8") as f:

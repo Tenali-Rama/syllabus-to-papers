@@ -199,8 +199,13 @@
       });
       var pct = qs.length ? d / qs.length * 100 : 0, full = d > 0 && d === qs.length;
       $$(".pb").forEach(function (b) { b.setAttribute("aria-valuenow", d); b.classList.toggle("full", full); b.querySelector("i").style.width = pct + "%"; });
-      var sp = document.getElementById("sp");                              // the thin line under the header
-      if (sp) { sp.hidden = false; sp.querySelector("i").style.width = pct + "%"; }
+      var sp = document.getElementById("sp");                              // the cozy line under the header
+      if (sp) {
+        sp.hidden = false;
+        sp.querySelector("i").style.width = pct + "%";
+        sp.classList.toggle("full", full);
+        $$(".sp .dot").forEach(function (d2, di) { d2.classList.toggle("lit", pct >= (di + 1) * 25); });
+      }
       fab.querySelector("span").textContent = d + "/" + qs.length;
       fab.querySelector(".rf").setAttribute("stroke-dasharray", pct + " 100");
       fab.classList.toggle("full", full);
@@ -427,8 +432,13 @@
       var max = document.documentElement.scrollHeight - innerHeight;
       var f = Math.min(1, Math.max(0, max > 0 ? scrollY / max : 0));
       rd.textContent = Math.round(f * 100) + "%";
-      var sp = document.getElementById("sp");                              // the thin line under the header
-      if (sp) { sp.hidden = false; sp.querySelector("i").style.width = f * 100 + "%"; }
+      var sp = document.getElementById("sp");                              // the cozy line under the header
+      if (sp) {
+        sp.hidden = false;
+        sp.querySelector("i").style.width = f * 100 + "%";
+        sp.classList.toggle("full", f >= 1);
+        $$(".sp .dot").forEach(function (d2, di) { d2.classList.toggle("lit", f * 100 >= (di + 1) * 25); });
+      }
     };
     addEventListener("scroll", rdSync, { passive: true });
     rdSync();
