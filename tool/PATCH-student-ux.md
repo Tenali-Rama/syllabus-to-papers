@@ -370,3 +370,12 @@ The difference is night-and-day in dark mode: the blue-tinged guess is gone, rep
 by Obsidian Things' exact cool dark grays.
 
 Verified by puppeteer at 1440px light + dark; validate.py passes.
+
+## Pass 22 — candy progress bar (same day)
+
+Progress line v3: thicker (8px) with its own identity - a slowly shimmering pastel
+gradient (sky blue → lavender → mint, looping) independent of the accent colour, a
+bouncy white knob with a lavender ring that springs forward on every answer, and
+reduced-motion falls back to a static accent bar.
+
+Verified by puppeteer at 1440px dark + light (11/37 answered, bar at ~30%).
