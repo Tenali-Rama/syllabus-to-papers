@@ -295,7 +295,7 @@ def main():
             f.write(doc)
 
         n_q = sum(latest["pages"][k]["nq"] for k in latest["pages"] if k != "study")
-        home_rows.append(f'<a class="row" data-c="{slug}" data-n="{html.escape(title, quote=True)}" data-s="{html.escape((title + " " + " ".join(tags)).lower(), quote=True)}" href="{slug}/index.html">'
+        home_rows.append(f'<a class="row" data-c="{slug}" data-i="{html.escape(title[0].upper(), quote=True)}" data-n="{html.escape(title, quote=True)}" data-s="{html.escape((title + " " + " ".join(tags)).lower(), quote=True)}" href="{slug}/index.html">'
                          f'<span><b>{html.escape(title)}</b><small>{html.escape(" \u00b7 ".join(tags))}</small></span><span class="r">{n_q} question{"s" if n_q != 1 else ""}</span></a>')
 
     main_html = (f'<div id="nav" hidden><div class="lab">Continue</div><div class="rows"><a class="row" href="#">'

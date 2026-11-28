@@ -304,3 +304,15 @@ styled; validate.py passes.
   static.
 
 Verified by puppeteer at 1440px, light + dark; validate.py passes.
+
+## Pass 17 — premium gallery + dark rebalance (same day)
+
+- **Home gallery v2 (shadcn-inspired)** — course cards gained a rounded initial-avatar
+  chip tinted with the accent, larger title, muted tag line, and a footer divider above
+  the question count; hover lifts the card 2px with an accent-tinted border and a soft
+  shadow. Each card carries its initial via data-i (build_site).
+- **Dark rebalanced** — #101418 background (near-black with a hint of blue), surfaces
+  #1a2028, borders #2a313b, muted #98a2ae — the blue tinge dialed back to a whisper.
+
+Verified by puppeteer at 1440px, light + dark incl. keyboard selection and hover;
+validate.py passes.
