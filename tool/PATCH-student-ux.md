@@ -432,3 +432,12 @@ passes.
 
 Verified by puppeteer at 1440px (rocket rides the bar after answers, light+dark) and
 390px (stacked rows, no overlap); validate.py passes.
+
+## Pass 27 — paper-plane progress tip (same day)
+
+Raw emoji rejected. The progress tip is now a drawn paper-plane icon (Feather "send"
+glyph) rendered via CSS mask in the accent colour - matches the site's icon language,
+no emoji, no image file. It sits tilted at the tip of the bar and slides along with
+the bouncy fill animation.
+
+Verified by puppeteer at 1440px light + dark; validate.py passes.
