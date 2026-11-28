@@ -507,7 +507,8 @@ pre{background:var(--hl);border-radius:6px;padding:12px 16px;overflow-x:auto}pre
 /* guides <=1100px: the TOC rail becomes a horizontal pill strip above the content */
 @media(max-width:1100px){
   .cols:has(main[data-kind="study"]){display:flex;flex-direction:column}
-  .cols:has(main[data-kind="study"])>aside.rail{display:block;order:-1;position:static;padding:10px 0 0}
+  .cols:has(main[data-kind="study"])>aside.rail{display:block;order:-1;position:static;padding:10px 0 0;align-self:stretch;width:auto;max-width:100%;min-width:0}
+  .cols:has(main[data-kind="study"]) .rail section{min-width:0;max-width:100%}
   .cols:has(main[data-kind="study"]) .rail section{margin:0}
   .cols:has(main[data-kind="study"]) .rail h3{margin:0 0 8px;font-size:.82em}
   .cols:has(main[data-kind="study"]) .toc{display:flex;flex-direction:row;flex-wrap:nowrap;overflow-x:auto;gap:6px;padding-bottom:6px;scrollbar-width:thin}

@@ -545,3 +545,13 @@ Also restored the .gr .w grid wrong-state rule lost in duplicate-block cleanup.
 
 Verified: re-pick flow, fab idle-hide, timer close, fallback rendering, cache-busted
 asset URLs; validate.py passes.
+
+## Pass 35b — tablet-vertical guide blowout fixed (same day)
+
+Root cause of the "messed up completely on tablet vertical" report on guides: the
+"In this guide" aside kept its desktop `align-self:start`, so inside the new
+column-flex layout it sized to its 2344px content and blew the whole page out
+horizontally (the pill strip never got to scroll). Fixed: aside stretches, is capped
+at 100%, and the section/strip chain gets min-width:0. The strip now scrolls inside
+the viewport at 800/834/768px portrait. (Remaining "overflowing elements" are hidden
+KaTeX screen-reader markup and the strip's own scrollable edge - intentional.)
