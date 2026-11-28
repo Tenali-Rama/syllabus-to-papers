@@ -563,3 +563,17 @@ The fixed-bar rule for the ≤1100px guide strip was being beaten by the pill ru
 the page — the "not visible at all when scrolling" report. The fixed rule now matches
 `>aside.rail` (equal specificity, later in file = wins). Verified: strip pinned at
 y70 under the header at deep scroll on tablet portrait and phone.
+
+## Pass 37 — search bar redesigned (cmdk / Linear style) (same day)
+
+- Input: tinted surface, 10px radius, muted placeholder, **accent focus ring**
+  (3px soft ring + accent border), icon turns accent while focused.
+- kbd chip: monospace "/" hint, hides on focus and on touch devices.
+- Suggestions: layered panel (12px radius, 6px inset, two-layer shadow), rounded
+  items with accent-tinted hover/selection, lighter group headers.
+- Phone: search owns the header - full width, 44px tall, 12px radius; tablet band
+  inherits the same field.
+- Ctrl/Cmd+K already focuses search from anywhere on the home page (existing).
+
+Verified by puppeteer at 1440px (idle/focus/suggestions, light + dark) and 390px
+(phone focus ring, full-width field).
