@@ -357,3 +357,16 @@ Verified by puppeteer at 1440px light + dark; validate.py passes.
 Verified by puppeteer at 1440px light + dark: mid-pulse capture shows the expanding
 ring; answered cells keep the blue fill; hairline fills with answers; validate.py
 passes.
+
+## Pass 21 — authentic Things palette (same day)
+
+The Things theme wasn't properly replicated - this pass lifts the actual palette from
+colineckert/obsidian-things (the canonical Things-for-Obsidian theme, 1k stars):
+- light: #ffffff bg, #222222 text, #707070 muted, #ebedf0 borders, #f6f7f8 surfaces,
+  Things blue accent #3d82e6 (hsl 215 75% 60%), ok #0cb54f, no #e4374b
+- dark: #1c2127 bg, #282c34 surfaces, #35393e borders, #dadada text, #999999 muted,
+  lighter blue #6b9fe9 (hsl 215 75% 70%), ok #44cf6e, no #fb464c
+The difference is night-and-day in dark mode: the blue-tinged guess is gone, replaced
+by Obsidian Things' exact cool dark grays.
+
+Verified by puppeteer at 1440px light + dark; validate.py passes.
