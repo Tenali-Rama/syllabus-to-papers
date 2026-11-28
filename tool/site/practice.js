@@ -215,7 +215,7 @@
       if (b) { x = b.closest(".q"); var e = A.q[x.dataset.q] || (A.q[x.dataset.q] = {}); if (!e.pick) e.pick = b.dataset.k; draw(); }
       else if (t.closest(".show")) {                                          // two taps: stray clicks don't spoil the answer
         var sb = t.closest(".show");
-        if (sb.dataset.arm) { delete sb.dataset.arm; A.q[sb.dataset.s] = { open: 1 }; draw(); }
+        if (sb.dataset.arm) { delete sb.dataset.arm; sb.classList.remove("arm"); sb.textContent = "Show answer"; A.q[sb.dataset.s] = { open: 1 }; draw(); }
         else {
           sb.dataset.arm = 1; sb.classList.add("arm");
           sb.textContent = "Tap again to reveal the answer";
@@ -226,7 +226,7 @@
       }
       else if (t.closest(".rs")) {                                            // two taps: a stray click must not wipe answers
         var rb = t.closest(".rs");
-        if (rb.dataset.arm) { delete rb.dataset.arm; rb.textContent = "Reset this paper"; A.q = {}; draw(); }
+        if (rb.dataset.arm) { delete rb.dataset.arm; rb.classList.remove("arm"); rb.textContent = "Reset this paper"; A.q = {}; draw(); }
         else {
           rb.dataset.arm = 1;
           rb.textContent = "Tap again to erase all answers";

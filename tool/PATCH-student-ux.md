@@ -156,3 +156,25 @@ dependency-free vanilla CSS, so it can't be used directly — but its design lan
 Verified by puppeteer at 390px: guard arm→confirm in plain style, answered-% bar moves
 (5.4% after one MCQ), study end shows 100% chip + full bar, meta-instruction gone,
 validate.py passes, no JS errors.
+
+## Pass 8 — guide readability, GitHub dark, guard-state bug (same day)
+
+- **Study-guide blocks colour-coded** — definitions get a blue left bar + faint blue tint
+  with a small-caps WHAT IT IS tag; pitfalls get red + PITFALL tag; topic headers (h3)
+  get size, a blue left bar and real breathing room. The four block types are now
+  distinguishable at a glance.
+- **Guard-state bug fixed** — confirming "Show answer" cleared the armed flag but left
+  the armed class and "Tap again…" label, so after a reset those questions showed the
+  guard instead of the button. Confirm now restores the idle button state fully
+  (verified: reveal → reset → button reads "Show answer", no armed class).
+- **Grid answered state neutralised** — answered cells are solid dark again, not green
+  (green wrongly implied "correct"; the site only knows "attempted").
+- **Accent colour swapped to blue** — light #0969da, dark #58a6ff (breadcrumbs-current,
+  question numbers, progress line, TOC numbers, topic bars).
+- **Dark mode is GitHub dark** — bg #0d1117, text #e6edf3, borders #30363d, muted
+  #8b949e, surface #161b22, success #3fb950, danger #f85149.
+- **Question separation improved within the divider layout** — more vertical padding
+  per question and the question number now carries the accent colour.
+
+Verified by puppeteer at 1440px: reset bug repro fixed; dark paper and dark guide
+screenshots clean; validate.py passes; no JS errors.
