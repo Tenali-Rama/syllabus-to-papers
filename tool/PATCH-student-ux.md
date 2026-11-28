@@ -331,3 +331,15 @@ upgrade instead:
 
 Verified by puppeteer at 1440px, light + dark: rows, # tags, chevron, kbsel highlight;
 validate.py passes.
+
+## Pass 18 — Things 3 theme (same day)
+
+Full palette re-skin to Things 3's design language:
+- light: white canvas, calm grays (#1d1d1f text / #85858b muted / #e8e8ec separators /
+  #f6f6f8 surfaces), signature Things blue #4778c2
+- dark: Things' warm dark grays (#1c1c1f bg / #28282c surfaces / #333338 borders),
+  lighter blue #6f9ce0, softer ok/no (#4cc38a / #e5484d)
+- answered grid cells are now filled Things-blue with a white numeral - the site's own
+  "checked todo" moment; current cell keeps its outline
+
+Verified by puppeteer at 1440px light + dark; validate.py passes.
