@@ -178,3 +178,19 @@ validate.py passes, no JS errors.
 
 Verified by puppeteer at 1440px: reset bug repro fixed; dark paper and dark guide
 screenshots clean; validate.py passes; no JS errors.
+
+## Pass 9 — GitHub identity + speed (same day)
+
+- **Root cause of the slowdown** found: the font stack had grown to six variable-woff2
+  files (~239KB on disk) across three families, including Source Serif 4 that was no
+  longer referenced at all. The site now ships ONE family — **Jost, the open-source
+  Futura revival** (per request) — two files, ~56KB transferred, preloaded in <head> so
+  text never flashes a fallback. Total page weight ~230KB including KaTeX.
+- **GitHub look in both modes** — light mode is now GitHub light (bg #fff, text
+  #1f2328, borders #d1d9de, surface #f6f8fa, muted #59636e); dark stays GitHub dark.
+- **Accent moved to GitHub purple** — #8250df light / #ab7df8 dark (breadcrumb-current,
+  question numbers, progress line, TOC, topic bars).
+- Lora and Source Serif 4 dependencies removed.
+
+Verified by puppeteer: ~230KB total page weight, fonts 56KB, light+dark screenshots
+clean; validate.py passes.

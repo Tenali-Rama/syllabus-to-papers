@@ -63,6 +63,8 @@ def page(title, rel, main, rail, crumbs=None, search=False, math=False, main_att
     return f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 {THEME_INIT_JS}<title>{html.escape(title)}</title>
+<link rel="preload" href="{rel}fonts/jost-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{rel}fonts/jost-latin-wght-italic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{rel}style.css">{kx}</head><body>
 <div class="wrap"><header class="hd">{head}{extra_hd}<button class="tg" id="tg" type="button" aria-label="Switch light or dark">{MOON}</button></header>
 <div class="sp" id="sp" hidden><i></i></div>
@@ -156,11 +158,10 @@ def main():
     kdist = os.path.join(ROOT, "tool", "node_modules", "katex", "dist")
     if not os.path.isdir(kdist):
         sys.exit("katex missing: run `npm install --prefix tool` first")
-    os.makedirs(os.path.join(OUT, "fonts"))                              # self-hosted UI and reading fonts
-    for pkg, face in (("source-sans-3", "source-sans-3"), ("source-serif-4", "source-serif-4"), ("lora", "lora")):
-        fdir = os.path.join(ROOT, "tool", "node_modules", "@fontsource-variable", pkg, "files")
-        for style in ("normal", "italic"):
-            shutil.copy(os.path.join(fdir, f"{face}-latin-wght-{style}.woff2"), os.path.join(OUT, "fonts"))
+    os.makedirs(os.path.join(OUT, "fonts"))                              # self-hosted UI font: Jost (open Futura revival)
+    fdir = os.path.join(ROOT, "tool", "node_modules", "@fontsource-variable", "jost", "files")
+    for style in ("normal", "italic"):
+        shutil.copy(os.path.join(fdir, f"jost-latin-wght-{style}.woff2"), os.path.join(OUT, "fonts"))
     os.makedirs(os.path.join(OUT, "katex"))
     shutil.copy(os.path.join(kdist, "katex.min.css"), os.path.join(OUT, "katex"))
     shutil.copytree(os.path.join(kdist, "fonts"), os.path.join(OUT, "katex", "fonts"))
