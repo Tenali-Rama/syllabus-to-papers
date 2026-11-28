@@ -75,7 +75,7 @@ h1{font-size:1.75em;line-height:1.2;margin:0 0 4px;font-weight:700;letter-spacin
 .inl{margin-top:12px}.inl .tl{flex-direction:row;flex-wrap:wrap;gap:6px}.inl .tl a,.inl .tl button{border:1px solid var(--ln);margin:0;border-radius:99px;padding:3px 12px}.inl .tl em{display:none}
 /* question number grid */
 .gr{display:grid;grid-template-columns:repeat(auto-fill,minmax(40px,1fr));gap:8px}
-.gr button{height:40px;display:flex;align-items:center;justify-content:center;border:1px solid var(--ln);border-radius:6px;font-variant-numeric:tabular-nums;transition:background .18s ease,color .18s ease,border-color .18s ease,transform .18s ease}
+.gr button{height:40px;font-size:.82em;font-weight:650;display:flex;align-items:center;justify-content:center;border:1px solid var(--ln);border-radius:6px;font-variant-numeric:tabular-nums;transition:background .18s ease,color .18s ease,border-color .18s ease,transform .18s ease}
 .gr button:not(.d):hover{background:var(--hl)}.gr .d:hover{opacity:.85}
 .gr .d{background:var(--tx);color:var(--bg);border-color:var(--tx);animation:gr-pop .25s ease}
 .gr .c{outline:2px solid var(--lk);outline-offset:2px;font-weight:700;animation:gr-ring .5s ease}
@@ -93,10 +93,10 @@ h1{font-size:1.75em;line-height:1.2;margin:0 0 4px;font-weight:700;letter-spacin
 .fab{transition:opacity .25s ease,transform .25s ease}
 .fab.hide{opacity:0;pointer-events:none;transform:scale(.88)}
 /* progress bar (rail and mobile sheet) */
-.pb{height:6px;border-radius:99px;background:var(--ln);overflow:hidden;margin:0 0 16px}
-.pb i{display:block;height:100%;width:0;background:var(--pg);border-radius:inherit;transition:width .35s ease}
+.pb{height:7px;border-radius:99px;background:var(--ln);overflow:hidden;margin:0 0 16px}
+.pb i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,color-mix(in srgb,var(--pg) 45%,var(--bg)),var(--pg));transition:width .35s ease}
 .pb.full i{background:var(--ok)}
-@media(prefers-reduced-motion:reduce){.pb i,.fab,.fab .rf{transition:none}.gr button{transition:none}.gr .d,.gr .c,.sheet:not([hidden]) .panel .gr button,.q.flash{animation:none}}
+@media(prefers-reduced-motion:reduce){.pb i,.sp i,.fab,.fab .rf{transition:none}.gr button{transition:none}.gr .d,.gr .c,.sheet:not([hidden]) .panel .gr button,.q.flash{animation:none}}
 .sheet{position:fixed;inset:0;z-index:20;display:flex;align-items:flex-end}
 .scrim{position:absolute;inset:0;background:rgba(0,0,0,.4)}
 .panel{position:relative;width:100%;max-height:70vh;overflow:auto;background:var(--bg);border-radius:16px 16px 0 0;padding:20px 20px calc(24px + env(safe-area-inset-bottom,0px))}
@@ -205,9 +205,12 @@ pre{background:var(--hl);border-radius:6px;padding:12px 16px;overflow-x:auto}pre
 .tset button{min-height:36px;padding:4px 12px;border:1px solid var(--tx);border-radius:8px;background:var(--tx);color:var(--bg);font-weight:600;font-size:.9em}
 /* study-guide reading progress in the top bar */
 .rd{display:inline-flex;align-items:center;min-height:38px;padding:0 10px;border:1px solid var(--ln);border-radius:99px;color:var(--sub);font-size:.85em;font-weight:600;font-variant-numeric:tabular-nums;flex:none}
-/* thin progress line pinned under the frozen header: scroll % on guides, answered % on papers */
-.sp{position:fixed;top:56px;left:0;right:0;height:3px;z-index:9;pointer-events:none}
-.sp i{display:block;height:100%;width:0;background:var(--pg);transition:width .3s ease}
+/* thin progress line pinned under the frozen header: scroll % on guides, answered % on papers.
+   Cozy version: soft gradient with a little knob riding the tip */
+.sp{position:fixed;top:56px;left:0;right:0;height:4px;z-index:9;pointer-events:none}
+.sp i{position:relative;display:block;height:100%;width:0;border-radius:0 99px 99px 0;background:linear-gradient(90deg,color-mix(in srgb,var(--pg) 45%,var(--bg)),var(--pg));transition:width .35s ease}
+.sp i::after{content:"";position:absolute;right:-4px;top:50%;transform:translateY(-50%);width:10px;height:10px;border-radius:50%;background:var(--pg);box-shadow:0 0 8px color-mix(in srgb,var(--pg) 60%,transparent)}
+.sp.full i::after{box-shadow:0 0 10px color-mix(in srgb,var(--pg) 80%,transparent)}
 
 /* ---- PATCH-student-ux: exam timer, guarded reveal, tablet fixes ---- */
 /* exam timer chip in the header */

@@ -293,3 +293,14 @@ fixed); validate.py passes.
 
 Verified by puppeteer at 1440px: section chips visible at scroll-landing, guide labels
 styled; validate.py passes.
+
+## Pass 16 — grid numerals + cozy progress (same day)
+
+- **Grid numerals** — smaller (.82em) and thicker (weight 650) so they sit properly
+  inside the 40px cells instead of nearly filling them.
+- **Progress bars, cozy edition** — the under-header line is now a soft gradient with
+  rounded end-cap and a little knob dot riding the tip (with a gentle glow); the
+  rail/sheet progress bars get the same gradient treatment. Reduced-motion keeps them
+  static.
+
+Verified by puppeteer at 1440px, light + dark; validate.py passes.
