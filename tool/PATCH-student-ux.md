@@ -482,3 +482,13 @@ the stylesheet: block layout, 118px right reserve, count pinned top-right.
 
 Verified: title box right edge (211px) clears count left edge (252px) — no overlap;
 screenshot confirmed; validate.py passes.
+
+## Pass 33 — TOC hover underline + plane z-index (same day)
+
+- Old duplicate TOC rule forced text-decoration:underline on hover in "In this guide" —
+  removed (both copies); hover now shows the calm tinted highlight only.
+- Progress line z-index raised 9 → 11 so the paper-plane tip never slides under the
+  sticky header while scrolling.
+
+Verified: TOC hover decoration none + tinted highlight; plane fully visible at the tip
+during scroll; validate.py passes.
