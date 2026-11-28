@@ -509,3 +509,10 @@ during scroll; validate.py passes.
   an untouched bar; appears with the first answer / first scroll.
 
 Verified by puppeteer at 1440/800/390px; validate.py passes.
+
+## Pass 34 — double bottom divider fixed (same day)
+
+Papers end with a `---` before the answer key; after the key is split off, that stray
+rule rendered as a second divider below the last question's own border. transform()
+now strips trailing `---` from the question markdown. Verified: single divider at
+paper bottom across all pages (build-wide fix); validate.py passes.

@@ -125,7 +125,8 @@ def mcq_letter(answer):
 
 def transform(body, key_md):
     """Wrap each question. Returns (new_markdown, stats); stats['labels'] lists the questions in order."""
-    keys = parse_key(key_md)
+    body = re.sub(r"(\n---\s*)+$", "\n", body)    # papers end with a --- before the answer key; after the key is
+    keys = parse_key(key_md)                      # split off, that stray rule would paint a second bottom line
     lines = body.split("\n")
     starts = [i for i, l in enumerate(lines) if LABEL.match(l)]
     if not starts:
