@@ -599,3 +599,14 @@ question's own border-bottom — the "double line" at every section boundary.
 transform() now strips all standalone `---` lines from the question body (section
 chips already mark the boundaries). Verified: single divider, `<hr>` count 0 in
 rendered papers; validate.py passes.
+
+## Pass 39 — answer box recoloured (same day)
+
+The answer box was green (ok tint + green bar) — it read as "you answered correctly"
+even when the answer was revealed after a wrong pick, or in guides where there's no
+right/wrong at all. It's now a neutral accent **information panel**: Things-blue left
+bar + faint blue tint + small-caps ANSWER/WHY label. True green/red stays only where
+it's semantically real: the MCQ option marks and the grid cells.
+
+Verified by puppeteer, light + dark, incl. the wrong-answer case (grid cell red,
+option marked ✗, answer box neutral).
