@@ -4,9 +4,8 @@ All notable changes to the site (tool/ + content pipeline) are documented here.
 Format follows [Keep a Changelog](https://keepachangelog.com/) conventions; entries
 are grouped by theme rather than by individual commit.
 
-Full iteration history with per-pass reasoning and verification notes:
-[`tool/patches/2026-11-28-ux-overhaul.md`](patches/2026-11-28-ux-overhaul.md)
-(40 passes, all screenshot/puppeteer verified, 2026-11-28).
+Detailed history: `git log` — the overhaul ran as 40 screenshot-verified passes
+on 2026-11-28, each a separate commit with its own verification notes.
 
 ---
 
@@ -62,3 +61,10 @@ Full iteration history with per-pass reasoning and verification notes:
   params; solid fallbacks for every `color-mix()` background (older mobile
   engines); generator's internal tag-note lines and standalone `---` separators
   stripped at build time; pruned 3 unused font packages.
+
+### Iteration log (pass order)
+
+The overhaul ran as 40 screenshot-verified passes in a single day; every pass is a
+commit with full details in `git log`. Order of work: tablet/phone fixes → timer →
+guard redesign → reading overhaul (fonts, palette) → keyboard control → search
+redesign → Things palette → final polish and bug sweep.
