@@ -125,8 +125,10 @@ def mcq_letter(answer):
 
 def transform(body, key_md):
     """Wrap each question. Returns (new_markdown, stats); stats['labels'] lists the questions in order."""
-    body = re.sub(r"(\n---\s*)+$", "\n", body)    # papers end with a --- before the answer key; after the key is
-    keys = parse_key(key_md)                      # split off, that stray rule would paint a second bottom line
+    body = "\n".join(l for l in body.split("\n")   # standalone --- lines are md separators between sections; the
+                     if not re.match(r"^\s*---+\s*$", l))  # section chips already mark those - a stray rule here
+    body = re.sub(r"(\n---\s*)+$", "\n", body)     # painted a double line at every section boundary
+    keys = parse_key(key_md)
     lines = body.split("\n")
     starts = [i for i, l in enumerate(lines) if LABEL.match(l)]
     if not starts:

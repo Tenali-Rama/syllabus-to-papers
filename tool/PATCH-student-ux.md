@@ -590,3 +590,12 @@ Found + fixed during verification: a missing SUG_ICONS definition (patch script
 failure) threw ReferenceErrors and silently killed the dropdown — search-index
 suggestions never appeared. Now verified: 12 items with icons, footer, empty state,
 no JS errors, light + dark.
+
+## Pass 37b — double divider at section boundaries fixed (same day)
+
+Every paper's markdown carries standalone `---` separators between module sections.
+After the answer-key split those painted a stray `<hr>` ~20px under the last
+question's own border-bottom — the "double line" at every section boundary.
+transform() now strips all standalone `---` lines from the question body (section
+chips already mark the boundaries). Verified: single divider, `<hr>` count 0 in
+rendered papers; validate.py passes.
