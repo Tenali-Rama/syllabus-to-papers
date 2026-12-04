@@ -309,9 +309,39 @@
   /* ---- exam timer: papers and study guides; the duration is typed straight into the frozen top bar ---- */
   var tmb = document.getElementById("tmb"), tsheet = document.getElementById("tsheet");
   if (tmb && tsheet) {
-    var TK = "papers-timer:" + location.pathname, T = get(TK, null), iv = null,
-        tmin = document.getElementById("tmin"), tset = document.getElementById("tset");
+    var TK = "papers-timer:" + location.pathname, HK = "papers-timer-hist", T = get(TK, null), iv = null,
+        H = get(HK, []),
+        tmin = document.getElementById("tmin"), tset = document.getElementById("tset"),
+        tmin2 = document.getElementById("tmin2"), tnewrow = document.getElementById("tnewrow"),
+        thist = document.getElementById("thist"), thbody = document.getElementById("thistbody");
     function fmt(x) { var m = Math.floor(x / 60), s2 = x % 60; return m + ":" + (s2 < 10 ? "0" : "") + s2; }
+    /* ---- history: every finished (or abandoned-with-progress) timer, newest first, grouped by day ---- */
+    function hist(dur, ran) {
+      if (ran > 0) {
+        H.unshift({ d: dur, ran: ran, at: Date.now() });
+        H = H.slice(0, 60);                                       // keep the last hour's worth of sessions
+        put(HK, H);
+      }
+      thdraw();
+    }
+    function thdraw() {
+      var days = {}, order = [];
+      H.forEach(function (e) {
+        var d = new Date(e.at),
+            k = d.getFullYear() + "-" + d.getMonth() + "-" + d.getDate();
+        if (!days[k]) { days[k] = { label: d.toLocaleDateString(undefined, { weekday: "short", year: "numeric", month: "short", day: "numeric" }), items: [] }; order.push(k); }
+        days[k].items.push(e);
+      });
+      thist.hidden = !order.length;
+      thbody.innerHTML = order.map(function (k) {
+        var g = days[k], tot = g.items.reduce(function (a, e) { return a + e.ran; }, 0);
+        return '<div class="thd">' + g.label + "<span>" + fmt(tot) + " total</span></div>"
+          + g.items.map(function (e) {
+              return '<div class="thi"><span>' + fmt(e.ran) + "</span><small>"
+                + new Date(e.at).toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit" }) + "</small></div>";
+            }).join("");
+      }).join("");
+    }
     function tdraw() {
       var s = tmb.querySelector("span");
       tmb.classList.toggle("on", !!T && T.left > 0);
@@ -349,26 +379,36 @@
       iv = setInterval(function () {
         if (T && T.end) {
           T.left = Math.max(0, Math.round((T.end - Date.now()) / 1000));
-          if (T.left === 0) { T.end = null; if (!T.rang) { T.rang = 1; tAlarm(); } }
+          if (T.left === 0) { T.end = null; if (!T.rang) { T.rang = 1; hist(T.dur, T.dur); tAlarm(); } }
           tdraw();
         }
       }, 500);
     }
-    function tstart(sec) { T = { left: sec, end: Date.now() + sec * 1000 }; trun(); tdraw(); tset.hidden = true; tsheet.hidden = true; }
+    function tstart(sec) { T = { left: sec, end: Date.now() + sec * 1000, dur: sec }; trun(); tdraw(); tset.hidden = true; tsheet.hidden = true; }
+    function tgo(inp) { var v = parseInt(inp.value, 10); if (v > 0 && v <= 480) tstart(v * 60); }
     function tpanel() {
       var q2 = function (id) { return tsheet.querySelector(id); };
       q2("#trunrow").hidden = !T;
       q2("#tpause").hidden = !T || !T.end;
       q2("#tresume").hidden = !T || !!T.end || T.left === 0;
       q2("#treset").hidden = !T;
-      if (T) q2("#tstat").textContent = T.left === 0 ? "Time is up." : (T.end ? fmt(T.left) + " left" : "Paused at " + fmt(T.left));
+      q2("#tstat").textContent = !T ? "" : (T.left === 0 ? "Time is up." : (T.end ? fmt(T.left) + " left" : "Paused at " + fmt(T.left)));
+      q2("#tnewrow").hidden = !!T && T.left > 0;                  // a new timer can be chained once this one is done
+      thdraw();
     }
     document.addEventListener("click", function (ev) {
       var c = ev.target;
-      if (c.closest("#tgo")) { var v = parseInt(tmin.value, 10); if (v > 0 && v <= 480) tstart(v * 60); }
+      if (c.closest("#tgo")) { tgo(tmin); }
+      else if (c.closest("#tgo2")) { tgo(tmin2); }
       else if (c.closest("#tpause")) { if (T && T.end) { T.left = Math.max(0, Math.round((T.end - Date.now()) / 1000)); T.end = null; tstop(); tdraw(); tpanel(); } }
       else if (c.closest("#tresume")) { if (T && !T.end && T.left > 0) { T.end = Date.now() + T.left * 1000; trun(); tdraw(); tpanel(); } }
-      else if (c.closest("#treset")) { T = null; tstop(); tdraw(); tset.hidden = true; tsheet.hidden = true; }
+      else if (c.closest("#treset")) {
+        if (T) {
+          if (T.end) T.left = Math.max(0, Math.round((T.end - Date.now()) / 1000));
+          if (!T.rang && T.dur) hist(T.dur, T.dur - T.left);      // abandoned mid-run: keep the time actually spent
+        }
+        T = null; tstop(); tdraw(); tset.hidden = true; tsheet.hidden = true;
+      }
       else if (c.closest("#tclose")) { tsheet.hidden = true; }
       else if (c.closest("#tmb")) {
         if (!T) { tset.hidden = !tset.hidden; if (!tset.hidden) tmin.focus(); }   // idle: type the duration in the top bar
@@ -376,9 +416,8 @@
       }
       else if (!c.closest("#tset") && !c.closest("#tsheet")) { tset.hidden = true; tsheet.hidden = true; }
     });
-    tmin.addEventListener("keydown", function (ev) {
-      if (ev.key === "Enter") { var v = parseInt(tmin.value, 10); if (v > 0 && v <= 480) tstart(v * 60); }
-    });
+    tmin.addEventListener("keydown", function (ev) { if (ev.key === "Enter") tgo(tmin); });
+    tmin2.addEventListener("keydown", function (ev) { if (ev.key === "Enter") tgo(tmin2); });
     document.addEventListener("keydown", function (ev) {
       if (ev.key === "Escape") { tset.hidden = true; tsheet.hidden = true; }
     });
