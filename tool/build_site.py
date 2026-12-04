@@ -20,6 +20,9 @@ import practice
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "site")
 ASSETS = os.path.join(ROOT, "tool", "site")
+# cache-buster: bumps automatically whenever a shipped asset changes, so browsers
+# pick up new practice.js/style.css instead of serving their cached copy
+ASSET_V = str(int(max(os.path.getmtime(os.path.join(ASSETS, f)) for f in ("style.css", "practice.js"))))
 BRAND = "Papers"
 KINDS = ["study", "easy", "medium", "hard"]
 
@@ -65,11 +68,11 @@ def page(title, rel, main, rail, crumbs=None, search=False, math=False, main_att
 {THEME_INIT_JS}<title>{html.escape(title)}</title>
 <link rel="preload" href="{rel}fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="{rel}fonts/atkinson-hyperlegible-next-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="{rel}style.css?v=20261128">{kx}</head><body>
+<link rel="stylesheet" href="{rel}style.css?v={ASSET_V}">{kx}</head><body>
 <div class="wrap"><header class="hd">{head}{extra_hd}<button class="tg" id="tg" type="button" aria-label="Switch light or dark">{MOON}</button></header>
 <div class="sp" id="sp" hidden><i></i></div>
 <div class="cols"><main{main_attrs}>{main}</main><aside class="rail">{rail}</aside></div></div>
-<script src="{rel}practice.js?v=20261128" defer></script></body></html>"""
+<script src="{rel}practice.js?v={ASSET_V}" defer></script></body></html>"""
 
 
 def split_frontmatter(text):
