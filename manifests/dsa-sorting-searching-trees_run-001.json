@@ -1,0 +1,14 @@
+{
+  "syllabus": "dsa-sorting-searching-trees",
+  "run": "run-001_2026-12-04",
+  "date": "2026-12-04",
+  "status": "accepted",
+  "reviewer_score": "76/90",
+  "papers": [
+    {"difficulty": "easy", "file": "easy.md", "marks": 100},
+    {"difficulty": "medium", "file": "medium.md", "marks": 100},
+    {"difficulty": "hard", "file": "hard.md", "marks": 100}
+  ],
+  "modules_covered": 4,
+  "notes": "First run for this course. Scheme adapted from the supplied end-term sample paper (blanks + short answer + long answer): A 20x1, B 15x3, C 5x7 = 100 marks / 3 h. Machine QA: 53 stem-derived numerical checks (verify.py) and 12 structural groups (qa_check.py) all pass. No prior run superseded."
+}

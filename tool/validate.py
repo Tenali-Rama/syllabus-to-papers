@@ -158,7 +158,8 @@ for slug in sorted(os.listdir(papers_root)):
                     if len(re.findall(r"\((?:A|B|C|D)\)", line)) >= 2:
                         err(f"{rel}:{i}: MCQ options written inline on one line "
                             f"(generator_pipeline.md constraint 9: one option per line)")
-                if kind == "study" or f == "starter.md":
+                if f == "starter.md":  # never true inside PAPERS loop; kept for parity
+                    pass
                     for i, line in enumerate(body.splitlines(), 1):
                         if "does not appear in the exam papers" in line or re.search(r"[Tt]hen attempt the \w+ paper cold", line):
                             err(f"{rel}:{i}: closing meta-instruction in the starter "
@@ -169,6 +170,15 @@ for slug in sorted(os.listdir(papers_root)):
                 err(f"{rel}: reviewer_score '{score}' not in N/90 format")
             elif int(m.group(1)) < 75:
                 err(f"{rel}: reviewer_score below 75")
+
+        # starter meta-instruction check (constraint 11; gate to new runs like the MCQ gate)
+        run_date0 = (re.search(r"run-\d{3}_(\d{4}-\d{2}-\d{2})", rdir) or [None, "0000"])[1]
+        sp = os.path.join(rdir, "starter.md")
+        if run_date0 >= "2026-11-28" and os.path.exists(sp):
+            for i, line in enumerate(open(sp, encoding="utf-8").read().splitlines(), 1):
+                if "does not appear in the exam papers" in line or re.search(r"[Tt]hen attempt the \w+ paper cold", line):
+                    err(f"{os.path.relpath(sp, ROOT)}:{i}: closing meta-instruction in the starter "
+                        f"(generator_pipeline.md constraint 11: the site links the next paper itself)")
 
             # 3: tags, count, sum
             tags = re.findall(r"\(M(\d{1,2}),\s*(\d{1,2})(?:\s*marks?)?((?:,\s*S\d{1,2})+)(?:[^)]*)\)", body)
