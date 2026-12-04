@@ -211,6 +211,7 @@ def main():
                             + '<div class="trow" id="trunrow" hidden><span id="tstat"></span>'
                         '<button type="button" id="tpause" hidden>Pause</button>'
                         '<button type="button" id="tresume" hidden>Resume</button>'
+                        '<button type="button" id="tedit" hidden>Edit</button>'
                         '<button type="button" id="treset" hidden>Reset</button></div>'
                         '<div class="trow" id="tnewrow" hidden>'
                         '<input id="tmin2" type="text" inputmode="numeric" placeholder="Minutes, e.g. 90" aria-label="New timer minutes">'

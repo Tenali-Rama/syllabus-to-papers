@@ -309,7 +309,7 @@
   /* ---- exam timer: papers and study guides; the duration is typed straight into the frozen top bar ---- */
   var tmb = document.getElementById("tmb"), tsheet = document.getElementById("tsheet");
   if (tmb && tsheet) {
-    var TK = "papers-timer:" + location.pathname, HK = "papers-timer-hist", T = get(TK, null), iv = null,
+    var TK = "papers-timer:" + location.pathname, HK = "papers-timer-hist", T = get(TK, null), iv = null, E = 0,
         H = get(HK, []),
         tmin = document.getElementById("tmin"), tset = document.getElementById("tset"),
         tmin2 = document.getElementById("tmin2"), tnewrow = document.getElementById("tnewrow"),
@@ -384,16 +384,18 @@
         }
       }, 500);
     }
-    function tstart(sec) { T = { left: sec, end: Date.now() + sec * 1000, dur: sec }; trun(); tdraw(); tset.hidden = true; tsheet.hidden = true; }
+    function tstart(sec) { T = { left: sec, end: Date.now() + sec * 1000, dur: sec }; E = 0; trun(); tdraw(); tset.hidden = true; tsheet.hidden = true; }
     function tgo(inp) { var v = parseInt(inp.value, 10); if (v > 0 && v <= 480) tstart(v * 60); }
     function tpanel() {
       var q2 = function (id) { return tsheet.querySelector(id); };
       q2("#trunrow").hidden = !T;
-      q2("#tpause").hidden = !T || !T.end;
-      q2("#tresume").hidden = !T || !!T.end || T.left === 0;
-      q2("#treset").hidden = !T;
-      q2("#tstat").textContent = !T ? "" : (T.left === 0 ? "Time is up." : (T.end ? fmt(T.left) + " left" : "Paused at " + fmt(T.left)));
-      q2("#tnewrow").hidden = !!T && T.left > 0;                  // a new timer can be chained once this one is done
+      q2("#tpause").hidden = !T || !T.end || !!E;
+      q2("#tresume").hidden = !T || !!T.end || T.left === 0 || !!E;
+      q2("#tedit").hidden = !T || T.left === 0 || !!E;
+      q2("#treset").hidden = !T || !!E;
+      q2("#tstat").textContent = !T ? "" : (E ? "Editing — type the corrected minutes."
+                                             : (T.left === 0 ? "Time is up." : (T.end ? fmt(T.left) + " left" : "Paused at " + fmt(T.left))));
+      q2("#tnewrow").hidden = !!T && T.left > 0 && !E;            // visible when idle, done, or editing
       thdraw();
     }
     document.addEventListener("click", function (ev) {
@@ -402,12 +404,19 @@
       else if (c.closest("#tgo2")) { tgo(tmin2); }
       else if (c.closest("#tpause")) { if (T && T.end) { T.left = Math.max(0, Math.round((T.end - Date.now()) / 1000)); T.end = null; tstop(); tdraw(); tpanel(); } }
       else if (c.closest("#tresume")) { if (T && !T.end && T.left > 0) { T.end = Date.now() + T.left * 1000; trun(); tdraw(); tpanel(); } }
+      else if (c.closest("#tedit")) {                             // wrong duration? pause and let the input be corrected
+        if (T && T.left > 0) {
+          if (T.end) { T.left = Math.max(0, Math.round((T.end - Date.now()) / 1000)); T.end = null; tstop(); }
+          E = 1; tmin2.value = Math.max(1, Math.ceil(T.left / 60)) || "";
+          tdraw(); tpanel(); tmin2.focus();
+        }
+      }
       else if (c.closest("#treset")) {
         if (T) {
           if (T.end) T.left = Math.max(0, Math.round((T.end - Date.now()) / 1000));
           if (!T.rang && T.dur) hist(T.dur, T.dur - T.left);      // abandoned mid-run: keep the time actually spent
         }
-        T = null; tstop(); tdraw(); tset.hidden = true; tsheet.hidden = true;
+        T = null; E = 0; tstop(); tdraw(); tset.hidden = true; tsheet.hidden = true;
       }
       else if (c.closest("#tclose")) { tsheet.hidden = true; }
       else if (c.closest("#tmb")) {
