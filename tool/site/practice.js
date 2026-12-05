@@ -393,8 +393,13 @@
       q2("#tresume").hidden = !T || !!T.end || T.left === 0 || !!E;
       q2("#tedit").hidden = !T || T.left === 0 || !!E;
       q2("#treset").hidden = !T || !!E;
-      q2("#tstat").textContent = !T ? "" : (E ? "Editing — type the corrected minutes."
-                                             : (T.left === 0 ? "Time is up." : (T.end ? fmt(T.left) + " left" : "Paused at " + fmt(T.left))));
+      q2("#tstat").textContent = !T ? "" : (E ? "Type the corrected minutes below."
+                                             : (T.left === 0 ? "Time is up — ready for another round?"
+                                             : (T.end ? fmt(T.left) + " left" : "Paused at " + fmt(T.left))));
+      var ck = q2("#tclock");                                     // the big glanceable countdown
+      ck.textContent = T ? fmt(T.left) : "0:00";
+      ck.classList.toggle("up", !!T && T.left === 0);
+      q2("#tbarfill").style.width = (T && T.dur ? Math.round(T.left / T.dur * 100) : 0) + "%";
       q2("#tnewrow").hidden = !!T && T.left > 0 && !E;            // visible when idle, done, or editing
       thdraw();
     }
