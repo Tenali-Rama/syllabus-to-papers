@@ -15,3 +15,5 @@ jobs:
           python-version: "3.12"
       - name: Validate repo structure and papers
         run: python tool/validate.py
+      - name: Check images and figure references
+        run: python tool/check_media.py

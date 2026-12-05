@@ -282,13 +282,16 @@ def main():
     # ---- standalone study-guide pages ----
     GUIDE_HEAD = re.compile(r"^<!--.*?-->\n+#[^\n]*\n+(?:\n>.*\n)*", re.S)   # repo header comment, H1, "Source:" blockquote
     def inline_svgs(h, slug):
-        """Embed the study-guide's SVG diagrams directly into the page so they always render."""
+        """Embed the study-guide's SVG diagrams directly into the page (they always render) as figures with captions."""
         def rep(m):
             f = os.path.join(ROOT, "papers", slug, "study-guide", os.path.basename(m.group(1)))
             if not os.path.exists(f):
                 return m.group(0)
-            return re.sub(r"<\?xml[^>]*\?>\s*", "", open(f, encoding="utf-8").read())
-        return re.sub(r'<img src="([^"]+\.svg)"[^>]*>', rep, h)
+            svgtxt = re.sub(r"<\?xml[^>]*\?>\s*", "", open(f, encoding="utf-8").read())
+            alt = (m.group(2) or "").strip()
+            cap = f"<figcaption>{html.escape(alt)}</figcaption>" if alt else ""
+            return f'<figure class="fig">{svgtxt}{cap}</figure>'
+        return re.sub(r'<img src="([^"]+\.svg)"(?:[^>]*?alt="([^"]*)")?[^>]*>', rep, h)
     cards = svg('<rect x="8" y="3" width="13" height="17" rx="2"/><path d="M4 7v12a2 2 0 0 0 2 2h9"/>', 17)
     guide_extras = (f'<button class="stb" id="stb" type="button" aria-label="Story mode: swipe through the guide one card at a time" title="Story mode">{cards}<span hidden>Cards</span></button>'
                     + '<span class="rd" id="rd">0%</span>')
