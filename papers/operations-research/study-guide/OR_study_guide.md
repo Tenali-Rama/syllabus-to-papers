@@ -10,15 +10,16 @@ A topic-by-topic study guide for the Operations Research exam: concepts, methods
 ## Contents
 
 1.  [Big picture: what the course covers](#big-picture)
-2.  [1. Game theory](#9-formula-sheet)
-3.  [2. Linear programming: simplex](#2c-graphical-lp)
-4.  [3. Integer programming: branch and bound](#2c-graphical-lp)
+2.  [1. Game theory](#1-game-theory)
+3.  [2. Linear programming: simplex](#2-linear-programming-simplex-method)
+4.  [3. Integer programming: branch and bound](#3-integer-programming-branch-and-bound)
 5.  [4. CPM / PERT project networks](#4-cpm--pert-project-networks)
 6.  [5. Maximal flow](#5-maximal-flow)
-7.  [6. Queuing theory (intro only)](#8-question-type-catalogue)
-8.  [7. LINGO / coding](#7a-game-theory-model-in-lingo)
+7.  [6. Queuing theory](#6-queuing-theory)
+8.  [7. LINGO / coding](#7-lingo--coding)
 9.  [8. QUESTION TYPE CATALOGUE](#8-question-type-catalogue)
 10. [9. FORMULA SHEET](#9-formula-sheet)
+11. [10. TEN MISTAKES THAT COST MARKS](#10-ten-mistakes-that-cost-marks)
 
 ## Big picture
 
@@ -31,8 +32,8 @@ The topics after simplex are: CPM/PERT, branch and bound, game theory, maximal f
 | CPM / PERT | **HIGH-YIELD** |
 | Integer LP, branch and bound | **HIGH-YIELD** |
 | Simplex method (max, tableaux) | Long worked set |
-| Queuing theory | Definitions only, no formulas |
-| LINGO code | Game LP and max-flow LP models |
+| Queuing theory | Concepts and disciplines (slides) plus M/M/1 formulas and a worked example |
+| LINGO code | Game LP and max-flow LP models; grammar, first model and integer (`@GIN`) models in 7c to 7f |
 
 ## 1. Game theory
 
@@ -320,7 +321,6 @@ Method: draw each constraint line, shade the feasible region, evaluate $Z$ at ev
 
 ![Feasible region of ILP-1 (shaded), corners and Z=8x_1+5x_2.](figure-1.svg)
 
-*Feasible region of ILP-1 (shaded), corners and $Z=8x_1+5x_2$.*
 
 | Node | Extra constraint | LP optimum | $Z$ | Status |
 |----|----|----|----|----|
@@ -334,7 +334,6 @@ Method: draw each constraint line, shade the feasible region, evaluate $Z$ at ev
 
 ![Branch-and-bound tree for ILP-1.](figure-2.svg)
 
-*Branch-and-bound tree for ILP-1.*
 
 Answer: $x_1=5$, $x_2=0$, $Z=40$. Corner values: $(0,6)=30$, $(5,0)=40$, $(3.75,2.25)=41.25$ (hence root $Z=41.25$). Intersection of the two constraints: $x_1=6-x_2$, $9(6-x_2)+5x_2=45$, $x_2=9/4$.
 
@@ -344,7 +343,6 @@ Answer: $x_1=5$, $x_2=0$, $Z=40$. Corner values: $(0,6)=30$, $(5,0)=40$, $(3.75,
 
 ![Feasible region of ILP-2 (shaded), objective Z=x_1+x_2.](figure-3.svg)
 
-*Feasible region of ILP-2 (shaded), objective $Z=x_1+x_2$.*
 
 | SP   | Extra constraint         | LP optimum            | $Z$ | Status         |
 |------|--------------------------|-----------------------|-------|----------------|
@@ -389,6 +387,10 @@ Conclusion: SP-1 also gives $(3,2)$ with $Z=5$, so there are three integer optim
 4.  Critical event: $E_i=L_i$. Critical activity: $E_i=L_i$, $E_j=L_j$ and $E_j-E_i=D_{ij}$. Critical path = chain of critical activities. Project completion time = $E$ of the last event (for example $22=22$ at the end node).
 5.  PERT only: compute $t_e$ for each activity, then the probability of completion by a due date with $Z$.
 
+Activity form (same answer, handy when the table is given as activities rather than events): $ES$ = max $EF$ of predecessors; $EF=ES+d$; $LF$ = min $LS$ of successors; $LS=LF-d$; slack $=LS-ES$ ($=LF-EF$). Slack 0 means critical. Project time = largest $EF$. Two paths can tie, so list every critical path.
+
+PERT confidence levels: $T=T_e+z\sqrt{\sum\sigma^2}$ with $z=1.28$ (90%), $1.645$ (95%), $2.33$ (99%). Round the number of days **up**: a rounded-down figure gives less than the required confidence.
+
 ### 4c. QUESTION TYPES
 
 **CPM-1 Draw network, find critical path and completion time (6 activities) (HIGH-YIELD)**. Template: "Given the activity table, draw the network, find the critical path and project completion time."
@@ -404,7 +406,6 @@ Conclusion: SP-1 also gives $(3,2)$ with $Z=5$, so there are three integer optim
 
 ![CPM-1 network. Box: top = earliest, bottom = latest. Thick arcs = critical path A-B-D-F (22).](figure-4.svg)
 
-*CPM-1 network. Box: top = earliest, bottom = latest. Thick arcs = critical path A-B-D-F (22).*
 
 Event times (earliest | latest): 1: 0|0, 2: 3|3, 3: 8|8, 4: 10|13, 5: 18|18, 6: 22|22. Critical path A-B-D-F, project time 22 (seconds). Path A-C-E-F is 19, event 4 has slack 3.
 
@@ -547,7 +548,6 @@ Capacities: 1-2: 7, 1-3: 10, 2-3: 1, 2-4: 3, 2-5: 5, 3-4: 2, 3-6: 7, 4-5: 3, 4-6
 
 ![MF-1 final flows (flow/capacity). Total flow into node 7 = 8 + 4 = 12.](figure-5.svg)
 
-*MF-1 final flows (flow/capacity). Total flow into node 7 = 8 + 4 = 12.*
 
 Maximum flow = 12. Check with the min cut {2-5 (5), 4-5 (3), 6-7 (4)} of capacity 12. In the step-by-step picture, 2-5 is blocked at 5/5, then 6-7 at 4/4, then 3-4 at 2/2 and 4-5 at 3/3.
 
@@ -613,26 +613,74 @@ Maximum flow 14. Check by min cut {2-5, 3-5, 6-5, 6-7} = 3+3+1+7 = 14.
 - Dinic's algorithm: BFS level graph then blocking flow.
 - LP formulation of max flow (see LINGO model in section 7).
 
-## 6. Queuing theory (introduction only)
+## 6. Queuing theory
 
-Definitions only at this level: no formulas, no worked examples.
+Two layers: concepts (from the professor's slides, so definition questions are likely) and the M/M/1 formulas with one worked example (calculation questions are possible).
 
 ### 6a. Concepts
 
-- Mathematical analysis of queues and waiting time. A queue forms when demand exceeds supply (capacity), at least for a short time.
-- Things to know: the average (expected) waiting time, and the percentage of customers who wait longer than a given time.
+- Mathematical analysis of queues and waiting time. A queue forms when demand exceeds supply (capacity), at least for a short time. If long-term demand exceeds capacity the queue grows without bound.
+- Things to know: the average (expected) waiting time, the percentage of customers who wait longer than a given time, the probability that a customer must wait (all servers busy), the average number in the queue, and the probability that servers are idle.
 - Components of a basic queuing process: input source (calling population) sends jobs to the queue; arrival process; queue configuration; queue discipline; service mechanism (service process); served jobs leave the system.
 
-### 6b. Question types
+| Component | What it specifies |
+|----|----|
+| Calling population | Where customers come from. Size finite or infinite; homogeneous (one type) or heterogeneous (several types). |
+| Arrival process | How, when and where customers arrive. Key characteristic: inter-arrival times (needs data and statistical analysis). |
+| Queue configuration | Number of queues (single line vs several lines), their location, their effect on customer behaviour, maximum size (finite or infinite capacity). |
+| Service mechanism | One or several facilities with one or several parallel servers; characterised by the service time. |
+| Queue discipline | The order in which waiting jobs are served. |
 
-Definition questions are likely: components, queue discipline (FIFO etc.)), arrival vs service process.
+Queue disciplines: **FIFO** (first in, first out; the most common), **LIFO** (last in, first out), **SIRO** (service in random order), **SPT** (shortest processing time first), **PR** (service according to priority). Disciplines may be static or dynamic.
 
-### 6c. Additional common question types
+Single line vs multiple lines:
 
-- M/M/1 queue with arrival rate $\lambda<\mu$ service rate: utilisation $\rho=\lambda/\mu$; $L=\frac{\rho}{1-\rho}=\frac{\lambda}{\mu-\lambda}$; $W=\frac{1}{\mu-\lambda}$; $W_q=\frac{\lambda}{\mu(\mu-\lambda)}$; $L_q=\frac{\lambda^2}{\mu(\mu-\lambda)}=\frac{\rho^2}{1-\rho}$; Little's law $L=\lambda W$, $L_q=\lambda W_q$.
-- M/M/s with several servers is also standard (probability that all servers are busy).
-- Typical exam questions: given $\lambda$ and $\mu$, find utilisation, average number in system/queue, average wait, probability of an empty system $1-\rho$.
+| Multiple lines | Single line |
+|----|----|
+| Service can be differentiated (express lanes), labour can specialise, customers have more choice, balking is deterred (several medium lines look less scary than one long one). | Guarantees fairness (FIFO for everyone), no anxiety about choosing a line, the most efficient set-up for minimising time in the queue, no jockeying (line switching). |
 
+Other models named in the slides:
+
+- **M/M/c:** $c$ servers in parallel, total capacity $c\mu$. Independent Poisson arrival streams add: $\lambda=\lambda_1+\lambda_2$. With exponential service, two servers act as combined rate $\mu=\mu_1+\mu_2$ in the slides' picture.
+- **M/M/c/K:** an M/M/c model where at most $K$ customers can be in the system. A customer arriving when the system is full is turned away (balking). Examples: an ER waiting room, a telephone switchboard of limited size.
+- **Priority disciplines** ($N$ classes, class 1 highest): *non-preemptive* (a customer already in service is never thrown out) and *preemptive* (a lower-priority customer in service is sent back to the queue when a higher-priority one arrives). With independent exponential service times and Poisson arrivals both can be analysed as special cases of M/M/c.
+- **Cost/capacity trade-off:** more capacity raises the cost of service ($SC$) but lowers the cost of waiting ($WC$). Choose capacity to minimise $TC=WC+SC$. The decision variables in system design are $\lambda$, $c$ and $\mu$.
+- **Mitigating long queues:** hide the queue, use the customer as a resource (fill in a form while waiting), make the wait comfortable or distracting, explain the reason for the wait, give a pessimistic time estimate (the wait feels shorter), be open about the discipline used.
+- **Simulation** (also in the slides): operating a model of the system to evaluate performance under different configurations. *Discrete-event* simulation assumes the system changes instantaneously at discrete events; *continuous* simulation (flight, weather) tracks change continuously. Used before altering or building a system to find bottlenecks and under- or over-use of resources.
+
+### 6b. M/M/1 formulas
+
+M/M/1 = random (Poisson) arrivals, exponential service times, 1 server, first come first served, unlimited queue. "System" = the queue plus the customer being served.
+
+| Quantity | Symbol | Formula |
+|----|----|----|
+| Utilisation (traffic intensity) | $\rho$ | $\lambda/\mu$ (must be below 1) |
+| Probability the system is empty | $P_0$ | $1-\rho$ |
+| Probability of exactly $n$ in the system | $P_n$ | $(1-\rho)\rho^n$ |
+| Probability of more than $k$ in the system | | $\rho^{k+1}$ |
+| Average number in the system | $L_s$ | $\dfrac{\lambda}{\mu-\lambda}$ |
+| Average number in the queue | $L_q$ | $\dfrac{\lambda^2}{\mu(\mu-\lambda)}=L_s-\rho$ |
+| Average time in the system | $W_s$ | $\dfrac{1}{\mu-\lambda}=\dfrac{L_s}{\lambda}$ |
+| Average wait in the queue | $W_q$ | $\dfrac{\lambda}{\mu(\mu-\lambda)}=W_s-\dfrac1\mu=\dfrac{L_q}{\lambda}$ |
+
+Traps: $\lambda$ and $\mu$ must use the same time unit (service takes 4 minutes means $\mu=60/4=15$ per hour). If $\lambda\ge\mu$ the queue grows forever and the formulas do not apply.
+
+**QU-1 Worked example.** One server; students arrive at 12 per hour; service takes 4 minutes on average. Find utilisation, $P_0$, $L_s$, $L_q$, $W_s$, $W_q$ and the probability of 3 or more at the stall.
+
+$\lambda=12$, $\mu=60/4=15$ per hour, $\lambda<\mu$ so the queue is stable.
+
+- $\rho=12/15=0.8$ (server busy 80% of the time); $P_0=0.2$.
+- $L_s=12/(15-12)=4$; $L_q=144/(15\times3)=3.2$.
+- $W_s=1/3$ hour $=20$ min; $W_q=12/45$ hour $=16$ min.
+- $P(\ge3)=P(>2)=\rho^3=0.8^3=0.512$.
+
+Checks: $W_s=W_q+1/\mu$ gives $16+4=20$ min; $L_s=L_q+\rho$ gives $3.2+0.8=4$; $L_s=\lambda W_s$ gives $12\times\tfrac13=4$.
+
+### 6c. Question types
+
+- Definition questions: components, queue discipline (FIFO, LIFO, SIRO, SPT, PR), arrival vs service process, single vs multiple lines, preemptive vs non-preemptive.
+- Calculation: given $\lambda$ and $\mu$, find utilisation, average number in system and queue, average waits, $P_0$ and $P(n\ge k)$.
+- M/M/s with several servers (probability that all servers are busy) is a standard extension; the slides only name it.
 ## 7. LINGO / coding
 
 Two models: a game-theory LP and a max-flow LP.
@@ -676,6 +724,70 @@ Pattern: A's constraints use the matrix *columns* with $\ge V$; B's use the *row
 
 Pattern: objective = flow out of source; one conservation equation per intermediate node (inflow = outflow); one capacity inequality per arc.
 
+### 7c. LINGO grammar (nine rules)
+
+| Rule | Example |
+|----|----|
+| Wrap the model | `MODEL:` ... `END` |
+| Every statement ends with `;` (a statement may span lines) | `SA <= 12;` |
+| Comments start with `!` and must also end with `;` (otherwise the next line is swallowed) | `! Capacity constraints;` |
+| Exactly one objective | `MAX = SA + SB;` or `MIN = ...;` |
+| Constraints use `<=`, `>=`, `=` | `AB <= 3;` |
+| Multiplication needs `*` | `4*P1`, not `4P1` |
+| Names: start with a letter, then letters, digits, underscore; no spaces; case does not matter; no declaration needed | `CHAIRS`, `X1`, `SA` |
+| Variables are $\ge0$ automatically, so do not type non-negativity | |
+| Change a variable's type | `@FREE(V);` (any sign), `@GIN(X);` (whole number), `@BIN(Y);` (0 or 1), `@BND(10,X,50);` |
+
+### 7d. Writing any model: four questions
+
+1. What can I choose? These are the variables.
+2. What do I want? One line, `MAX = ...;` or `MIN = ...;`.
+3. What limits me? One line per limit, with a comment heading per group.
+4. Any special variables? Add `@FREE`, `@GIN` or `@BIN` lines at the bottom.
+
+**LINGO-1 Worked example (plain LP).** Chairs give 40 profit, tables 30. A chair needs 2 carpentry hours and 1 polishing hour, a table 1 and 1. There are 100 carpentry hours, 80 polishing hours, and at most 40 chairs can be sold.
+
+    MODEL:
+    ! Maximise weekly profit;
+    MAX = 40*CHAIRS + 30*TABLES;
+    ! Carpentry hours;
+    2*CHAIRS + TABLES <= 100;
+    ! Polishing hours;
+    CHAIRS + TABLES <= 80;
+    ! Market limit;
+    CHAIRS <= 40;
+    END
+
+Both hour limits are tight: $2C+T=100$ and $C+T=80$ give $C=20$, $T=60$, profit $=800+1800=2600$. In the solution report row 1 is the objective, rows 2 and 3 have slack 0, and row 4 has slack 20 (20 below the market limit).
+
+### 7e. Integer model (ties to section 3)
+
+The ILP-1 problem from section 3 in LINGO:
+
+    MODEL:
+    MAX = 8*X1 + 5*X2;
+    9*X1 + 5*X2 <= 45;
+    X1 + X2 <= 6;
+    ! Both variables must be whole numbers;
+    @GIN(X1);
+    @GIN(X2);
+    END
+
+Without the two `@GIN` lines LINGO returns the LP relaxation, $x=(3.75,2.25)$, $Z=41.25$. With them it runs branch and bound itself and returns $x=(5,0)$, $Z=40$, the same as the tree in section 3. Use one variable per `@GIN` line.
+
+### 7f. Checks and common errors
+
+- Max flow: one conservation line per **middle** node (none for $S$ or $T$) and one capacity line per arc. Count them against the diagram; a missing arc in a conservation line silently changes the answer.
+- Game: A's lines use matrix **columns** with $\ge V$, B's lines use **rows** with $\le V$, both probability sets sum to 1, and `@FREE(V);` is needed because $V$ can be negative.
+
+| Symptom | Usual cause |
+|----|----|
+| Syntax error on a line that looks fine | The line above lacks `;`, or a comment was never closed with `;` |
+| Syntax error at `4P1` | Missing `*` |
+| Answer is 0 or far too small | A variable spelt two ways (`SA` and `AS`) is treated as two variables |
+| Unbounded | A capacity line is missing |
+| No feasible solution | A wrong inequality direction, or a game with negative value and no `@FREE(V)` |
+
 ## 8. QUESTION TYPE CATALOGUE
 
 Main question types, with how to recognise them and which method to use. Further types are listed under "Additional common question types" in the sections above.
@@ -699,7 +811,9 @@ Main question types, with how to recognise them and which method to use. Further
 | Simplex, max, $\le$ constraints | LP | Max LP with slack variables | Tableau, key column/row/element | Normal |
 | Alternative optima | LP | Zero $c_j-z_j$ for a non-basic variable at optimum | Pivot again to get the second corner | Normal |
 | LINGO model of a game or flow | Coding | "Write the LINGO code" | Objective, constraints, @FREE | Normal |
-| Queuing definitions | Queuing | Components, queue discipline | Recall | Normal |
+| Queuing definitions | Queuing | Components, queue discipline, priorities, single vs multiple lines | Recall (section 6a) | Normal |
+| M/M/1 numerical | Queuing | Given arrival rate and service time, "average number", "average wait" | Convert units, $\rho$, $L_s$, $L_q$, $W_s$, $W_q$ (section 6b) | Normal |
+| LINGO integer or plain LP | Coding | "Write the LINGO program", whole-number variables | Objective, constraints, `@GIN` (sections 7d, 7e) | Normal |
 
 ## 9. FORMULA SHEET
 
@@ -735,8 +849,27 @@ Branch on $x_k=v$: $x_k\le\lfloor v\rfloor$ or $x_k\ge\lceil v\rceil$.
 
 ### Queuing (M/M/1)
 
-$\rho=\lambda/\mu$, $L=\frac{\lambda}{\mu-\lambda}$, $W=\frac1{\mu-\lambda}$, $L_q=\frac{\rho^2}{1-\rho}$, $W_q=\frac{\lambda}{\mu(\mu-\lambda)}$, $L=\lambda W$.
+$\rho=\lambda/\mu$ ($<1$), $P_0=1-\rho$, $P_n=(1-\rho)\rho^n$, $P(>k)=\rho^{k+1}$.
+
+$L_s=\frac{\lambda}{\mu-\lambda}$, $L_q=\frac{\lambda^2}{\mu(\mu-\lambda)}=L_s-\rho$, $W_s=\frac1{\mu-\lambda}$, $W_q=\frac{\lambda}{\mu(\mu-\lambda)}=W_s-\frac1\mu$, $L=\lambda W$. Same time unit for $\lambda$ and $\mu$. Cost trade-off: minimise $TC=WC+SC$.
 
 ### Additional formulas
 
-Matrix method $2\times2$: $V=\dfrac{ad-bc}{a+d-b-c}$. 90% completion: $T_e+1.28\sqrt{\sum\sigma^2}$.
+Matrix method $2\times2$: $V=\dfrac{ad-bc}{a+d-b-c}$. Completion time for a confidence level: $T_e+z\sqrt{\sum\sigma^2}$ with $z=1.28$ (90%), $1.645$ (95%), $2.33$ (99%); round days up.
+
+## 10. TEN MISTAKES THAT COST MARKS
+
+| \# | Mistake | Do this instead |
+|----|----|----|
+| 1 | CPM: taking the minimum in the forward pass or the maximum in the backward pass | Forward pass = max, backward pass = min |
+| 2 | CPM: reporting one critical path when two tie | List every path whose length equals the project time |
+| 3 | PERT: adding standard deviations, or using all activities | Add the **variances** of critical activities only, then take the square root |
+| 4 | PERT: rounding a start time down (22.05 to 22) | Round up; 22 days gives less than the required confidence |
+| 5 | Branch and bound: rounding the LP answer and stopping | Branch; the best integer point can be far from the rounded one |
+| 6 | Game: skipping the saddle-point test | Row minima and column maxima first; it can end the question in two lines |
+| 7 | Game: deleting the bigger row or the smaller column | A deletes small rows, B deletes big columns |
+| 8 | Game: probabilities that do not sum to 1, or deleted strategies left out | Put zeros back, e.g. $(7/13,0,6/13)$, and check the sum |
+| 9 | Max flow: stopping while a path with spare room still exists | Finish with the min-cut check |
+| 10 | LINGO: missing `;`, missing `*`, or an arc missing from a conservation line | One line per middle node, one per arc, `END` at the bottom |
+
+Bonus for queuing: convert $\lambda$ and $\mu$ to the same time unit first, and check $\lambda<\mu$ before using any formula.
