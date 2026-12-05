@@ -403,6 +403,14 @@
       q2("#tnewrow").hidden = !!T && T.left > 0 && !E;            // visible when idle, done, or editing
       thdraw();
     }
+    function tplace() {                                         // anchor the popover to the clock chip, clamped to
+      var r = tmb.getBoundingClientRect(), w = tsheet.offsetWidth, left;   // the viewport — no screen-size guesswork
+      left = Math.min(Math.max(r.right - w, 8), window.innerWidth - w - 8);
+      tsheet.style.right = "auto";
+      tsheet.style.left = Math.round(left) + "px";
+      tsheet.style.top = Math.round(Math.max(62, Math.min(r.bottom + 8, window.innerHeight - 90))) + "px";
+    }
+    window.addEventListener("resize", function () { if (!tsheet.hidden) tplace(); });
     document.addEventListener("click", function (ev) {
       var c = ev.target;
       if (c.closest("#tgo")) { tgo(tmin); }
@@ -430,7 +438,7 @@
       else if (c.closest("#tclose")) { tsheet.hidden = true; }
       else if (c.closest("#tmb")) {
         if (!T) { tset.hidden = !tset.hidden; if (!tset.hidden) tmin.focus(); }   // idle: type the duration in the top bar
-        else { tsheet.hidden = !tsheet.hidden; if (!tsheet.hidden) tpanel(); }    // running: pause/resume/reset in the popover
+        else { tsheet.hidden = !tsheet.hidden; if (!tsheet.hidden) { tplace(); tpanel(); } }    // running: pause/resume/reset in the popover
       }
       else if (!c.closest("#tset") && !c.closest("#tsheet")) { tset.hidden = true; tsheet.hidden = true; }
     });

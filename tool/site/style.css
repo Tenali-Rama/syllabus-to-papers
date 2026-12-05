@@ -626,8 +626,8 @@ html[data-mode=dark] .note img{background:#fff;border-radius:8px;padding:6px}   
 .tbtns .danger:hover{background:var(--hl)}
 /* new-timer section: one-tap presets, then custom minutes */
 .tpnew{padding:14px 16px 16px}
-.tpchips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
-.tpchips button{padding:5px 12px;border:1px solid var(--ln);border-radius:99px;background:transparent;color:var(--sub);font-size:.84em;font-weight:600;font-variant-numeric:tabular-nums}
+.tpchips{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:10px}
+.tpchips button{padding:5px 10px;border:1px solid var(--ln);border-radius:99px;background:transparent;color:var(--sub);font-size:.82em;font-weight:600;font-variant-numeric:tabular-nums}
 .tpchips button:hover{border-color:var(--pg);color:var(--pg);background:var(--hl)}
 .tpchips button:focus-visible{outline:2px solid var(--lk);outline-offset:1px}
 .tpnew .trow{margin:0}
@@ -644,3 +644,5 @@ html[data-mode=dark] .note img{background:#fff;border-radius:8px;padding:6px}   
 .thi span{color:var(--sub)}
 .thi.full span{color:var(--tx);font-weight:600}
 .thi small{opacity:.75}
+/* popover never outruns the viewport: cap to the space under the header, scroll inside */
+.tpop{max-height:calc(100vh - 74px);max-height:calc(100dvh - 74px);overflow:auto;-webkit-overflow-scrolling:touch}
