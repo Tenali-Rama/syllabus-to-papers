@@ -281,6 +281,17 @@ def main():
 
     # ---- standalone study-guide pages ----
     GUIDE_HEAD = re.compile(r"^<!--.*?-->\n+#[^\n]*\n+(?:\n>.*\n)*", re.S)   # repo header comment, H1, "Source:" blockquote
+    def inline_svgs(h, slug):
+        """Embed the study-guide's SVG diagrams directly into the page so they always render."""
+        def rep(m):
+            f = os.path.join(ROOT, "papers", slug, "study-guide", os.path.basename(m.group(1)))
+            if not os.path.exists(f):
+                return m.group(0)
+            return re.sub(r"<\?xml[^>]*\?>\s*", "", open(f, encoding="utf-8").read())
+        return re.sub(r'<img src="([^"]+\.svg)"[^>]*>', rep, h)
+    cards = svg('<rect x="8" y="3" width="13" height="17" rx="2"/><path d="M4 7v12a2 2 0 0 0 2 2h9"/>', 17)
+    guide_extras = (f'<button class="stb" id="stb" type="button" aria-label="Story mode: swipe through the guide one card at a time" title="Story mode">{cards}<span hidden>Cards</span></button>'
+                    + '<span class="rd" id="rd">0%</span>')
     guide_html = {}
     for slug, gpath in sorted(guides.items()):
         title = pretty(slug)
@@ -290,12 +301,15 @@ def main():
             shutil.copy(f, gdir)
         body = GUIDE_HEAD.sub("", open(gpath, encoding="utf-8").read().lstrip())
         h, toc = practice.study_toc(practice.tag_study_html(md_to_html(body)))
-        main_html = f'<article class="note"><h1>Study guide</h1>{h}</article>'
+        h = inline_svgs(h, slug)
+        nx = '<a class="nx" href="sample.html"><span>Next: the professor\u2019s sample paper</span><span>\u203a</span></a>' if slug in samples else ""
+        main_html = f'<article class="note"><h1>Study guide</h1>{h}{nx}</article>'
         rail = ('<section><h3>In this guide</h3><div class="toc">'
                 + "".join(f'<a href="#h{i}" data-h="{i}">{t}</a>' for i, t in enumerate(toc)) + "</div></section>")
         body_html, n_math = render_math(main_html, f"{slug}/study-guide")
         total_math += n_math
         doc = page(f"{title}, Study guide", "../", body_html, rail, math=True, main_attrs=' data-kind="study"',
+                   extra_hd=guide_extras,
                    crumbs=[(BRAND, "../index.html"), (title, "index.html"), ("Study guide", None)])
         with open(os.path.join(gdir, "guide.html"), "w", encoding="utf-8") as f:
             f.write(doc)
@@ -325,6 +339,8 @@ def main():
                    main_attrs=f' data-kind="paper" data-course="{html.escape(title, quote=True)}" data-paper="Professor\u2019s sample"',
                    crumbs=[(BRAND, "../index.html"), (title, "index.html"), ("Professor\u2019s sample", None)])
         os.makedirs(os.path.join(OUT, slug), exist_ok=True)
+        for f in glob.glob(os.path.join(ROOT, "papers", slug, "sample-paper", "*.png")):
+            shutil.copy(f, os.path.join(OUT, slug))
         with open(os.path.join(OUT, slug, "sample.html"), "w", encoding="utf-8") as f:
             f.write(doc)
         search_papers.append({"c": title, "t": "Professor\u2019s sample", "r": "professor\u2019s sample", "u": f"{slug}/sample.html",

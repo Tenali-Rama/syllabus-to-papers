@@ -166,11 +166,19 @@ Required:
 
 ## Section D — LINGO Formulations (2 questions)
 
-**Q12.** An organization transports products from a central warehouse ($S$) to a distribution centre ($T$) through intermediate locations A, B, C and D. The network's arcs carry maximum transportation capacities in units per hour (the original PDF shows the network diagram; the arc capacities are as listed in the model below). Formulate the maximal flow problem and write a LINGO program to determine the maximum possible flow from source $S$ to destination $T$.
+**Q12.** An organization transports products from a central warehouse ($S$) to a distribution centre ($T$) through intermediate locations A, B, C and D. The network's arcs carry maximum transportation capacities in units per hour.
+
+![Q12 network: warehouse to distribution centre](q12-network.png)
+
+Formulate the maximal flow problem and write a LINGO program to determine the maximum possible flow from source $S$ to destination $T$.
 
 ---
 
-**Q13.** A city traffic management authority wants to maximize the movement of vehicles from an entry point ($S$) to an exit point ($T$) through five intermediate junctions A, B, C, D and E. The directed network indicates the maximum vehicle-handling capacity of each road in hundreds of vehicles per hour (diagram in the original PDF; capacities as listed in the model below). Formulate the maximal flow problem by considering the flow conservation and road capacity constraints. Develop and execute a LINGO program to determine the maximum number of vehicles that can travel from $S$ to $T$ per hour.
+**Q13.** A city traffic management authority wants to maximize the movement of vehicles from an entry point ($S$) to an exit point ($T$) through five intermediate junctions A, B, C, D and E. The directed network indicates the maximum vehicle-handling capacity of each road in hundreds of vehicles per hour.
+
+![Q13 network: traffic flow from entry to exit](q13-network.png)
+
+Formulate the maximal flow problem by considering the flow conservation and road capacity constraints. Develop and execute a LINGO program to determine the maximum number of vehicles that can travel from $S$ to $T$ per hour.
 
 ---
 

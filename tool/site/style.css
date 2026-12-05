@@ -186,6 +186,8 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:
 pre{background:var(--hl);border-radius:6px;padding:12px 16px;overflow-x:auto}pre code{background:none;padding:0}
 /* study guide: serif, larger, with a clear step from h1 to h2 to h3 */
 .note{font-family:var(--fs2);font-size:1.16rem;line-height:1.8;max-width:66ch}
+.note svg{max-width:100%;height:auto;margin:10px auto;border:1px solid var(--ln)}
+.note figure{margin:10px 0}.note figcaption{font-size:.88em;color:var(--sub)}
 .note h1{font-size:1.8em;line-height:1.2;margin:0 0 .5em;letter-spacing:-.015em}
 .note h2{position:relative;font-size:1.5em;line-height:1.25;font-weight:650;letter-spacing:-.01em;margin:2.6em 0 .5em;padding-top:1em;border-top:1px solid var(--ln);scroll-margin-top:72px}
 .note h2::before{content:"";position:absolute;top:-1px;left:0;width:48px;height:3px;background:var(--pg)}
@@ -391,6 +393,8 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:
 pre{background:var(--hl);border-radius:6px;padding:12px 16px;overflow-x:auto}pre code{background:none;padding:0}
 /* study guide: serif, larger, with a clear step from h1 to h2 to h3 */
 .note{font-family:var(--fs2);font-size:1.16rem;line-height:1.8;max-width:66ch}
+.note svg{max-width:100%;height:auto;margin:10px auto;border:1px solid var(--ln)}
+.note figure{margin:10px 0}.note figcaption{font-size:.88em;color:var(--sub)}
 .note h1{font-size:1.8em;line-height:1.2;margin:0 0 .5em;letter-spacing:-.015em}
 .note h2{position:relative;font-size:1.5em;line-height:1.25;font-weight:650;letter-spacing:-.01em;margin:2.6em 0 .5em;padding-top:1em;border-top:1px solid var(--ln);scroll-margin-top:72px}
 .note h2::before{content:"";position:absolute;top:-1px;left:0;width:48px;height:3px;background:var(--pg)}
