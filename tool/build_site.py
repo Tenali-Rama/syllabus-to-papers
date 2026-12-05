@@ -187,6 +187,10 @@ def main():
     for gpath in sorted(glob.glob(os.path.join(ROOT, "papers", "*", "study-guide", "*.md"))):
         slug = os.path.basename(os.path.dirname(os.path.dirname(gpath)))
         guides.setdefault(slug, gpath)
+    samples = {}
+    for spath in sorted(glob.glob(os.path.join(ROOT, "papers", "*", "sample-paper", "*.md"))):
+        slug = os.path.basename(os.path.dirname(os.path.dirname(spath)))
+        samples.setdefault(slug, spath)
 
     files = {"study": "starter.md", "easy": "easy.md", "medium": "medium.md", "hard": "hard.md"}
     for m in runs:
@@ -299,6 +303,33 @@ def main():
         search_papers.append({"c": title, "t": "Study guide", "r": "study guide", "u": f"{slug}/guide.html",
                               "s": (title + " study guide").lower()})
 
+    # ---- professor's sample papers (papers/<slug>/sample-paper/), rendered like a question paper ----
+    sample_stats = {}
+    for slug, spath in sorted(samples.items()):
+        title = pretty(slug)
+        _, body = split_frontmatter(open(spath, encoding="utf-8").read())
+        head_md, key_md = practice.split_key(body)
+        meta, table, questions = practice.front_matter(head_md)
+        q_md, st = practice.transform(questions, key_md)
+        sample_stats[slug] = st["n"]
+        front = (f'<p class="sub">{html.escape(meta)}</p>' if meta else "") + \
+                (f'<details class="front"><summary>Instructions</summary>\n\n{practice.instructions_md(table)}\n\n</details>' if table else "")
+        cells = "".join(f'<button type="button" data-j="{i}" aria-label="Question {l}">{l}</button>' for i, l in enumerate(st["labels"]))
+        counted = f'Questions \u00b7 0/{st["n"]} answered'
+        bar = f'<div class="pb" role="progressbar" aria-label="Questions answered" aria-valuemin="0" aria-valuemax="{st["n"]}" aria-valuenow="0"><i></i></div>'
+        main_html = f'<h1>Professor\u2019s Sample Paper</h1>' + md_to_html(front + "\n\n" + q_md)
+        rail = f'<section><h3>{counted}</h3>{bar}<div class="gr">{cells}</div></section>'
+        body_html, n_math = render_math(main_html, f"{slug}/sample")
+        total_math += n_math
+        doc = page(f"{title}, Professor\u2019s Sample", "../", body_html, rail, math=True,
+                   main_attrs=f' data-kind="paper" data-course="{html.escape(title, quote=True)}" data-paper="Professor\u2019s sample"',
+                   crumbs=[(BRAND, "../index.html"), (title, "index.html"), ("Professor\u2019s sample", None)])
+        os.makedirs(os.path.join(OUT, slug), exist_ok=True)
+        with open(os.path.join(OUT, slug, "sample.html"), "w", encoding="utf-8") as f:
+            f.write(doc)
+        search_papers.append({"c": title, "t": "Professor\u2019s sample", "r": "professor\u2019s sample", "u": f"{slug}/sample.html",
+                              "s": (title + " professor sample sample paper").lower()})
+
     # ---- course pages + course list ----
     by_slug = {}
     for m in runs:
@@ -335,8 +366,14 @@ def main():
         guide_block = (f'<div class="lab">Guide</div><div class="rows">'
                        f'<a class="row" href="guide.html"><span><b>Study guide</b></span><span class="r">Read this first</span></a>'
                        f'</div>') if slug in guides else ""
-        papers_block = (f'<div class="rows">{rows_of(latest)}</div>' if latest
-                        else '<p class="sub">No papers yet \u2014 the study guide is up; papers appear here when a run is generated.</p>')
+        sample_row = (f'<a class="row" href="sample.html"><span><b>Professor\u2019s sample</b></span>'
+                      f'<span class="r">{sample_stats[slug]} questions \u00b7 with answers</span></a>') if slug in sample_stats else ""
+        if latest:
+            papers_block = f'<div class="rows">{sample_row}{rows_of(latest)}</div>'
+        else:
+            tail = '<div class="sub">Generated papers appear here when a run is produced.</div>' if sample_row else \
+                   '<p class="sub">No papers yet \u2014 the study guide is up; papers appear here when a run is generated.</p>'
+            papers_block = f'<div class="rows">{sample_row}</div>{tail}' if sample_row else tail
         main_html = (f'<h1>{html.escape(title)}</h1><div class="inl">{tag_list(sorted(tags), "../index.html#tag={}")}</div>'
                      f'{guide_block}<div class="lab">Papers</div>{papers_block}{earlier}')
         doc = page(title, "../", main_html, f'<section><h3>Tags</h3>{tag_list(sorted(tags), "../index.html#tag={}")}</section>',
@@ -346,9 +383,9 @@ def main():
 
         n_q = sum(latest["pages"][k]["nq"] for k in latest["pages"] if k != "study") if latest else 0
         if not latest:
-            right = "Study guide"
+            right = "Study guide \u00b7 Prof sample" if slug in sample_stats else "Study guide"
         else:
-            right = f'{n_q} question{"s" if n_q != 1 else ""}'
+            right = f'{n_q + sample_stats.get(slug, 0)} question{"s" if (n_q + sample_stats.get(slug, 0)) != 1 else ""}'
         home_rows.append(f'<a class="row" data-c="{slug}" data-n="{html.escape(title, quote=True)}" data-s="{html.escape((title + " " + " ".join(tags)).lower(), quote=True)}" href="{slug}/index.html">'
                          f'<span><b>{html.escape(title)}</b><small>{html.escape(" \u00b7 ".join("#" + t for t in tags))}</small></span><span class="r">{right}</span></a>')
 
