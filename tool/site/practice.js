@@ -324,6 +324,7 @@
       }
       thdraw();
     }
+    function fhuman(x) { var h = Math.floor(x / 3600), m = Math.round((x % 3600) / 60); return h ? (h + "h" + (m ? " " + m + "m" : "")) : (m + "m"); }
     function thdraw() {
       var days = {}, order = [];
       H.forEach(function (e) {
@@ -335,9 +336,9 @@
       thist.hidden = !order.length;
       thbody.innerHTML = order.map(function (k) {
         var g = days[k], tot = g.items.reduce(function (a, e) { return a + e.ran; }, 0);
-        return '<div class="thd">' + g.label + "<span>" + fmt(tot) + " total</span></div>"
+        return '<div class="thd">' + g.label + "<span>" + fhuman(tot) + " total</span></div>"
           + g.items.map(function (e) {
-              return '<div class="thi' + (e.ran >= e.d ? " full" : "") + '"><span>' + fmt(e.ran) + "</span><small>"
+              return '<div class="thi' + (e.ran >= e.d ? " full" : "") + '"><span>' + fhuman(e.ran) + "</span><small>"
                 + new Date(e.at).toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit" }) + "</small></div>";
             }).join("");
       }).join("");
@@ -389,6 +390,7 @@
     function tpanel() {
       var q2 = function (id) { return tsheet.querySelector(id); };
       q2("#trunrow").hidden = !T;
+      q2("#trunrow").classList.toggle("up", !!T && T.left === 0);
       q2("#tpause").hidden = !T || !T.end || !!E;
       q2("#tresume").hidden = !T || !!T.end || T.left === 0 || !!E;
       q2("#tedit").hidden = !T || T.left === 0 || !!E;

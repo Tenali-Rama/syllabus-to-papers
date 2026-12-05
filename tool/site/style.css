@@ -646,3 +646,36 @@ html[data-mode=dark] .note img{background:#fff;border-radius:8px;padding:6px}   
 .thi small{opacity:.75}
 /* popover never outruns the viewport: cap to the space under the header, scroll inside */
 .tpop{max-height:calc(100vh - 74px);max-height:calc(100dvh - 74px);overflow:auto;-webkit-overflow-scrolling:touch}
+
+/* ---- PATCH-timer-premium-v2: motion, depth, texture ---- */
+/* entrance: a quick settle from the chip, like a shadcn popover */
+@keyframes tpop-in{from{opacity:0;transform:translateY(-6px) scale(.97)}to{opacity:1;transform:none}}
+.tpop{animation:tpop-in .18s cubic-bezier(.16,.8,.3,1)}
+@supports (backdrop-filter:blur(6px)){
+  .tpop{background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(6px)}
+}
+/* the clock: large, light, confident */
+.tclock{font-size:3em;font-weight:300;letter-spacing:-.03em;margin-top:16px}
+.tclock.up{font-weight:400}
+.tprun.up .tstat{color:var(--no)}
+/* buttons: quiet secondaries, one confident primary, a careful danger */
+.tbtns button,.tpnew .trow button,.tpchips button,.tclose{transition:transform .06s ease,background .15s ease,border-color .15s ease,opacity .15s ease}
+.tbtns button:active,.tpnew .trow button:active,.tpchips button:active{transform:scale(.97)}
+.tbtns button{background:var(--hl);border-color:transparent}
+.tbtns button:hover{background:color-mix(in srgb,var(--tx) 7%,var(--hl))}
+.tbtns .primary{background:var(--pg);border-color:var(--pg);color:#fff;box-shadow:0 1px 2px rgba(0,0,0,.18)}
+.tbtns .primary:hover{background:var(--pg);opacity:.92}
+.tbtns .primary:active{transform:scale(.98)}
+.tbtns .danger{background:transparent;border-color:transparent;color:var(--no)}
+.tbtns .danger:hover{background:color-mix(in srgb,var(--no) 9%,transparent);border-color:transparent}
+/* chips respond to the finger */
+.tpchips button:hover{background:color-mix(in srgb,var(--pg) 8%,transparent)}
+/* history rows: a status dot tells done vs partial at a glance */
+.thi{gap:8px}
+.thi::before{content:"";flex:none;width:6px;height:6px;border-radius:99px;background:var(--pg);align-self:center}
+.thi:not(.full)::before{background:transparent;border:1.5px solid var(--sub);opacity:.55}
+.thi span{flex:1}
+/* close is a ghost icon-button */
+.tclose{border-radius:8px}
+.tclose:hover{background:var(--hl)}
+@media(prefers-reduced-motion:reduce){.tpop{animation:none}.tbtns button,.tpnew .trow button,.tpchips button{transition:none}}
