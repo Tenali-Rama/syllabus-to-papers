@@ -384,8 +384,8 @@ Conclusion: SP-1 also gives $(3,2)$ with $Z=5$, so there are three integer optim
 ### 4b. Method steps
 
 1.  Draw the network from the precedence table. Number events left to right.
-2.  Forward pass: $E_j=\max_i\\[E_i+D_{ij}]$, where $i$ is the previous event. Write $E$ in the top half of the event box.
-3.  Backward pass: $L_i=\min_j\\[L_j-D_{ij}]$, starting with $L_{\text{end}}=E_{\text{end}}$. Write $L$ in the lower half.
+2.  Forward pass: $E_j=\max_i[E_i+D_{ij}]$, where $i$ is the previous event. Write $E$ in the top half of the event box.
+3.  Backward pass: $L_i=\min_j[L_j-D_{ij}]$, starting with $L_{\text{end}}=E_{\text{end}}$. Write $L$ in the lower half.
 4.  Critical event: $E_i=L_i$. Critical activity: $E_i=L_i$, $E_j=L_j$ and $E_j-E_i=D_{ij}$. Critical path = chain of critical activities. Project completion time = $E$ of the last event (for example $22=22$ at the end node).
 5.  PERT only: compute $t_e$ for each activity, then the probability of completion by a due date with $Z$.
 

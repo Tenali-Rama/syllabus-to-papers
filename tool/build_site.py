@@ -182,6 +182,12 @@ def main():
         m["dir"], m["title"] = d, pretty(m["syllabus"])
         runs.append(m)
 
+    # ---- standalone study guides (papers/<slug>/study-guide/), including courses with no run yet ----
+    guides = {}
+    for gpath in sorted(glob.glob(os.path.join(ROOT, "papers", "*", "study-guide", "*.md"))):
+        slug = os.path.basename(os.path.dirname(os.path.dirname(gpath)))
+        guides.setdefault(slug, gpath)
+
     files = {"study": "starter.md", "easy": "easy.md", "medium": "medium.md", "hard": "hard.md"}
     for m in runs:
         for kind, fn in files.items():
@@ -269,18 +275,44 @@ def main():
             with open(os.path.join(OUT, m["syllabus"], m["run"], k_file(kind)), "w", encoding="utf-8") as f:
                 f.write(doc)
 
+    # ---- standalone study-guide pages ----
+    GUIDE_HEAD = re.compile(r"^<!--.*?-->\n+#[^\n]*\n+(?:\n>.*\n)*", re.S)   # repo header comment, H1, "Source:" blockquote
+    guide_html = {}
+    for slug, gpath in sorted(guides.items()):
+        title = pretty(slug)
+        gdir = os.path.join(OUT, slug)
+        os.makedirs(gdir, exist_ok=True)
+        for f in glob.glob(os.path.join(ROOT, "papers", slug, "study-guide", "*.svg")):
+            shutil.copy(f, gdir)
+        body = GUIDE_HEAD.sub("", open(gpath, encoding="utf-8").read().lstrip())
+        h, toc = practice.study_toc(practice.tag_study_html(md_to_html(body)))
+        main_html = f'<article class="note"><h1>Study guide</h1>{h}</article>'
+        rail = ('<section><h3>In this guide</h3><div class="toc">'
+                + "".join(f'<a href="#h{i}" data-h="{i}">{t}</a>' for i, t in enumerate(toc)) + "</div></section>")
+        body_html, n_math = render_math(main_html, f"{slug}/study-guide")
+        total_math += n_math
+        doc = page(f"{title}, Study guide", "../", body_html, rail, math=True, main_attrs=' data-kind="study"',
+                   crumbs=[(BRAND, "../index.html"), (title, "index.html"), ("Study guide", None)])
+        with open(os.path.join(gdir, "guide.html"), "w", encoding="utf-8") as f:
+            f.write(doc)
+        guide_html[slug] = True
+        search_papers.append({"c": title, "t": "Study guide", "r": "study guide", "u": f"{slug}/guide.html",
+                              "s": (title + " study guide").lower()})
+
     # ---- course pages + course list ----
     by_slug = {}
     for m in runs:
         by_slug.setdefault(m["syllabus"], []).append(m)
+    for slug in guides:
+        by_slug.setdefault(slug, [])
     courses = []
     for slug, rs in by_slug.items():
         rs.sort(key=lambda r: (r["date"], r["run"]), reverse=True)
         courses.append((slug, rs))
     home_rows, tag_n, course_index = [], {}, []
-    for slug, rs in sorted(courses, key=lambda c: c[1][0]["title"].casefold()):
-        latest, older = rs[0], rs[1:]
-        title, tags = latest["title"], course_tags(slug)
+    for slug, rs in sorted(courses, key=lambda c: (c[1][0]["title"] if c[1] else pretty(c[0])).casefold()):
+        latest, older = (rs[0], rs[1:]) if rs else (None, [])
+        title, tags = (latest["title"] if latest else pretty(slug)), course_tags(slug)
         for t in tags:
             tag_n[t] = tag_n.get(t, 0) + 1
         course_index.append({"t": title, "g": " \u00b7 ".join(tags), "u": f"{slug}/index.html",
@@ -300,16 +332,25 @@ def main():
         if older:
             earlier = '<div class="lab">Earlier runs</div><div class="rows">' + "".join(
                 rows_of(r, f'Run {int(r["run"].split("_")[0][4:])} \u00b7 {r["date"]}') for r in older) + "</div>"
+        guide_block = (f'<div class="lab">Guide</div><div class="rows">'
+                       f'<a class="row" href="guide.html"><span><b>Study guide</b></span><span class="r">Read this first</span></a>'
+                       f'</div>') if slug in guides else ""
+        papers_block = (f'<div class="rows">{rows_of(latest)}</div>' if latest
+                        else '<p class="sub">No papers yet \u2014 the study guide is up; papers appear here when a run is generated.</p>')
         main_html = (f'<h1>{html.escape(title)}</h1><div class="inl">{tag_list(sorted(tags), "../index.html#tag={}")}</div>'
-                     f'<div class="lab">Papers</div><div class="rows">{rows_of(latest)}</div>{earlier}')
+                     f'{guide_block}<div class="lab">Papers</div>{papers_block}{earlier}')
         doc = page(title, "../", main_html, f'<section><h3>Tags</h3>{tag_list(sorted(tags), "../index.html#tag={}")}</section>',
                    crumbs=[(BRAND, "../index.html"), (title, None)])
         with open(os.path.join(OUT, slug, "index.html"), "w", encoding="utf-8") as f:
             f.write(doc)
 
-        n_q = sum(latest["pages"][k]["nq"] for k in latest["pages"] if k != "study")
+        n_q = sum(latest["pages"][k]["nq"] for k in latest["pages"] if k != "study") if latest else 0
+        if not latest:
+            right = "Study guide"
+        else:
+            right = f'{n_q} question{"s" if n_q != 1 else ""}'
         home_rows.append(f'<a class="row" data-c="{slug}" data-n="{html.escape(title, quote=True)}" data-s="{html.escape((title + " " + " ".join(tags)).lower(), quote=True)}" href="{slug}/index.html">'
-                         f'<span><b>{html.escape(title)}</b><small>{html.escape(" \u00b7 ".join("#" + t for t in tags))}</small></span><span class="r">{n_q} question{"s" if n_q != 1 else ""}</span></a>')
+                         f'<span><b>{html.escape(title)}</b><small>{html.escape(" \u00b7 ".join("#" + t for t in tags))}</small></span><span class="r">{right}</span></a>')
 
     main_html = (f'<div id="nav" hidden><div class="lab">Continue</div><div class="rows"><a class="row" href="#">'
                  f'<span><b></b><small></small></span><span class="r"></span></a></div></div>'
