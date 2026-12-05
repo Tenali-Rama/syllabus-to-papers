@@ -337,10 +337,8 @@
         var g = days[k], tot = g.items.reduce(function (a, e) { return a + e.ran; }, 0);
         return '<div class="thd">' + g.label + "<span>" + fmt(tot) + " total</span></div>"
           + g.items.map(function (e) {
-              var full = e.ran >= e.d;                              // rang on its own vs paused/abandoned partway
-              return '<div class="thi' + (full ? " full" : "") + '"><span>' + fmt(e.ran) + "</span><small>"
-                + new Date(e.at).toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit" })
-                + (full ? "" : " · partial") + "</small></div>";
+              return '<div class="thi' + (e.ran >= e.d ? " full" : "") + '"><span>' + fmt(e.ran) + "</span><small>"
+                + new Date(e.at).toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit" }) + "</small></div>";
             }).join("");
       }).join("");
     }
