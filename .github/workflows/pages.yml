@@ -25,6 +25,8 @@ jobs:
         run: npm install --prefix tool
       - name: Build site
         run: python3 tool/build_site.py
+      - name: Check rendered pages reference their images
+        run: python3 tool/check_media.py --site site
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
