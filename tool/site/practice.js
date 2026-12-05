@@ -337,7 +337,7 @@
         var g = days[k], tot = g.items.reduce(function (a, e) { return a + e.ran; }, 0);
         return '<div class="thd">' + g.label + "<span>" + fmt(tot) + " total</span></div>"
           + g.items.map(function (e) {
-              return '<div class="thi"><span>' + fmt(e.ran) + "</span><small>"
+              return '<div class="thi' + (e.ran >= e.d ? " full" : "") + '"><span>' + fmt(e.ran) + "</span><small>"
                 + new Date(e.at).toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit" }) + "</small></div>";
             }).join("");
       }).join("");
@@ -402,6 +402,10 @@
       var c = ev.target;
       if (c.closest("#tgo")) { tgo(tmin); }
       else if (c.closest("#tgo2")) { tgo(tmin2); }
+      else if (c.closest("#tpchips button")) {                    // one-tap presets; while editing they just fill the input
+        var chip = c.closest("button"), m = parseInt(chip.dataset.min, 10);
+        if (E) { tmin2.value = m; tmin2.focus(); } else tstart(m * 60);
+      }
       else if (c.closest("#tpause")) { if (T && T.end) { T.left = Math.max(0, Math.round((T.end - Date.now()) / 1000)); T.end = null; tstop(); tdraw(); tpanel(); } }
       else if (c.closest("#tresume")) { if (T && !T.end && T.left > 0) { T.end = Date.now() + T.left * 1000; trun(); tdraw(); tpanel(); } }
       else if (c.closest("#tedit")) {                             // wrong duration? pause and let the input be corrected
@@ -591,8 +595,7 @@
           + '<div class="stcards">' + cards.map(function (c) {
               var t = c.t.replace(/&/g, "&amp;").replace(/</g, "&lt;");
               return '<section class="stcard"><div class="note stnote">' + (c.t ? "<h3>" + t + "</h3>" : "") + '<div class="stbody"></div></div></section>';
-            }).join("") + "</div>"
-          + '<div class="stft"><span>Swipe, tap the sides, or \u2190 \u2192</span><span>Esc closes</span></div>';
+            }).join("") + "</div>";
         document.body.appendChild(ov);
         $$(".stcard", ov).forEach(function (s, i) {
           s.querySelector(".stbody").appendChild(cards[i].f);

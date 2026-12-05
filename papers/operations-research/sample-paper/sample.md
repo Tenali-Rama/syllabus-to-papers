@@ -195,29 +195,29 @@ Construct the payoff matrix, formulate the game as a linear programming problem 
 
 ## Answer Key
 
-**Q1.** Project duration = 14 days. Critical paths: A→C→E→G and A→D→F→G. Critical path length = 14 days.
+- **Q1.** Project duration = 14 days. Critical paths: A→C→E→G and A→D→F→G. Critical path length = 14 days.
 
-**Q2.** Project duration = 18 days. Critical paths: A→C→F→H→J and B→E→H→J. Critical path length = 18 days.
+- **Q2.** Project duration = 18 days. Critical paths: A→C→F→H→J and B→E→H→J. Critical path length = 18 days.
 
-**Q3.** Critical path: A→C→E→G. Expected project duration: 19 days. Probability of completion within 24 days: 99.65%. Recommended commencement: 23 days before the deadline.
+- **Q3.** Critical path: A→C→E→G. Expected project duration: 19 days. Probability of completion within 24 days: 99.65%. Recommended commencement: 23 days before the deadline.
 
-**Q4.** Maximum flow = 17 units.
+- **Q4.** Maximum flow = 17 units.
 
-**Q5.** Maximum flow = 19 units.
+- **Q5.** Maximum flow = 19 units.
 
-**Q6.** Maximum flow = 18 units.
+- **Q6.** Maximum flow = 18 units.
 
-**Q7.** Optimal strategies: P(A1) = 0.25, P(A2) = 0.75; P(B1) = 0.50, P(B2) = 0.50. Value of the game V = 2.5.
+- **Q7.** Optimal strategies: P(A1) = 0.25, P(A2) = 0.75; P(B1) = 0.50, P(B2) = 0.50. Value of the game V = 2.5.
 
-**Q8.** Optimal strategy for A = pure strategy A3; for B = pure strategy B4. Value of the game = 6. A saddle point exists at (A3, B4).
+- **Q8.** Optimal strategy for A = pure strategy A3; for B = pure strategy B4. Value of the game = 6. A saddle point exists at (A3, B4).
 
-**Q9.** Optimal strategies: P(A1) = 1/3, P(A2) = 2/3; P(B1) = 0.50, P(B2) = 0.50. Value of the game V = 3. (Check: A's mix gives 3 against both B1 and B2; 0.5/0.5 would give only 2.5 against B2.)
+- **Q9.** Optimal strategies: P(A1) = 1/3, P(A2) = 2/3; P(B1) = 0.50, P(B2) = 0.50. Value of the game V = 3. (Check: A's mix gives 3 against both B1 and B2; 0.5/0.5 would give only 2.5 against B2.)
 
-**Q10.** Player A: 1/3, 2/3, 0. Player B: 4/9, 5/9, 0. Value of the game: 14/3 = 4.667.
+- **Q10.** Player A: 1/3, 2/3, 0. Player B: 4/9, 5/9, 0. Value of the game: 14/3 = 4.667.
 
-**Q11.** Player A: 7/13, 0, 6/13. Player B: 0, 8/13, 0, 5/13. Value of the game: 6.308.
+- **Q11.** Player A: 7/13, 0, 6/13. Player B: 0, 8/13, 0, 5/13. Value of the game: 6.308.
 
-**Q12.** LINGO model (capacities in units/hour):
+- **Q12.** LINGO model (capacities in units/hour):
 
 ```lingo
 MODEL:
@@ -237,7 +237,7 @@ END
 
 Maximum flow = 20.
 
-**Q13.** LINGO model (capacities in hundreds of vehicles/hour):
+- **Q13.** LINGO model (capacities in hundreds of vehicles/hour):
 
 ```lingo
 MODEL:
@@ -259,4 +259,4 @@ END
 
 Maximum flow = 25.
 
-**Q14.** Player A: P = (0.20, 0.60, 0.20). Player B: Q = (0.20, 0.40, 0.40). Value of the game = 4.40.
+- **Q14.** Player A: P = (0.20, 0.60, 0.20). Player B: Q = (0.20, 0.40, 0.40). Value of the game = 4.40.

@@ -70,6 +70,22 @@ def check_site(out):
             f = os.path.normpath(os.path.join(os.path.dirname(page), src))
             if not os.path.exists(f):
                 err(f"{os.path.relpath(page, out)}: <img> target missing -> {src}")
+    # regression: a sample paper's answer key must survive into the built page (one hidden .ans per keyed question)
+    for smd in sorted(glob.glob(os.path.join(ROOT, "papers", "*", "sample-paper", "*.md"))):
+        slug = os.path.basename(os.path.dirname(os.path.dirname(smd)))
+        page = os.path.join(out, slug, "sample.html")
+        if not os.path.exists(page):
+            err(f"site: missing built page {slug}/sample.html")
+            continue
+        text = open(smd, encoding="utf-8").read()
+        n_key = len(re.findall(r"^- \*\*Q\d+\.\*\*", text, re.M))
+        htm = open(page, encoding="utf-8").read()
+        n_ans = htm.count('class="ans"')
+        if n_key and n_ans < n_key:
+            err(f"site: {slug}/sample.html embeds {n_ans} answers but the markdown answer key has {n_key} entries "
+                f"(key entries must be list items: '- **Qn.** ...')")
+        if re.search(r"^## Answer Key", text, re.M) and n_key == 0:
+            err(f"site: {slug}/sample-paper answer key exists but no entries parse (entries must be '- **Qn.** ...')")
     # regression: a study guide whose markdown has figures must show them as inline <svg>
     for gmd in sorted(glob.glob(os.path.join(ROOT, "papers", "*", "study-guide", "*.md"))):
         slug = os.path.basename(os.path.dirname(os.path.dirname(gmd)))
