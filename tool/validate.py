@@ -102,6 +102,8 @@ for slug in sorted(os.listdir(papers_root)):
     for run in sorted(os.listdir(sdir)):
         rdir = os.path.join(sdir, run)
         if not os.path.isdir(rdir): continue
+        if not re.match(r"run-\d{3}_\d{4}-\d{2}-\d{2}$", run):
+            continue  # non-run subdirs (e.g. study-guide/) are not validated here
         run_dirs.append(rdir)
         key = (slug, run)
 
