@@ -232,7 +232,10 @@ def main():
                 attrs = ' data-kind="study"'
                 rail = ('<section><h3>In this guide</h3><div class="toc">'
                         + "".join(f'<a href="#h{i}" data-h="{i}">{t}</a>' for i, t in enumerate(toc)) + "</div></section>")
-                extra_hd = tm_hd + '<span class="rd" id="rd">0%</span>'
+                cards = svg('<rect x="8" y="3" width="13" height="17" rx="2"/><path d="M4 7v12a2 2 0 0 0 2 2h9"/>', 17)
+                extra_hd = (tm_hd
+                            + f'<button class="stb" id="stb" type="button" aria-label="Story mode: swipe through the guide one card at a time" title="Story mode">{cards}<span hidden>Cards</span></button>'
+                            + '<span class="rd" id="rd">0%</span>')
             else:
                 head_md, key_md = practice.split_key(p["body"])
                 meta, table, questions = practice.front_matter(head_md)

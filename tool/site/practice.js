@@ -441,6 +441,7 @@
     + '<tr><td>j / k</td><td>next / previous question or section</td></tr>'
     + '<tr><td>a b c d / 1 2 3 4</td><td>pick an answer (papers)</td></tr>'
     + '<tr><td>s or Enter</td><td>reveal the answer (papers)</td></tr>'
+    + '<tr><td>\u2190 / \u2192</td><td>story cards (study guides)</td></tr>'
     + '<tr><td>t</td><td>timer</td></tr>'
     + '<tr><td>? / Esc</td><td>this help</td></tr></table>'
     + '<p class="ks">Click anywhere or press Esc to close.</p></div>';
@@ -527,6 +528,114 @@
       else if (ev.key === "t") { var tb = document.getElementById("tmb"); if (tb) { ev.preventDefault(); tb.click(); } }
     });
   }
+  /* ---- study guide: story mode - one card per sub-topic, story bars up top, swipe or tap sideways ---- */
+  var stb = document.getElementById("stb");
+  if (stb && M.dataset.kind === "study") {
+    var ov = null, cards = [], cur = -1;
+
+    /* slice the rendered article into cards: every h1/h2/h3 starts one, the .nx link gets a closing card */
+    function slice() {
+      var art = M.querySelector("article.note");
+      if (!art) return [];
+      var out = [], kick = "";
+      function start(k, t) { out.push({ k: k, t: t, f: document.createDocumentFragment() }); }
+      Array.prototype.slice.call(art.children).forEach(function (el) {
+        if (el.tagName === "H2") kick = el.textContent.trim();
+        if (el.tagName === "H1" || el.tagName === "H2" || el.tagName === "H3") {
+          start(el.tagName === "H3" ? kick : "", el.textContent.trim());
+          return;
+        }
+        if (el.classList && el.classList.contains("nx")) { start("That's the whole guide", "Up next"); out[out.length - 1].f.appendChild(el.cloneNode(true)); return; }
+        if (!out.length) start("", "");
+        out[out.length - 1].f.appendChild(el.cloneNode(true));
+      });
+      return out.filter(function (c) { return c.t || c.f.childNodes.length; });
+    }
+
+    function fill() {                                   // bars: past cards full, future empty, current tracks its scroll
+      $$(".stbars i b", ov).forEach(function (b, i) { b.style.width = (i < cur ? 100 : i > cur ? 0 : frac() * 100) + "%"; });
+      var c = cards[cur];
+      ov.querySelector("#stkick").textContent = c.k || "";
+      ov.querySelector("#stn").textContent = (cur + 1) + "/" + cards.length;
+      $$(".stcard", ov).forEach(function (s, i) { s.hidden = i !== cur; });
+    }
+    function frac() {
+      var s = $$(".stcard", ov)[cur], m = s.scrollHeight - s.clientHeight;
+      return m > 2 ? Math.min(1, Math.max(0, s.scrollTop / m)) : 1;
+    }
+    function go(d, anim) {
+      var n = Math.max(0, Math.min(cards.length - 1, cur + d));
+      if (n === cur) return;
+      cur = n;
+      var s = $$(".stcard", ov)[cur];
+      s.classList.remove("in-r", "in-l");
+      if (anim && glide !== "auto") {                   // glide is "auto" under prefers-reduced-motion
+        void s.offsetWidth;
+        s.classList.add(d > 0 ? "in-r" : "in-l");
+        setTimeout(function () { s.classList.remove("in-r", "in-l"); }, 300);
+      }
+      s.scrollTop = 0;
+      put("story:" + location.pathname, { i: cur });    // resume here next time
+      fill();
+    }
+    function closeStory() { ov.hidden = true; document.body.style.overflow = ""; }
+    function openStory(i) {
+      if (!ov) {
+        cards = slice();
+        if (!cards.length) return;
+        ov = document.createElement("div");
+        ov.id = "story"; ov.hidden = true;
+        ov.innerHTML = '<div class="stbars">' + cards.map(function () { return "<i><b></b></i>"; }).join("") + '</div>'
+          + '<div class="sthead"><span class="stkick" id="stkick"></span><span class="stn" id="stn"></span>'
+          + '<button class="stx" type="button" aria-label="Close story mode">\u00d7</button></div>'
+          + '<div class="stcards">' + cards.map(function (c) {
+              var t = c.t.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+              return '<section class="stcard"><div class="note stnote">' + (c.t ? "<h3>" + t + "</h3>" : "") + '<div class="stbody"></div></div></section>';
+            }).join("") + "</div>"
+          + '<div class="stft"><span>Swipe, tap the sides, or \u2190 \u2192</span><span>Esc closes</span></div>';
+        document.body.appendChild(ov);
+        $$(".stcard", ov).forEach(function (s, i) {
+          s.querySelector(".stbody").appendChild(cards[i].f);
+          $$("[id]", s).forEach(function (x) { x.removeAttribute("id"); });   // clones of the article's headings: keep ids unique
+          s.addEventListener("scroll", function () { if (i === cur) fill(); }, { passive: true });
+        });
+        ov.addEventListener("click", function (e) {
+          if (e.target.closest(".stx")) { closeStory(); return; }
+          if (e.target.closest("a,button,summary,input,.katex-display,table,pre")) return;
+          var r = ov.getBoundingClientRect(), x = (e.clientX - r.left) / r.width;
+          go(x < 0.3 ? -1 : 1, true);
+        });
+        var tx = 0, ty = 0, tt = null;
+        ov.addEventListener("touchstart", function (e) {                 // a swipe must not steal scrolls inside tables/formulas
+          if (e.touches.length !== 1) return;
+          tt = e.target.closest(".katex-display,table,pre") ? null : e.touches[0];
+          tx = e.touches[0].clientX; ty = e.touches[0].clientY;
+        }, { passive: true });
+        ov.addEventListener("touchend", function (e) {
+          if (!tt) { tt = null; return; }
+          var dx = e.changedTouches[0].clientX - tx, dy = e.changedTouches[0].clientY - ty;
+          tt = null;
+          if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.2) go(dx < 0 ? 1 : -1, true);
+        }, { passive: true });
+        document.addEventListener("keydown", function (e) {
+          if (ov.hidden) return;
+          if (e.key === "ArrowRight") { e.preventDefault(); go(1, true); }
+          else if (e.key === "ArrowLeft") { e.preventDefault(); go(-1, true); }
+          else if (e.key === "Escape") closeStory();
+        });
+      }
+      var saved = get("story:" + location.pathname, null);
+      cur = Math.max(0, Math.min(cards.length - 1, i != null ? i : (saved && saved.i != null ? saved.i : 0)));
+      fill();
+      ov.hidden = false;
+      document.body.style.overflow = "hidden";
+    }
+    stb.addEventListener("click", function () {
+      if (ov && !ov.hidden) closeStory();
+      else openStory(null);
+    });
+  }
+
   var rd = document.getElementById("rd");
   if (rd) {
     var rdSync = function () {
