@@ -549,7 +549,7 @@
         if (!out.length) start("", "");
         out[out.length - 1].f.appendChild(el.cloneNode(true));
       });
-      return out.filter(function (c) { return c.t || c.f.childNodes.length; });
+      return out.filter(function (c) { return c.f.childNodes.length; });   // h2 module titles became kickers; empty divider cards go
     }
 
     function fill() {                                   // bars: past cards full, future empty, current tracks its scroll
