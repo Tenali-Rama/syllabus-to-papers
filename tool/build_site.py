@@ -66,6 +66,7 @@ def page(title, rel, main, rail, crumbs=None, search=False, math=False, main_att
     return f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 {THEME_INIT_JS}<title>{html.escape(title)}</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='7' y='3' width='13' height='17' rx='2' fill='%233d82e6'/%3E%3Crect x='4' y='7' width='9' height='13' rx='2' fill='white' stroke='%233d82e6' stroke-width='1.6'/%3E%3C/svg%3E">
 <link rel="preload" href="{rel}fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="{rel}fonts/atkinson-hyperlegible-next-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{rel}style.css?v={ASSET_V}">{kx}</head><body>
