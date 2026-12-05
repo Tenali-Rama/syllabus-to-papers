@@ -557,11 +557,11 @@
       var art = M.querySelector("article.note");
       if (!art) return [];
       var out = [], kick = "";
-      function start(k, t) { out.push({ k: k, t: t, f: document.createDocumentFragment() }); }
+      function start(k, t, head) { out.push({ k: k, t: t, head: head || null, f: document.createDocumentFragment() }); }
       Array.prototype.slice.call(art.children).forEach(function (el) {
         if (el.tagName === "H2") kick = el.textContent.trim();
-        if (el.tagName === "H1" || el.tagName === "H2" || el.tagName === "H3") {
-          start(el.tagName === "H3" ? kick : "", el.textContent.trim());
+        if (el.tagName === "H1" || el.tagName === "H2" || el.tagName === "H3" || el.tagName === "H4") {
+          start(el.tagName === "H3" || el.tagName === "H4" ? kick : "", el.textContent.trim(), el);
           return;
         }
         if (el.classList && el.classList.contains("nx")) { start("That's the whole guide", "Up next"); out[out.length - 1].f.appendChild(el.cloneNode(true)); return; }
@@ -642,8 +642,11 @@
           else if (e.key === "Escape") closeStory();
         });
       }
-      var saved = get("story:" + location.pathname, null);
-      cur = Math.max(0, Math.min(cards.length - 1, i != null ? i : (saved && saved.i != null ? saved.i : 0)));
+      var at = 0;                                         // open on whatever section is on screen right now:
+      cards.forEach(function (c, j) {                     // the last heading scrolled past the top wins
+        if (c.head && c.head.getBoundingClientRect().top < 160) at = j;
+      });
+      cur = Math.max(0, Math.min(cards.length - 1, i != null ? i : at));
       fill();
       ov.hidden = false;
       document.body.style.overflow = "hidden";
