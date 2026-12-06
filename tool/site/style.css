@@ -687,11 +687,27 @@ html[data-mode=dark] .note img{background:#fff;border-radius:8px;padding:6px}   
 /* dark mode figures: real dark-mode colors instead of the invert hack (strokes/labels follow the theme) */
 html[data-mode=dark] .note figure.fig svg{filter:none;background:var(--bg)}
 html[data-mode=dark] .note figure.fig svg [stroke="#000"]{stroke:var(--tx)}
+html[data-mode=dark] .note figure.fig svg [fill="#000"]{fill:var(--tx)}
 html[data-mode=dark] .note figure.fig svg text:not([fill]){fill:var(--tx)}
 html[data-mode=dark] .note figure.fig svg marker path{fill:var(--tx)}
-/* figures keep readable labels on phones: scroll instead of shrinking */
+/* pastel box fills become dark tinted cards in the same hue family (labels on them stay readable) */
+html[data-mode=dark] .note figure.fig svg [fill="#eef"],html[data-mode=dark] .note figure.fig svg [fill="#f4f4ff"]{fill:#1c2733}
+html[data-mode=dark] .note figure.fig svg [fill="#efe"]{fill:#1e2c22}
+html[data-mode=dark] .note figure.fig svg [fill="#cde"]{fill:#23303d}
+html[data-mode=dark] .note figure.fig svg [fill="#cfc"]{fill:#233026}
+html[data-mode=dark] .note figure.fig svg [fill="#fcc"]{fill:#3a2626}
+html[data-mode=dark] .note figure.fig svg [fill="#fc9"]{fill:#3d2f1a}
+html[data-mode=dark] .note figure.fig svg [fill="#ddd"]{fill:#2a3038}
+/* grey and red accents follow the theme */
+html[data-mode=dark] .note figure.fig svg [stroke="#888"]{stroke:var(--sub)}
+html[data-mode=dark] .note figure.fig svg [stroke="#c00"],html[data-mode=dark] .note figure.fig svg [fill="#c00"]{stroke:var(--no);fill:var(--no)}
+html[data-mode=dark] .note figure.fig svg [stroke="#c60"],html[data-mode=dark] .note figure.fig svg [fill="#c60"]{stroke:#e0822e;fill:#e0822e}
+/* raster diagrams anywhere in the reading surface: scale on phones, light plate in dark mode */
+html[data-mode=dark] main img{background:#fff;border-radius:8px;padding:6px}
+main img{max-width:100%;height:auto}
+/* figures keep readable labels on phones: scroll instead of shrinking, but never force scroll on small figures */
 .note figure.fig{overflow-x:auto}
-.note figure.fig svg{min-width:560px}
+.note figure.fig svg{min-width:min(560px,100%)}
 /* hint when wide tables / formulas are clipped horizontally (classic scroll shadows) */
 .note table,.front table,.qx table,.ans table,.katex-display{
   background:

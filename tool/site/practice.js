@@ -218,11 +218,13 @@
         sp.classList.toggle("started", pct > 0);
         sp.classList.toggle("full", full);
       }
-      fab.querySelector("span").textContent = d + "/" + qs.length;
-      fab.querySelector(".rf").setAttribute("stroke-dasharray", pct + " 100");
-      fab.classList.toggle("full", full);
-      fab.setAttribute("aria-label", "Question list, " + d + " of " + qs.length + " answered");
-      reset.hidden = !d;
+      if (fab) {                                                          // paper pages always have it; sample pages
+        fab.querySelector("span").textContent = d + "/" + qs.length;      // built before fab existed may not — degrade
+        fab.querySelector(".rf").setAttribute("stroke-dasharray", pct + " 100");
+        fab.classList.toggle("full", full);
+        fab.setAttribute("aria-label", "Question list, " + d + " of " + qs.length + " answered");
+      }
+      if (reset) reset.hidden = !d;
       put("a:" + path, A); put("stat:" + path, { a: d, n: qs.length });
       put("last", { u: path, c: M.dataset.course, p: M.dataset.paper });
       sync();

@@ -107,8 +107,9 @@ def open_details(md):
     Split the tags onto their own lines with blank lines between so the inner text is read as markdown."""
     return DETAILS.sub(lambda m: f"{m[1]}<details><summary>{m[2]}</summary>\n\n{m[1]}{m[3].strip()}\n\n{m[1]}</details>", md)
 
-def md_to_html(md):
-    r = subprocess.run(["pandoc", "-f", "gfm+tex_math_dollars+smart+hard_line_breaks", "-t", "html5", "--mathjax"],
+def md_to_html(md, hlb=True):
+    fmt = "gfm+tex_math_dollars+smart+hard_line_breaks" if hlb else "gfm+tex_math_dollars+smart"
+    r = subprocess.run(["pandoc", "-f", fmt, "-t", "html5", "--mathjax"],
                        input=open_details(md), capture_output=True, text=True, check=True)
     return r.stdout
 
@@ -222,6 +223,30 @@ def main():
     # ---- paper + study pages ----
     total_math = 0
     search_papers, search_questions = [], []
+    # ---- exam timer widgets (shared: paper pages, study pages, standalone guides, sample papers) ----
+    clock = svg('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/>', 16)
+    TM_HD = (f'<button class="tmb" id="tmb" type="button" aria-label="Exam timer">{clock}<span hidden>Timer</span></button>'
+             f'<span class="tset" id="tset" hidden><input id="tmin" type="text" inputmode="numeric" placeholder="Minutes, e.g. 90" aria-label="Timer minutes">'
+             f'<button type="button" id="tgo">Start</button></span>')
+    chips = "".join(f'<button type="button" data-min="{m}">{m}m</button>' for m in (15, 25, 45, 60, 90))
+    TM_SHEET = ('<div class="tpop" id="tsheet" hidden>'
+                '<div class="tphead"><span class="tptitle">Exam timer</span>'
+                '<button type="button" class="tclose" id="tclose" aria-label="Close timer">\u00d7</button></div>'
+                '<div class="tprun" id="trunrow" hidden>'
+                '<div class="tclock" id="tclock">0:00</div>'
+                '<div class="tstat" id="tstat"></div>'
+                '<div class="tbar"><i id="tbarfill"></i></div>'
+                '<div class="tbtns">'
+                '<button type="button" id="tpause" hidden>Pause</button>'
+                '<button type="button" id="tresume" class="primary" hidden>Resume</button>'
+                '<button type="button" id="tedit" hidden>Edit</button>'
+                '<button type="button" id="treset" class="danger" hidden>Reset</button></div></div>'
+                '<div class="tpnew" id="tnewrow" hidden>'
+                '<div class="tpchips" id="tpchips">' + chips + '</div>'
+                '<div class="trow"><input id="tmin2" type="text" inputmode="numeric" placeholder="Custom minutes" aria-label="New timer minutes">'
+                '<button type="button" id="tgo2" class="primary">Start</button></div></div>'
+                '<div id="thist" hidden><h4>History</h4><div id="thistbody"></div></div>'
+                '</div>')
     for m in runs:
         pages = m.get("pages", {})
         os.makedirs(os.path.join(OUT, m["syllabus"], m["run"]), exist_ok=True)
@@ -230,29 +255,8 @@ def main():
                 continue
             p, rel, label = pages[kind], "../" * 2, difficulty_label(kind)
             where = f'{m["syllabus"]}/{m["run"]}/{k_file(kind)}'
-            clock = svg('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/>', 16)
-            tm_hd = (f'<button class="tmb" id="tmb" type="button" aria-label="Exam timer">{clock}<span hidden>Timer</span></button>'
-                     f'<span class="tset" id="tset" hidden><input id="tmin" type="text" inputmode="numeric" placeholder="Minutes, e.g. 90" aria-label="Timer minutes">'
-                     f'<button type="button" id="tgo">Start</button></span>')
-            chips = "".join(f'<button type="button" data-min="{m}">{m}m</button>' for m in (15, 25, 45, 60, 90))
-            tm_sheet = ('<div class="tpop" id="tsheet" hidden>'
-                        '<div class="tphead"><span class="tptitle">Exam timer</span>'
-                        '<button type="button" class="tclose" id="tclose" aria-label="Close timer">\u00d7</button></div>'
-                        '<div class="tprun" id="trunrow" hidden>'
-                        '<div class="tclock" id="tclock">0:00</div>'
-                        '<div class="tstat" id="tstat"></div>'
-                        '<div class="tbar"><i id="tbarfill"></i></div>'
-                        '<div class="tbtns">'
-                        '<button type="button" id="tpause" hidden>Pause</button>'
-                        '<button type="button" id="tresume" class="primary" hidden>Resume</button>'
-                        '<button type="button" id="tedit" hidden>Edit</button>'
-                        '<button type="button" id="treset" class="danger" hidden>Reset</button></div></div>'
-                        '<div class="tpnew" id="tnewrow" hidden>'
-                        '<div class="tpchips" id="tpchips">' + chips + '</div>'
-                        '<div class="trow"><input id="tmin2" type="text" inputmode="numeric" placeholder="Custom minutes" aria-label="New timer minutes">'
-                        '<button type="button" id="tgo2" class="primary">Start</button></div></div>'
-                        '<div id="thist" hidden><h4>History</h4><div id="thistbody"></div></div>'
-                        '</div>')
+            tm_hd = TM_HD
+            tm_sheet = TM_SHEET
             if kind == "study":
                 body = re.sub(r"^#[^\n]*\n", "", p["body"], count=1)       # the page's own title is "Study guide"
                 body = "\n".join(l for l in body.splitlines()              # drop closing meta-instructions; the site
@@ -303,7 +307,7 @@ def main():
                 f.write(doc)
 
     # ---- standalone study-guide pages ----
-    GUIDE_HEAD = re.compile(r"^<!--.*?-->\n+#[^\n]*\n+(?:\n>.*\n)*", re.S)   # repo header comment, H1, "Source:" blockquote
+    GUIDE_HEAD = re.compile(r"^<!--[^>]*-->\n+#[^\n]*\n+(?:>[^\n]*\n+)*")   # repo header comment, H1, "Source:" blockquote(s)
     def inline_svgs(h, slug):
         """Embed the study-guide's SVG diagrams directly into the page (they always render) as figures with captions."""
         def rep(m):
@@ -341,18 +345,18 @@ def main():
         for f in glob.glob(os.path.join(ROOT, "papers", slug, "study-guide", "*.svg")):
             shutil.copy(f, gdir)
         body = GUIDE_HEAD.sub("", open(gpath, encoding="utf-8").read().lstrip())
-        h, toc = practice.study_toc(practice.tag_study_html(md_to_html(body)))
+        h, toc = practice.study_toc(practice.tag_study_html(md_to_html(body, hlb=False)))
         h = inline_svgs(h, slug)
         h = callouts(h)
         h = unwrap_figs(h)
         nx = '<a class="nx" href="sample.html"><span>Next: the professor\u2019s sample paper</span><span>\u203a</span></a>' if slug in samples else ""
-        main_html = f'<article class="note"><h1>Study guide</h1>{h}{nx}</article>'
+        main_html = f'<article class="note"><h1>Study guide</h1>{h}{nx}</article>{TM_SHEET}'
         rail = ('<section><h3>In this guide</h3><div class="toc">'
                 + "".join(f'<a href="#h{i}" data-h="{i}">{t}</a>' for i, t in enumerate(toc)) + "</div></section>")
         body_html, n_math = render_math(main_html, f"{slug}/study-guide")
         total_math += n_math
         doc = page(f"{title}, Study guide", "../", body_html, rail, math=True, main_attrs=' data-kind="study"',
-                   extra_hd=guide_extras,
+                   extra_hd=TM_HD + guide_extras,
                    crumbs=[(BRAND, "../index.html"), (title, "index.html"), ("Study guide", None)],
                    source=f'papers/{slug}/study-guide/{os.path.basename(gpath)}')
         with open(os.path.join(gdir, "guide.html"), "w", encoding="utf-8") as f:
@@ -376,12 +380,24 @@ def main():
         cells = "".join(f'<button type="button" data-j="{i}" aria-label="Question {l}">{l}</button>' for i, l in enumerate(st["labels"]))
         counted = f'Questions \u00b7 0/{st["n"]} answered'
         bar = f'<div class="pb" role="progressbar" aria-label="Questions answered" aria-valuemin="0" aria-valuemax="{st["n"]}" aria-valuenow="0"><i></i></div>'
-        main_html = f'<h1>Professor\u2019s Sample Paper</h1>' + md_to_html(front + "\n\n" + q_md)
+        ring = ('<svg class="ring" viewBox="0 0 44 44" aria-hidden="true"><circle class="rt" cx="22" cy="22" r="19"/>'
+                '<circle class="rf" cx="22" cy="22" r="19" pathLength="100" stroke-dasharray="0 100"/></svg>')
+        # raster diagrams: block-level figures with captions, like the guide figures
+        q_html = re.sub(r'<p><img src="([^"]+\.png)"[^>]*?alt="([^"]*)"[^>]*/?>\s*</p>',
+                        lambda m: f'<figure class="fig"><img src="{m.group(1)}" alt="{html.escape(m.group(2))}">'
+                                  f'<figcaption>{html.escape(m.group(2))}</figcaption></figure>',
+                        md_to_html(front + "\n\n" + q_md, hlb=False))
+        main_html = (f'<h1>Professor\u2019s Sample Paper</h1>' + q_html +
+                     '<button type="button" class="rs" data-r="1" hidden>Reset this paper</button>'
+                     f'<button type="button" class="fab" data-g="1" aria-label="Question list, 0 of {st["n"]} answered">{ring}<span>0/{st["n"]}</span></button>'
+                     f'<div class="sheet qsheet" hidden><div class="scrim" data-g="0"></div><div class="panel"><h3>{counted}</h3>{bar}<div class="gr">{cells}</div></div></div>'
+                     + TM_SHEET)
         rail = f'<section><h3>{counted}</h3>{bar}<div class="gr">{cells}</div></section>'
         body_html, n_math = render_math(main_html, f"{slug}/sample")
         total_math += n_math
         doc = page(f"{title}, Professor\u2019s Sample", "../", body_html, rail, math=True,
                    main_attrs=f' data-kind="paper" data-course="{html.escape(title, quote=True)}" data-paper="Professor\u2019s sample"',
+                   extra_hd=TM_HD,
                    crumbs=[(BRAND, "../index.html"), (title, "index.html"), ("Professor\u2019s sample", None)],
                    source=f'papers/{slug}/sample-paper/{os.path.basename(spath)}')
         os.makedirs(os.path.join(OUT, slug), exist_ok=True)

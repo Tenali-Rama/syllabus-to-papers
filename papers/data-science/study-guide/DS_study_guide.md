@@ -5,8 +5,6 @@
 
 A study guide for the Data Science end-semester exam.
 
-The blue boxes list possible exam questions for each topic.
-
 1.  [Data science, analytics, data mining, KDD](#1-data-science-analytics-data-mining-kdd)
 2.  [Classification basics (supervised vs unsupervised)](#2-classification-basics)
 3.  [Decision tree, entropy, information gain (ID3), Play-Golf](#3-decision-tree-entropy-information-gain)
@@ -63,7 +61,7 @@ The blue boxes list possible exam questions for each topic.
 **Tree parts:** root node (best predictor), decision (internal) nodes, branches, leaf nodes (class). Each root-to-leaf path = a rule. Handles categorical and numeric data. Trees are not unique; smaller, accurate trees preferred; finding the best tree is NP-hard so algorithms are greedy heuristics.
 
 **Entropy** (randomness/impurity): $E(S)=-\sum_{i=1}^{c}p_i\log_2 p_i$; for two classes $-p\log_2p-q\log_2q$, $p+q=1$. Pure node → 0; 50/50 → 1 (maximum).  
-**Entropy with an attribute X:** $E(T,X)=\sum_{c\in X}P(c)\\E(c)$. **Information gain:** $\text{Gain}(T,X)=E(T)-E(T,X)$.
+**Entropy with an attribute X:** $E(T,X)=\sum_{c\in X}P(c)\,E(c)$. **Information gain:** $\text{Gain}(T,X)=E(T)-E(T,X)$.
 
 **ID3 algorithm** (Quinlan; top-down, greedy, no backtracking):
 
