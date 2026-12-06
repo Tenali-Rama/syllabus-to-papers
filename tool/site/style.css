@@ -532,7 +532,17 @@ html[data-mode=dark] .note img{background:#fff;border-radius:8px;padding:6px}   
 @media(max-width:759px){
   .rows .row{display:block;position:relative;padding:14px 118px 14px 6px}
   .rows .row .r{position:absolute;top:14px;right:8px;margin:0}
+  /* the right label can be longer than the reserved 118px ("Study guide · Prof sample"):
+     let it wrap inside the reserve instead of overlapping the course title */
+  .rows .row .r{white-space:normal;max-width:104px;text-align:right;line-height:1.35}
 }
+/* keyboard-shortcut tip: useless on touch, and on phones it covered question text and the FAB */
+@media(hover:none){.ktip{display:none!important}}
+@media(max-width:759px){.ktip{display:none!important}}
+/* phone: the in-bar timer input must not squeeze the back arrow and theme toggle out of the header */
+@media(max-width:759px){.tset input{width:min(110px,28vw)}}
+/* long unbreakable runs (data lists like "15,15,16,19,...", long tokens) must wrap, not push the page wide */
+.note,.qx,.ans,.opt span,.row small{overflow-wrap:anywhere}
 
 /* guides <=1100px: the TOC rail becomes a horizontal pill strip above the content */
 @media(max-width:1100px){
@@ -554,7 +564,9 @@ html[data-mode=dark] .note img{background:#fff;border-radius:8px;padding:6px}   
 /* guides <=1100px: the pill strip becomes a fixed bar under the header,
    so "In this guide" stays visible while scrolling */
 @media(max-width:1100px){
-  .cols:has(main[data-kind="study"])>aside.rail{position:fixed;top:64px;left:0;right:0;z-index:9;background:var(--bg);border-bottom:1px solid var(--ln);padding:6px 14px;margin:0}
+  .cols:has(main[data-kind="study"])>aside.rail{position:fixed;top:56px;left:0;width:100vw;z-index:9;background:var(--bg);border-bottom:1px solid var(--ln);padding:6px 14px;margin:0;overflow:hidden}
+  /* the strip sits flush under the header, so the fixed reading bar would overlap it - the % chip in the header already shows progress */
+  body:has(main[data-kind="study"]) .sp{display:none}
   .cols:has(main[data-kind="study"]) .rail h3{display:none}
   .cols:has(main[data-kind="study"]) main{padding-top:118px}
 }

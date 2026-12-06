@@ -62,7 +62,7 @@
     }
 
     /* suggestions: courses, papers and questions from the prebuilt index; recents before you type */
-    try { fetch("search-index.json").then(function (r) { return r.ok ? r.json() : null; }).then(function (j) { if (j) idx = j; }).catch(function () {}); } catch (e) {}
+    try { (function find(levels) { if (!levels.length) return null; return fetch(levels[0] + "search-index.json").then(function (r) { return r.ok ? r.json() : Promise.reject(); }).then(function (j) { idx = j; }).catch(function () { return find(levels.slice(1)); }); })(["", "../", "../../"]); } catch (e) {}
     function remember(e) {
       var r = get("papers-recents", []).filter(function (x) { return x.u !== e.u; });
       r.unshift({ t: e.t, d: e.d, u: e.u }); put("papers-recents", r.slice(0, 5));
