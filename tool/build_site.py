@@ -25,6 +25,18 @@ ASSETS = os.path.join(ROOT, "tool", "site")
 ASSET_V = str(int(max(os.path.getmtime(os.path.join(ASSETS, f)) for f in ("style.css", "practice.js"))))
 BRAND = "Papers"
 KINDS = ["study", "easy", "medium", "hard"]
+REPO_URL = "https://github.com/Tenali-Rama/syllabus-to-papers/blob/main"
+
+
+def agent_links(source):
+    """Invisible pointer from a built page to the repo file it was generated from.
+    Humans see nothing (hidden element, no styling); agents reading the HTML get
+    both an HTML comment and a fetchable anchor."""
+    if not source:
+        return ""
+    gh = f"{REPO_URL}/{source}"
+    return (f'<!-- agents: this page is generated from {source} in {REPO_URL} — read that file for the canonical source -->\n'
+            f'<a rel="nofollow" href="{gh}" data-agent-source="{source}" hidden aria-hidden="true" tabindex="-1">source</a>')
 
 
 def svg(path, size=22):
@@ -44,10 +56,11 @@ THEME_INIT_JS = """<script>try{var c=JSON.parse(localStorage.getItem('papers-cfg
 if(c==='dark'||(!c&&(t==='dark'||(!t&&matchMedia('(prefers-color-scheme:dark)').matches))))document.documentElement.dataset.mode='dark'}catch(e){}</script>"""
 
 
-def page(title, rel, main, rail, crumbs=None, search=False, math=False, main_attrs="", extra_hd=""):
+def page(title, rel, main, rail, crumbs=None, search=False, math=False, main_attrs="", extra_hd="", source=None):
     """One screen of the prototype: the header (brand and search on the course list, breadcrumbs elsewhere, always
     the theme toggle, plus any extra paper-page controls), then main beside its rail.
-    crumbs = [(title, href), ...], "Papers" first, current page last."""
+    crumbs = [(title, href), ...], "Papers" first, current page last.
+    source = repo-relative path of the file this page was generated from (for agent_links)."""
     home = f"{rel}index.html"
     if crumbs:
         up = crumbs[-2]
@@ -69,7 +82,8 @@ def page(title, rel, main, rail, crumbs=None, search=False, math=False, main_att
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='7' y='3' width='13' height='17' rx='2' fill='%233d82e6'/%3E%3Crect x='4' y='7' width='9' height='13' rx='2' fill='white' stroke='%233d82e6' stroke-width='1.6'/%3E%3C/svg%3E">
 <link rel="preload" href="{rel}fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="{rel}fonts/atkinson-hyperlegible-next-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="{rel}style.css?v={ASSET_V}">{kx}</head><body>
+<link rel="stylesheet" href="{rel}style.css?v={ASSET_V}">{kx}
+{agent_links(source)}</head><body>
 <div class="wrap"><header class="hd">{head}{extra_hd}<button class="tg" id="tg" type="button" aria-label="Switch light or dark">{MOON}</button></header>
 <div class="sp" id="sp" hidden><i></i></div>
 <div class="cols"><main{main_attrs}>{main}</main><aside class="rail">{rail}</aside></div></div>
@@ -277,12 +291,14 @@ def main():
             total_math += n_math
             url = f'{m["syllabus"]}/{m["run"]}/{k_file(kind)}'
             search_papers.append({"c": m["title"], "t": label, "r": f'{m["date"]} \u00b7 {m["run"]}', "u": url,
+                                  "src": f'papers/{m["syllabus"]}/{m["run"]}/{files[kind]}',
                                   "s": (m["title"] + " " + label + " " + m["date"]).lower()})
             for i, t in enumerate(question_texts(body_html) if kind != "study" else []):
                 search_questions.append({"t": t, "c": m["title"], "p": label, "u": f"{url}#q{i}",
                                          "s": (t + " " + m["title"] + " " + label).lower()})
             doc = page(f'{m["title"]}, {label}', rel, body_html, rail, math=True, main_attrs=attrs, extra_hd=extra_hd,
-                       crumbs=[(BRAND, f"{rel}index.html"), (m["title"], "../index.html"), (label, None)])
+                       crumbs=[(BRAND, f"{rel}index.html"), (m["title"], "../index.html"), (label, None)],
+                       source=f'papers/{m["syllabus"]}/{m["run"]}/{files[kind]}')
             with open(os.path.join(OUT, m["syllabus"], m["run"], k_file(kind)), "w", encoding="utf-8") as f:
                 f.write(doc)
 
@@ -337,11 +353,13 @@ def main():
         total_math += n_math
         doc = page(f"{title}, Study guide", "../", body_html, rail, math=True, main_attrs=' data-kind="study"',
                    extra_hd=guide_extras,
-                   crumbs=[(BRAND, "../index.html"), (title, "index.html"), ("Study guide", None)])
+                   crumbs=[(BRAND, "../index.html"), (title, "index.html"), ("Study guide", None)],
+                   source=f'papers/{slug}/study-guide/{os.path.basename(gpath)}')
         with open(os.path.join(gdir, "guide.html"), "w", encoding="utf-8") as f:
             f.write(doc)
         guide_html[slug] = True
         search_papers.append({"c": title, "t": "Study guide", "r": "study guide", "u": f"{slug}/guide.html",
+                              "src": f'papers/{slug}/study-guide/{os.path.basename(gpath)}',
                               "s": (title + " study guide").lower()})
 
     # ---- professor's sample papers (papers/<slug>/sample-paper/), rendered like a question paper ----
@@ -364,13 +382,15 @@ def main():
         total_math += n_math
         doc = page(f"{title}, Professor\u2019s Sample", "../", body_html, rail, math=True,
                    main_attrs=f' data-kind="paper" data-course="{html.escape(title, quote=True)}" data-paper="Professor\u2019s sample"',
-                   crumbs=[(BRAND, "../index.html"), (title, "index.html"), ("Professor\u2019s sample", None)])
+                   crumbs=[(BRAND, "../index.html"), (title, "index.html"), ("Professor\u2019s sample", None)],
+                   source=f'papers/{slug}/sample-paper/{os.path.basename(spath)}')
         os.makedirs(os.path.join(OUT, slug), exist_ok=True)
         for f in glob.glob(os.path.join(ROOT, "papers", slug, "sample-paper", "*.png")):
             shutil.copy(f, os.path.join(OUT, slug))
         with open(os.path.join(OUT, slug, "sample.html"), "w", encoding="utf-8") as f:
             f.write(doc)
         search_papers.append({"c": title, "t": "Professor\u2019s sample", "r": "professor\u2019s sample", "u": f"{slug}/sample.html",
+                              "src": f'papers/{slug}/sample-paper/{os.path.basename(spath)}',
                               "s": (title + " professor sample sample paper").lower()})
 
     # ---- course pages + course list ----
@@ -390,6 +410,7 @@ def main():
         for t in tags:
             tag_n[t] = tag_n.get(t, 0) + 1
         course_index.append({"t": title, "g": " \u00b7 ".join(tags), "u": f"{slug}/index.html",
+                             "src": f"syllabi/{slug}.md",
                              "s": (title + " " + " ".join(tags)).lower()})
 
         def rows_of(run, note=""):
@@ -420,7 +441,7 @@ def main():
         main_html = (f'<h1>{html.escape(title)}</h1><div class="inl">{tag_list(sorted(tags), "../index.html#tag={}")}</div>'
                      f'{guide_block}<div class="lab">Papers</div>{papers_block}{earlier}')
         doc = page(title, "../", main_html, f'<section><h3>Tags</h3>{tag_list(sorted(tags), "../index.html#tag={}")}</section>',
-                   crumbs=[(BRAND, "../index.html"), (title, None)])
+                   crumbs=[(BRAND, "../index.html"), (title, None)], source=f"syllabi/{slug}.md")
         with open(os.path.join(OUT, slug, "index.html"), "w", encoding="utf-8") as f:
             f.write(doc)
 
@@ -437,10 +458,23 @@ def main():
                  f'<h1 class="lab" id="cl">Courses</h1><div class="rows" id="lst">{"".join(home_rows)}</div>'
                  '<p class="sub" id="none" hidden>Nothing matches. Try a course name or tag.</p>')
     rail = f'<section><h3>Tags</h3>{tag_list(tag_n, None)}</section>'
-    with open(os.path.join(OUT, "index.html"), "w", encoding="utf-8") as f:
-        f.write(page(BRAND, "", main_html, rail, search=True))
+    with open(os.path.join(OUT, "index.html"), "w", encoding="utf-8") as f:   # the home search's suggestions
+        f.write(page(BRAND, "", main_html, rail, search=True, source="registry.md"))
     with open(os.path.join(OUT, "search-index.json"), "w", encoding="utf-8") as f:   # the home search's suggestions
         json.dump({"courses": course_index, "papers": search_papers, "questions": search_questions}, f, ensure_ascii=False)
+    # llms.txt: the standard file AI agents fetch first — points at the repo and maps every page to its source file
+    llms = ["# Papers", "",
+            f"Source repository: {REPO_URL.rsplit('/', 2)[0]}/tree/main",
+            "Every page is generated from a file in that repo; the repo file is the canonical source.",
+            "Each page also carries an HTML comment (`agents:`) and a hidden anchor (`data-agent-source`) "
+            "linking to its source file.", "",
+            "## Pages",
+            "- Home: generated from registry.md"]
+    llms += [f'- [{e["t"]} \u2014 {e["c"]}]({e["u"]}): generated from {e["src"]}'
+             for e in sorted(search_papers, key=lambda e: e["u"])]
+    llms += [f'- [{e["t"]}]({e["u"]}): course page, generated from {e["src"]}' for e in sorted(course_index, key=lambda e: e["u"])]
+    with open(os.path.join(OUT, "llms.txt"), "w", encoding="utf-8") as f:
+        f.write("\n".join(llms) + "\n")
     print(f"built {sum(len(r['pages']) for r in runs)} pages across {len(courses)} courses, {total_math} formulas rendered by KaTeX -> {OUT}")
 
 
