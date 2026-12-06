@@ -5,6 +5,7 @@
 | | Study | Easy | Medium | Hard |
 |---|---|---|---|---|
 | **Operations Research** | [📖 study guide](papers/operations-research/study-guide/README.md) | — | — | — |
+| **Data Science** | [📖 study guide](papers/data-science/study-guide/README.md) | — | — | — |
 | **DSA: Sorting, Searching & Trees** | [📖 study first](papers/dsa-sorting-searching-trees/run-001_2026-12-04/starter.md) | [open](papers/dsa-sorting-searching-trees/run-001_2026-12-04/easy.md) | [open](papers/dsa-sorting-searching-trees/run-001_2026-12-04/medium.md) | [open](papers/dsa-sorting-searching-trees/run-001_2026-12-04/hard.md) |
 | **Intro AI & ML** | [📖 study first](papers/intro-ai-machine-learning/run-001_2026-11-24/starter.md) | [open](papers/intro-ai-machine-learning/run-001_2026-11-24/easy.md) | [open](papers/intro-ai-machine-learning/run-001_2026-11-24/medium.md) | [open](papers/intro-ai-machine-learning/run-001_2026-11-24/hard.md) |
 | **Applied Econometrics** | [📖 study first](papers/applied-econometrics-advanced-models/run-002_2026-11-24/starter.md) | [open](papers/applied-econometrics-advanced-models/run-002_2026-11-24/easy.md) | [open](papers/applied-econometrics-advanced-models/run-002_2026-11-24/medium.md) | [open](papers/applied-econometrics-advanced-models/run-002_2026-11-24/hard.md) |

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="460" height="210" viewBox="0 0 460 210" font-family="Arial" font-size="12" text-anchor="middle">
+<rect x="190" y="5" width="80" height="26" fill="#cde"/><text x="230" y="22">Outlook</text>
+<path d="M215 31L90 80M230 31V80M245 31L370 80" stroke="#000"/>
+<text x="130" y="52">Sunny</text><text x="240" y="60">Overcast</text><text x="340" y="52">Rainy</text>
+<rect x="50" y="80" width="80" height="26" fill="#cde"/><text x="90" y="97">Windy</text>
+<ellipse cx="230" cy="93" rx="30" ry="14" fill="#cfc"/><text x="230" y="97">Yes</text>
+<rect x="330" y="80" width="80" height="26" fill="#cde"/><text x="370" y="97">Humidity</text>
+<path d="M80 106L45 150M100 106L135 150M360 106L325 150M380 106L415 150" stroke="#000"/>
+<text x="42" y="130">False</text><text x="138" y="130">True</text><text x="322" y="130">High</text><text x="420" y="130">Normal</text>
+<ellipse cx="45" cy="165" rx="25" ry="13" fill="#cfc"/><text x="45" y="169">Yes</text>
+<ellipse cx="135" cy="165" rx="25" ry="13" fill="#fcc"/><text x="135" y="169">No</text>
+<ellipse cx="325" cy="165" rx="25" ry="13" fill="#fcc"/><text x="325" y="169">No</text>
+<ellipse cx="415" cy="165" rx="25" ry="13" fill="#cfc"/><text x="415" y="169">Yes</text></svg>

@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="260" height="250" viewBox="0 0 260 250" font-family="Arial" font-size="11"><rect x="40" y="10" width="200" height="200" fill="none" stroke="#000"/>
+<path d="M40 210L240 10" stroke="#888" stroke-dasharray="4"/><path d="M40 210C50 80 90 40 240 10" fill="none" stroke="#000" stroke-width="2"/><path d="M40 210C100 140 140 70 240 10" fill="none" stroke="#c00" stroke-dasharray="6 3" stroke-width="2"/>
+<text x="95" y="60">C1 (better)</text><text x="150" y="130" fill="#c00">C2</text><text x="120" y="232">FPR</text><text x="2" y="115">TPR</text><text x="30" y="224">0</text><text x="236" y="224">1</text><text x="26" y="14">1</text></svg>
