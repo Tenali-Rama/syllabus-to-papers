@@ -190,7 +190,6 @@ pre{background:var(--hl);border-radius:6px;padding:12px 16px;overflow-x:auto}pre
 .note figure.fig{margin:14px 0;text-align:center}
 .note figure.fig svg{margin:0 auto;background:var(--bg)}
 .note figure.fig figcaption{font-size:.88em;color:var(--sub);margin-top:6px}
-html[data-mode=dark] .note figure.fig svg{filter:invert(1) hue-rotate(180deg)}   /* line art is black-on-transparent: invert for dark mode */
 html[data-mode=dark] .note img{background:#fff;border-radius:8px;padding:6px}    /* raster diagrams keep their light plate */
 .note figure{margin:10px 0}.note figcaption{font-size:.88em;color:var(--sub)}
 .note h1{font-size:1.8em;line-height:1.2;margin:0 0 .5em;letter-spacing:-.015em}
@@ -402,7 +401,6 @@ pre{background:var(--hl);border-radius:6px;padding:12px 16px;overflow-x:auto}pre
 .note figure.fig{margin:14px 0;text-align:center}
 .note figure.fig svg{margin:0 auto;background:var(--bg)}
 .note figure.fig figcaption{font-size:.88em;color:var(--sub);margin-top:6px}
-html[data-mode=dark] .note figure.fig svg{filter:invert(1) hue-rotate(180deg)}   /* line art is black-on-transparent: invert for dark mode */
 html[data-mode=dark] .note img{background:#fff;border-radius:8px;padding:6px}    /* raster diagrams keep their light plate */
 .note figure{margin:10px 0}.note figcaption{font-size:.88em;color:var(--sub)}
 .note h1{font-size:1.8em;line-height:1.2;margin:0 0 .5em;letter-spacing:-.015em}
@@ -626,8 +624,8 @@ html[data-mode=dark] .note img{background:#fff;border-radius:8px;padding:6px}   
 .tbtns .danger:hover{background:var(--hl)}
 /* new-timer section: one-tap presets, then custom minutes */
 .tpnew{padding:14px 16px 16px}
-.tpchips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
-.tpchips button{padding:5px 12px;border:1px solid var(--ln);border-radius:99px;background:transparent;color:var(--sub);font-size:.84em;font-weight:600;font-variant-numeric:tabular-nums}
+.tpchips{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:10px}
+.tpchips button{padding:5px 10px;border:1px solid var(--ln);border-radius:99px;background:transparent;color:var(--sub);font-size:.82em;font-weight:600;font-variant-numeric:tabular-nums}
 .tpchips button:hover{border-color:var(--pg);color:var(--pg);background:var(--hl)}
 .tpchips button:focus-visible{outline:2px solid var(--lk);outline-offset:1px}
 .tpnew .trow{margin:0}
@@ -644,3 +642,102 @@ html[data-mode=dark] .note img{background:#fff;border-radius:8px;padding:6px}   
 .thi span{color:var(--sub)}
 .thi.full span{color:var(--tx);font-weight:600}
 .thi small{opacity:.75}
+/* popover never outruns the viewport: cap to the space under the header, scroll inside */
+.tpop{max-height:calc(100vh - 74px);max-height:calc(100dvh - 74px);overflow:auto;-webkit-overflow-scrolling:touch}
+
+/* ---- PATCH-timer-premium-v2: motion, depth, texture ---- */
+/* entrance: a quick settle from the chip, like a shadcn popover */
+@keyframes tpop-in{from{opacity:0;transform:translateY(-6px) scale(.97)}to{opacity:1;transform:none}}
+.tpop{animation:tpop-in .18s cubic-bezier(.16,.8,.3,1)}
+@supports (backdrop-filter:blur(6px)){
+  .tpop{background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(6px)}
+}
+/* the clock: large, light, confident */
+.tclock{font-size:3em;font-weight:300;letter-spacing:-.03em;margin-top:16px}
+.tclock.up{font-weight:400}
+.tprun.up .tstat{color:var(--no)}
+/* buttons: quiet secondaries, one confident primary, a careful danger */
+.tbtns button,.tpnew .trow button,.tpchips button,.tclose{transition:transform .06s ease,background .15s ease,border-color .15s ease,opacity .15s ease}
+.tbtns button:active,.tpnew .trow button:active,.tpchips button:active{transform:scale(.97)}
+.tbtns button{background:var(--hl);border-color:transparent}
+.tbtns button:hover{background:color-mix(in srgb,var(--tx) 7%,var(--hl))}
+.tbtns .primary{background:var(--pg);border-color:var(--pg);color:#fff;box-shadow:0 1px 2px rgba(0,0,0,.18)}
+.tbtns .primary:hover{background:var(--pg);opacity:.92}
+.tbtns .primary:active{transform:scale(.98)}
+.tbtns .danger{background:transparent;border-color:transparent;color:var(--no)}
+.tbtns .danger:hover{background:color-mix(in srgb,var(--no) 9%,transparent);border-color:transparent}
+/* chips respond to the finger */
+.tpchips button:hover{background:color-mix(in srgb,var(--pg) 8%,transparent)}
+/* history rows: a status dot tells done vs partial at a glance */
+.thi{gap:8px}
+.thi::before{content:"";flex:none;width:6px;height:6px;border-radius:99px;background:var(--pg);align-self:center}
+.thi:not(.full)::before{background:transparent;border:1.5px solid var(--sub);opacity:.55}
+.thi span{flex:1}
+/* close is a ghost icon-button */
+.tclose{border-radius:8px}
+.tclose:hover{background:var(--hl)}
+@media(prefers-reduced-motion:reduce){.tpop{animation:none}.tbtns button,.tpnew .trow button,.tpchips button{transition:none}}
+
+/* ---- visual fixes from student review (study guide) ---- */
+/* callout blockquotes: HIGH-YIELD (star) = blue, warnings = red */
+.note blockquote{border-left:3px solid var(--pg);background:color-mix(in srgb,var(--pg) 6%,var(--bg));border-radius:0 8px 8px 0;padding:12px 16px;margin:1.2em 0}
+.note blockquote p{margin:0}
+.note blockquote.hy{border-left-color:var(--pg)}
+.note blockquote.warn{border-left-color:var(--no);background:color-mix(in srgb,var(--no) 6%,var(--bg))}
+/* dark mode figures: real dark-mode colors instead of the invert hack (strokes/labels follow the theme) */
+html[data-mode=dark] .note figure.fig svg{filter:none;background:var(--bg)}
+html[data-mode=dark] .note figure.fig svg [stroke="#000"]{stroke:var(--tx)}
+html[data-mode=dark] .note figure.fig svg text:not([fill]){fill:var(--tx)}
+html[data-mode=dark] .note figure.fig svg marker path{fill:var(--tx)}
+/* figures keep readable labels on phones: scroll instead of shrinking */
+.note figure.fig{overflow-x:auto}
+.note figure.fig svg{min-width:560px}
+/* hint when wide tables / formulas are clipped horizontally (classic scroll shadows) */
+.note table,.front table,.qx table,.ans table,.katex-display{
+  background:
+    linear-gradient(90deg,var(--bg) 30%,rgba(0,0,0,0)) left center/24px 100% local no-repeat,
+    linear-gradient(270deg,var(--bg) 30%,rgba(0,0,0,0)) right center/24px 100% local no-repeat,
+    radial-gradient(farthest-side at 0 50%,rgba(128,128,128,.35),transparent) left center/14px 100% scroll no-repeat,
+    radial-gradient(farthest-side at 100% 50%,rgba(128,128,128,.35),transparent) right center/14px 100% scroll no-repeat}
+/* printing (formula sheet, sections): header/rail/progress go, page breaks stay clean */
+@media print{
+  .hd,.sp,aside.rail,.nx,.cr,.bk,.stb,.rd,.search,.ft{display:none!important}
+  .cols{display:block}main{margin:0;max-width:none;padding:0}
+  body{background:#fff;color:#000}
+  .note{max-width:none;font-size:11pt}
+  .note table,.katex-display{overflow:visible;background:none}
+  .note h2,.note h3{break-after:avoid}
+  .note table,.note figure,.note blockquote{break-inside:avoid}
+  .note figure.fig svg{border:none}
+}
+
+/* dark mode: white-filled node circles / boxes become dark cards (text above is already light) */
+html[data-mode=dark] .note figure.fig svg [fill="#fff"]{fill:#1c2128}
+/* scroll hint on horizontally scrollable figures too */
+.note figure.fig{
+  background:
+    linear-gradient(90deg,var(--bg) 30%,rgba(0,0,0,0)) left center/24px 100% local no-repeat,
+    linear-gradient(270deg,var(--bg) 30%,rgba(0,0,0,0)) right center/24px 100% local no-repeat,
+    radial-gradient(farthest-side at 0 50%,rgba(128,128,128,.35),transparent) left center/14px 100% scroll no-repeat,
+    radial-gradient(farthest-side at 100% 50%,rgba(128,128,128,.35),transparent) right center/14px 100% scroll no-repeat}
+
+/* ---- PATCH-timer-premium-v3: dark-mode elevation — the card must be a step ABOVE the page ---- */
+html[data-mode=dark] .tpop{background:color-mix(in srgb,var(--hl) 94%,transparent)}
+html[data-mode=dark] .tbtns button,
+html[data-mode=dark] .tpnew .trow input{background:color-mix(in srgb,var(--tx) 6%,var(--hl))}
+html[data-mode=dark] .tbtns button:hover,
+html[data-mode=dark] .tpnew .trow button:hover{background:color-mix(in srgb,var(--tx) 11%,var(--hl))}
+html[data-mode=dark] .tbtns .primary,
+html[data-mode=dark] .tbtns .primary:hover{background:var(--pg)}
+html[data-mode=dark] .tbtns .danger,
+html[data-mode=dark] .tbtns .danger:hover{background:transparent}
+html[data-mode=dark] .tbtns .danger:hover{background:color-mix(in srgb,var(--no) 14%,transparent)}
+html[data-mode=dark] .tpchips button{background:transparent}
+html[data-mode=dark] .tpchips button:hover{background:color-mix(in srgb,var(--pg) 13%,transparent);border-color:color-mix(in srgb,var(--pg) 55%,var(--ln))}
+html[data-mode=dark] .trow input:focus{background:color-mix(in srgb,var(--tx) 4%,var(--bg))}
+html[data-mode=dark] .tpop{box-shadow:0 1px 0 rgba(255,255,255,.04) inset,0 16px 48px -12px rgba(0,0,0,.6)}
+/* buttons carry their own label alignment (site base sets text-align:left for list buttons) */
+.tbtns button,.tpnew .trow button{text-align:center;justify-content:center}
+/* give tableaux air so prose doesn't blur into them */
+.note table{margin:1.1em auto .2em}
+.note table:first-child{margin-top:0}

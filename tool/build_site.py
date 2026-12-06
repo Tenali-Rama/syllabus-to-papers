@@ -220,16 +220,23 @@ def main():
             tm_hd = (f'<button class="tmb" id="tmb" type="button" aria-label="Exam timer">{clock}<span hidden>Timer</span></button>'
                      f'<span class="tset" id="tset" hidden><input id="tmin" type="text" inputmode="numeric" placeholder="Minutes, e.g. 90" aria-label="Timer minutes">'
                      f'<button type="button" id="tgo">Start</button></span>')
+            chips = "".join(f'<button type="button" data-min="{m}">{m}m</button>' for m in (15, 25, 45, 60, 90))
             tm_sheet = ('<div class="tpop" id="tsheet" hidden>'
-                        '<button type="button" class="tclose" id="tclose" aria-label="Close timer">\u00d7</button>'
-                            + '<div class="trow" id="trunrow" hidden><span id="tstat"></span>'
+                        '<div class="tphead"><span class="tptitle">Exam timer</span>'
+                        '<button type="button" class="tclose" id="tclose" aria-label="Close timer">\u00d7</button></div>'
+                        '<div class="tprun" id="trunrow" hidden>'
+                        '<div class="tclock" id="tclock">0:00</div>'
+                        '<div class="tstat" id="tstat"></div>'
+                        '<div class="tbar"><i id="tbarfill"></i></div>'
+                        '<div class="tbtns">'
                         '<button type="button" id="tpause" hidden>Pause</button>'
-                        '<button type="button" id="tresume" hidden>Resume</button>'
+                        '<button type="button" id="tresume" class="primary" hidden>Resume</button>'
                         '<button type="button" id="tedit" hidden>Edit</button>'
-                        '<button type="button" id="treset" hidden>Reset</button></div>'
-                        '<div class="trow" id="tnewrow" hidden>'
-                        '<input id="tmin2" type="text" inputmode="numeric" placeholder="Minutes, e.g. 90" aria-label="New timer minutes">'
-                        '<button type="button" id="tgo2">Start</button></div>'
+                        '<button type="button" id="treset" class="danger" hidden>Reset</button></div></div>'
+                        '<div class="tpnew" id="tnewrow" hidden>'
+                        '<div class="tpchips" id="tpchips">' + chips + '</div>'
+                        '<div class="trow"><input id="tmin2" type="text" inputmode="numeric" placeholder="Custom minutes" aria-label="New timer minutes">'
+                        '<button type="button" id="tgo2" class="primary">Start</button></div></div>'
                         '<div id="thist" hidden><h4>History</h4><div id="thistbody"></div></div>'
                         '</div>')
             if kind == "study":
@@ -292,6 +299,21 @@ def main():
             cap = f"<figcaption>{html.escape(alt)}</figcaption>" if alt else ""
             return f'<figure class="fig">{svgtxt}{cap}</figure>'
         return re.sub(r'<img src="([^"]+\.svg)"(?:[^>]*?alt="([^"]*)")?[^>]*>', rep, h)
+    def callouts(h):
+        """Classify guide blockquotes so CSS can colour them: star = HIGH-YIELD, warning sign = warning."""
+        def cls(m):
+            body = m.group(1)
+            if re.match(r'\s*<p>\s*(⭐|🌟)', body):
+                kind = "hy"
+            elif re.match(r'\s*<p>\s*(⚠|🚫)', body):
+                kind = "warn"
+            else:
+                return m.group(0)
+            return f'<blockquote class="{kind}">{body}</blockquote>'
+        return re.sub(r'<blockquote>(\s*<p>.*?)</blockquote>', cls, h, flags=re.S)
+    def unwrap_figs(h):
+        """A figure is block-level: unwrap the <p> pandoc wraps around it (invalid HTML, odd gaps)."""
+        return re.sub(r'<p>(<figure class="fig">.*?</figure>)</p>', r'\1', h, flags=re.S)
     cards = svg('<rect x="8" y="3" width="13" height="17" rx="2"/><path d="M4 7v12a2 2 0 0 0 2 2h9"/>', 17)
     guide_extras = (f'<button class="stb" id="stb" type="button" aria-label="Story mode: swipe through the guide one card at a time" title="Story mode">{cards}<span hidden>Cards</span></button>'
                     + '<span class="rd" id="rd">0%</span>')
@@ -305,6 +327,8 @@ def main():
         body = GUIDE_HEAD.sub("", open(gpath, encoding="utf-8").read().lstrip())
         h, toc = practice.study_toc(practice.tag_study_html(md_to_html(body)))
         h = inline_svgs(h, slug)
+        h = callouts(h)
+        h = unwrap_figs(h)
         nx = '<a class="nx" href="sample.html"><span>Next: the professor\u2019s sample paper</span><span>\u203a</span></a>' if slug in samples else ""
         main_html = f'<article class="note"><h1>Study guide</h1>{h}{nx}</article>'
         rail = ('<section><h3>In this guide</h3><div class="toc">'

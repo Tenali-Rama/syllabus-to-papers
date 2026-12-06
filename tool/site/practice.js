@@ -324,6 +324,7 @@
       }
       thdraw();
     }
+    function fhuman(x) { var h = Math.floor(x / 3600), m = Math.round((x % 3600) / 60); return h ? (h + "h" + (m ? " " + m + "m" : "")) : (m + "m"); }
     function thdraw() {
       var days = {}, order = [];
       H.forEach(function (e) {
@@ -335,9 +336,9 @@
       thist.hidden = !order.length;
       thbody.innerHTML = order.map(function (k) {
         var g = days[k], tot = g.items.reduce(function (a, e) { return a + e.ran; }, 0);
-        return '<div class="thd">' + g.label + "<span>" + fmt(tot) + " total</span></div>"
+        return '<div class="thd">' + g.label + "<span>" + fhuman(tot) + " total</span></div>"
           + g.items.map(function (e) {
-              return '<div class="thi' + (e.ran >= e.d ? " full" : "") + '"><span>' + fmt(e.ran) + "</span><small>"
+              return '<div class="thi' + (e.ran >= e.d ? " full" : "") + '"><span>' + fhuman(e.ran) + "</span><small>"
                 + new Date(e.at).toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit" }) + "</small></div>";
             }).join("");
       }).join("");
@@ -389,15 +390,29 @@
     function tpanel() {
       var q2 = function (id) { return tsheet.querySelector(id); };
       q2("#trunrow").hidden = !T;
+      q2("#trunrow").classList.toggle("up", !!T && T.left === 0);
       q2("#tpause").hidden = !T || !T.end || !!E;
       q2("#tresume").hidden = !T || !!T.end || T.left === 0 || !!E;
       q2("#tedit").hidden = !T || T.left === 0 || !!E;
       q2("#treset").hidden = !T || !!E;
-      q2("#tstat").textContent = !T ? "" : (E ? "Editing — type the corrected minutes."
-                                             : (T.left === 0 ? "Time is up." : (T.end ? fmt(T.left) + " left" : "Paused at " + fmt(T.left))));
+      q2("#tstat").textContent = !T ? "" : (E ? "Type the corrected minutes below."
+                                             : (T.left === 0 ? "Time is up — ready for another round?"
+                                             : (T.end ? fmt(T.left) + " left" : "Paused at " + fmt(T.left))));
+      var ck = q2("#tclock");                                     // the big glanceable countdown
+      ck.textContent = T ? fmt(T.left) : "0:00";
+      ck.classList.toggle("up", !!T && T.left === 0);
+      q2("#tbarfill").style.width = (T && T.dur ? Math.round(T.left / T.dur * 100) : 0) + "%";
       q2("#tnewrow").hidden = !!T && T.left > 0 && !E;            // visible when idle, done, or editing
       thdraw();
     }
+    function tplace() {                                         // anchor the popover to the clock chip, clamped to
+      var r = tmb.getBoundingClientRect(), w = tsheet.offsetWidth, left;   // the viewport — no screen-size guesswork
+      left = Math.min(Math.max(r.right - w, 8), window.innerWidth - w - 8);
+      tsheet.style.right = "auto";
+      tsheet.style.left = Math.round(left) + "px";
+      tsheet.style.top = Math.round(Math.max(62, Math.min(r.bottom + 8, window.innerHeight - 90))) + "px";
+    }
+    window.addEventListener("resize", function () { if (!tsheet.hidden) tplace(); });
     document.addEventListener("click", function (ev) {
       var c = ev.target;
       if (c.closest("#tgo")) { tgo(tmin); }
@@ -425,7 +440,7 @@
       else if (c.closest("#tclose")) { tsheet.hidden = true; }
       else if (c.closest("#tmb")) {
         if (!T) { tset.hidden = !tset.hidden; if (!tset.hidden) tmin.focus(); }   // idle: type the duration in the top bar
-        else { tsheet.hidden = !tsheet.hidden; if (!tsheet.hidden) tpanel(); }    // running: pause/resume/reset in the popover
+        else { tsheet.hidden = !tsheet.hidden; if (!tsheet.hidden) { tplace(); tpanel(); } }    // running: pause/resume/reset in the popover
       }
       else if (!c.closest("#tset") && !c.closest("#tsheet")) { tset.hidden = true; tsheet.hidden = true; }
     });
@@ -542,11 +557,11 @@
       var art = M.querySelector("article.note");
       if (!art) return [];
       var out = [], kick = "";
-      function start(k, t) { out.push({ k: k, t: t, f: document.createDocumentFragment() }); }
+      function start(k, t, head) { out.push({ k: k, t: t, head: head || null, f: document.createDocumentFragment() }); }
       Array.prototype.slice.call(art.children).forEach(function (el) {
         if (el.tagName === "H2") kick = el.textContent.trim();
-        if (el.tagName === "H1" || el.tagName === "H2" || el.tagName === "H3") {
-          start(el.tagName === "H3" ? kick : "", el.textContent.trim());
+        if (el.tagName === "H1" || el.tagName === "H2" || el.tagName === "H3" || el.tagName === "H4") {
+          start(el.tagName === "H3" || el.tagName === "H4" ? kick : "", el.textContent.trim(), el);
           return;
         }
         if (el.classList && el.classList.contains("nx")) { start("That's the whole guide", "Up next"); out[out.length - 1].f.appendChild(el.cloneNode(true)); return; }
@@ -627,8 +642,11 @@
           else if (e.key === "Escape") closeStory();
         });
       }
-      var saved = get("story:" + location.pathname, null);
-      cur = Math.max(0, Math.min(cards.length - 1, i != null ? i : (saved && saved.i != null ? saved.i : 0)));
+      var at = 0;                                         // open on whatever section is on screen right now:
+      cards.forEach(function (c, j) {                     // the last heading scrolled past the top wins
+        if (c.head && c.head.getBoundingClientRect().top < 160) at = j;
+      });
+      cur = Math.max(0, Math.min(cards.length - 1, i != null ? i : at));
       fill();
       ov.hidden = false;
       document.body.style.overflow = "hidden";
