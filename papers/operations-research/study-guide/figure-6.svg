@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg viewBox="0 0 480 400" width="480" role="img">
+  <!-- axes -->
+  <line x1="50" y1="350" x2="440" y2="350" stroke="#000" stroke-width="1.5"/>
+  <line x1="50" y1="350" x2="50" y2="40" stroke="#000" stroke-width="1.5"/>
+  <text x="446" y="354" font-size="15" font-family="serif">x1</text>
+  <text x="44" y="34" font-size="15" font-family="serif">x2</text>
+  <!-- feasible region (illustrative) -->
+  <polygon points="50,350 50,170 170,110 300,170 360,350" fill="#cfe3ff" stroke="none"/>
+  <text x="180" y="220" font-size="14" font-family="serif" fill="#33517a">feasible region</text>
+  <!-- constraint lines -->
+  <line x1="50" y1="310" x2="410" y2="90" stroke="#666" stroke-dasharray="6,4"/>
+  <text x="392" y="100" font-size="14" font-family="serif" fill="#666">constraint 1</text>
+  <line x1="50" y1="120" x2="400" y2="330" stroke="#666" stroke-dasharray="6,4"/>
+  <text x="380" y="322" font-size="14" font-family="serif" fill="#666">constraint 2</text>
+  <!-- objective line (moved parallel outward) -->
+  <line x1="120" y1="360" x2="360" y2="70" stroke="#d62728" stroke-width="2"/>
+  <text x="300" y="80" font-size="14" font-family="serif" fill="#d62728">Z = c1x1 + c2x2</text>
+  <!-- corner points -->
+  <circle cx="50" cy="170" r="4" fill="#000"/>
+  <text x="20" y="164" font-size="14" font-family="serif">C1</text>
+  <circle cx="170" cy="110" r="4" fill="#000"/>
+  <text x="160" y="98" font-size="14" font-family="serif">C2</text>
+  <circle cx="300" cy="170" r="4" fill="#000"/>
+  <text x="296" y="158" font-size="14" font-family="serif">C3</text>
+  <circle cx="360" cy="350" r="4" fill="#000"/>
+  <text x="356" y="340" font-size="14" font-family="serif">C4</text>
+  <circle cx="50" cy="350" r="4" fill="#000"/>
+  <text x="30" y="368" font-size="14" font-family="serif">O</text>
+  <!-- optimal corner -->
+  <circle cx="300" cy="170" r="8" fill="none" stroke="#d62728" stroke-width="2.5"/>
+  <text x="312" y="192" font-size="14" font-family="serif" fill="#d62728">optimal corner (best Z)</text>
+</svg>

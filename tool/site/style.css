@@ -738,3 +738,6 @@ html[data-mode=dark] .trow input:focus{background:color-mix(in srgb,var(--tx) 4%
 html[data-mode=dark] .tpop{box-shadow:0 1px 0 rgba(255,255,255,.04) inset,0 16px 48px -12px rgba(0,0,0,.6)}
 /* buttons carry their own label alignment (site base sets text-align:left for list buttons) */
 .tbtns button,.tpnew .trow button{text-align:center;justify-content:center}
+/* give tableaux air so prose doesn't blur into them */
+.note table{margin:1.1em auto .2em}
+.note table:first-child{margin-top:0}
