@@ -77,7 +77,7 @@ h1{font-size:1.75em;line-height:1.2;margin:0 0 4px;font-weight:700;letter-spacin
 .row.kbsel{background:color-mix(in srgb,var(--pg) 8%,var(--bg));box-shadow:inset 3px 0 0 var(--pg)}
 .row.kbsel .r::after{color:var(--pg)}
 .rail{display:none}
-@media(min-width:760px){.rail{display:block;position:sticky;top:56px;align-self:start;padding:24px 0}.inl{display:none!important}main .fab,main .qsheet{display:none!important}}
+@media(min-width:760px){.rail{display:block;position:sticky;top:56px;align-self:start;padding:24px 0;max-height:calc(100vh - 72px);overflow-y:auto;scrollbar-width:thin;padding-right:4px}.rail .toc{max-height:none}.inl{display:none!important}main .fab,main .qsheet{display:none!important}}
 .rail h3,.inl h3,.panel h3{font-size:.88em;font-weight:600;color:var(--sub);margin:0 0 8px}
 .rail section{margin-bottom:26px}
 .tl{display:flex;flex-direction:column}
@@ -288,7 +288,7 @@ html[data-mode=dark] .note img{background:#fff;border-radius:8px;padding:6px}   
 .kpanel td:first-child{color:var(--tx);font-weight:600;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:nowrap}
 .kpanel .ks{margin:10px 0 0;font-size:.8em;color:var(--sub)}
 .rail{display:none}
-@media(min-width:760px){.rail{display:block;position:sticky;top:56px;align-self:start;padding:24px 0}.inl{display:none!important}main .fab,main .qsheet{display:none!important}}
+@media(min-width:760px){.rail{display:block;position:sticky;top:56px;align-self:start;padding:24px 0;max-height:calc(100vh - 72px);overflow-y:auto;scrollbar-width:thin;padding-right:4px}.rail .toc{max-height:none}.inl{display:none!important}main .fab,main .qsheet{display:none!important}}
 .rail h3,.inl h3,.panel h3{font-size:.88em;font-weight:600;color:var(--sub);margin:0 0 8px}
 .rail section{margin-bottom:26px}
 .tl{display:flex;flex-direction:column}

@@ -16,10 +16,9 @@ A study guide for the Data Science end-semester exam.
 9.  [Hierarchical clustering](#9-hierarchical-clustering)
 10. [Association rules, Apriori](#10-association-rules-and-apriori)
 11. [Business intelligence, OLTP, OLAP, data warehouse](#11-business-intelligence-oltp-olap-data-warehouse)
-12. [Sample paper – complete model answers](#12-sample-paper---complete-model-answers)
-13. [Formula sheet](#13-formula-sheet)
-14. [Question-type catalogue](#14-question-type-catalogue)
-15. [Revision, common mistakes, glossary](#15-revision-common-mistakes-glossary)
+12. [Formula sheet](#12-formula-sheet)
+13. [Question-type catalogue](#13-question-type-catalogue)
+14. [Revision, common mistakes, glossary](#14-revision-common-mistakes-glossary)
 
 ## 1. Data science, analytics, data mining, KDD
 
@@ -255,51 +254,52 @@ Chicken example (minsup 30%, minconf 80%, 7 transactions): {Chicken,Clothes,Milk
 > **Exam questions** — **Questions:** MCQ: slice vs dice; roll-up vs drill-down. Fill-blank: Inmon’s 4 characteristics. Short: OLTP vs OLAP; role of ETL. Long: BI architecture and data warehouse.
 
 
-## 12. Sample paper – complete model answers
+## 12. Formula sheet
 
-### Q1 – Digital banking fraud
+### Decision trees and entropy
 
-**1.** **Supervised**: the historical data are labelled with the target *Is Fraud* (Yes/No); the model learns from labelled examples and predicts the label of new transactions.  
-**2.** The target is a **discrete category** (fraud / not fraud), not a continuous number; the bank needs a class decision to trigger step-up authentication. Regression predicts a numeric value (e.g. fraud amount).  
-**3.** **Independent variables:** Transaction Amount, Device Type, Location Mismatch, Merchant Category, Hour of Day, Account Age (Months), Previous Chargebacks. **Dependent variable:** Is Fraud.  
-**4.** ID3: (i) compute entropy of the target; (ii) for each attribute compute the weighted entropy of its split; (iii) information gain = E(target) − weighted entropy; (iv) pick the highest-gain attribute as the root/decision node and branch on its values (numeric attributes such as Amount/Hour need discretising or thresholds); (v) branches with entropy 0 become leaves; (vi) recurse on impure branches with the remaining attributes until pure or attributes exhausted; top-down, greedy, no backtracking.  
-**5.** Entropy $E=-\sum p_i\log_2p_i$ measures impurity (0 pure, 1 for 50/50 two-class). Information gain $=E(T)-E(T,X)$ is the reduction in entropy from splitting on X. At every node (including the root) ID3 computes the gain of each candidate attribute and splits on the one with the **maximum** gain, i.e. the one giving the purest children.  
-**6.** Location Mismatch separates fraud from genuine transactions much better than Hour of Day: it becomes the **root** (most informative predictor), its branches are purer, the tree is shorter, and rules like “Mismatch = Yes → likely fraud” are interpretable; Hour of Day is less informative and appears lower in the tree or not at all. Validate on test data to avoid overfitting.
+| Quantity | Formula |
+|----|----|
+| Entropy of a set | $E=-\sum p_i\log_2p_i$ |
+| Entropy after split on X | $E(T,X)=\sum P(c)E(c)$ |
+| Information gain | $\text{Gain}=E(T)-E(T,X)$ |
 
-**Confusion matrix** (Actual rows, Predicted columns): TP = 36, FN = 14, FP = 6, TN = 144, N = 200 (actual fraud 50, actual genuine 150).
+### Evaluation metrics
 
-| Actual \\ Predicted | Fraud: Yes | Fraud: No | Total |
-|---------------------|------------|-----------|-------|
-| Fraud: Yes          | 36 (TP)    | 14 (FN)   | 50    |
-| Fraud: No           | 6 (FP)     | 144 (TN)  | 150   |
+| Quantity | Formula |
+|----|----|
+| Accuracy | $\frac{TP+TN}{N}$ |
+| Precision | $p=\frac{TP}{TP+FP}$ |
+| Recall (TPR) | $r=\frac{TP}{TP+FN}$ |
+| F1 | $F_1=\frac{2pr}{p+r}$ |
+| FPR | $\frac{FP}{FP+TN}=1-\text{specificity}$ |
+| Specificity | $\frac{TN}{TN+FP}$ |
 
-- Accuracy $=\frac{TP+TN}{N}=\frac{36+144}{200}=\frac{180}{200}=\mathbf{0.90}$ (90%)
-- Precision $=\frac{TP}{TP+FP}=\frac{36}{36+6}=\frac{36}{42}=\mathbf{0.857}$
-- Recall $=\frac{TP}{TP+FN}=\frac{36}{36+14}=\frac{36}{50}=\mathbf{0.72}$
-- $F_1=\frac{2pr}{p+r}=\frac{2(0.857)(0.72)}{0.857+0.72}=\frac{1.234}{1.577}=\mathbf{0.783}$ (check: $\frac{2\cdot36}{2\cdot36+6+14}=\frac{72}{92}=0.783$)
-- Extra: specificity = 144/150 = 0.96; FPR = 6/150 = 0.04; FNR = 14/50 = 0.28.
+### Distances and clustering
 
-**Interpretation:** 90% of transactions are classified correctly, but accuracy alone is misleading because fraud is the minority (always predicting “No” already gives 150/200 = 75%). Precision 85.7%: when the model raises a fraud flag it is right about 6 times in 7, so few genuine customers are bothered (6 false alarms). Recall 72%: it catches 36 of 50 frauds; 14 frauds (28%) slip through – the main risk. F1 = 0.78 balances the two. The bank may lower the threshold to raise recall if missed fraud is costlier than extra step-up authentication.
+| Quantity | Formula |
+|----|----|
+| Euclidean | $\sqrt{\sum(x_i-y_i)^2}$ |
+| Manhattan | $\sum\|x_i-y_i\|$ |
+| Minkowski | $(\sum\|x_i-y_i\|^p)^{1/p}$ |
+| K-means objective | $J=\sum\sum\|x-\mu_j\|^2$, centroid $\mu=\frac1{\|C\|}\sum x$ |
+| Linkage single / complete / average | $\min$ / $\max$ / $\frac1{\|A\|\|B\|}\sum\sum d$ |
+| Ward merge cost | $\frac{n_1n_2}{n_1+n_2}\|\mu_1-\mu_2\|^2$ |
 
-**7.** The **ROC curve** plots the **True Positive Rate (TPR = TP/(TP+FN)) on the y-axis against the False Positive Rate (FPR = FP/(FP+TN)) on the x-axis** as the classification threshold varies; the diagonal is random guessing.  
-**8.** **AUC** (area under the ROC curve) measures the model’s ability to separate the classes over all thresholds: the probability that a randomly chosen fraud is scored higher than a randomly chosen legitimate transaction. 1 = perfect, 0.5 = random.  
-**9.** Model A (AUC 0.94) separates fraud from legitimate transactions very well at almost every threshold – about a 94% chance of ranking a fraud above a genuine transaction; Model B (0.78) is only fair, with much more overlap, so more frauds missed or more false alarms. Model A is preferred (confirm with precision/recall at the chosen threshold, since fraud is imbalanced).
+### Association rules
 
-### Q2 – Online grocery and meal-kit platform
+| Quantity | Formula |
+|----|----|
+| Support | $\frac{f(X,Y)}{N}$ |
+| Confidence | $\frac{f(X,Y)}{f(X)}$ |
+| Lift | $\frac{\text{Supp}(X\Rightarrow Y)}{\text{Supp}(X)\,\text{Supp}(Y)}$ |
 
-**10–11.** Goal 10 = customer segmentation (clustering); goal 11 = market-basket association rules (support, confidence, lift; Apriori) for combos, recommendations and dark-store placement.  
-**12.** **Unsupervised**: no predefined segment labels exist; the algorithm finds structure from order behaviour alone.  
-**13.** Clustering groups customers so that members of a segment are similar (high intra-cluster similarity) and segments differ from each other (low inter-cluster similarity), revealing budget bulk-buyers, organic shoppers and meal-kit users without labels.  
-**14.** Supervised: labelled history (e.g. “customer churned: Yes/No”, or “will redeem a discount”) → classifier predicts label for new customers; evaluated by accuracy/precision/recall. Unsupervised: no labels – segmenting customers, or finding baskets where {pasta, sauce} occur together. Supervised needs labels and predicts a known target; unsupervised discovers unknown structure.  
-**15.** K-means: (1) choose K; (2) initialise K centroids (random points); (3) assign every customer to the nearest centroid (Euclidean distance on standardised features); (4) recompute each centroid as the mean of its cluster; (5) repeat 3–4 until assignments (centroids) no longer change.  
-**16.** K = 4 = number of clusters (segments) to form. Different random initial centroids can give different final clusters (local optimum); use several runs/seeds or smarter initialisation (K-means++), and check K with the elbow method.  
-**17.** Profile each cluster by its centroid/average values of order value, frequency and organic share, compare with the overall mean, and name it (e.g. high frequency + high organic = health shoppers; high order value + low frequency = bulk buyers; low value, frequent = convenience meal-kit users). Check size and stability, then target offers per segment.  
-**18.** Agglomerative (bottom-up): each customer starts as its own cluster and the closest clusters are merged until one remains. Divisive (top-down): start with one cluster containing everyone and split repeatedly until each is separate. Both produce a dendrogram; no K needed in advance.  
-**19.** Agglomerative: start with N singleton clusters, compute the distance matrix, merge the closest pair, update distances, repeat until one cluster; cut the dendrogram for the desired number of clusters. The **linkage criterion** defines the distance between two clusters: single = minimum pairwise distance, complete = maximum, average = mean of all pairs, Ward = merge that minimises the increase in within-cluster variance; different linkages can give different hierarchies.
+### Ensembles
 
-## 13. Formula sheet
-
-Entropy $E=-\sum p_i\log_2p_i$ | $E(T,X)=\sum P(c)E(c)$ | Gain $=E(T)-E(T,X)$ | Accuracy $=\frac{TP+TN}{N}$ | $p=\frac{TP}{TP+FP}$ | $r=\text{TPR}=\frac{TP}{TP+FN}$ | $F_1=\frac{2pr}{p+r}$ | FPR $=\frac{FP}{FP+TN}$ | Specificity $=\frac{TN}{TN+FP}$ | Euclidean $\sqrt{\sum(x_i-y_i)^2}$ | Manhattan $\sum|x_i-y_i|$ | Minkowski $(\sum|x_i-y_i|^p)^{1/p}$ | K-means $J=\sum\sum\|x-\mu_j\|^2$, $\mu=\frac1{|C|}\sum x$ | Single $\min$, Complete $\max$, Average $\frac1{|A||B|}\sum\sum d$ | Support $=\frac{f(X,Y)}{N}$ | Conf $=\frac{f(X,Y)}{f(X)}$ | Lift $=\frac{\text{Supp}(X\Rightarrow Y)}{\text{Supp}(X)\text{Supp}(Y)}$ | Bagging regression $\frac1M\sum f_m(x)$ | AdaBoost $\alpha=\frac12\ln\frac{1-\epsilon}{\epsilon}$, $H=\text{sign}(\sum\alpha_th_t)$.
+| Quantity | Formula |
+|----|----|
+| Bagging (regression) | $\frac1M\sum f_m(x)$ |
+| AdaBoost weight | $\alpha=\frac12\ln\frac{1-\epsilon}{\epsilon}$, final $H=\text{sign}(\sum\alpha_th_t)$ |
 
 ### Additional diagrams and worked examples
 
@@ -344,7 +344,7 @@ Set 1: 2,7,8,3,7,6,3,1 · Set 2: 7,8,5,6,4,2,7,1 · Set 3: 3,6,2,7,5,6,2,2 · Se
 
 **Data warehouse / ETL flow:** Operational DBs (Sales, Marketing, Inventory, CRM, HR, Finance) + external data → **ETL** (extract, transform, load) → **Data warehouse** (subject-oriented, integrated, non-volatile, time-variant) → data marts → OLAP / data mining / reports → decisions.
 
-## 14. Question-type catalogue
+## 13. Question-type catalogue
 
 | Format | Typical questions (answer) |
 |----|----|
@@ -357,21 +357,75 @@ Set 1: 2,7,8,3,7,6,3,1 · Set 2: 7,8,5,6,4,2,7,1 · Set 3: 3,6,2,7,5,6,2,2 · Se
 
 ### Practice questions by topic
 
-| Topic | Question → Answer |
-|----|----|
-| 1 DS/KDD | \(a\) Which analytics type answers “what should we do?” → Prescriptive. (b) KDD step between pattern evaluation and the end → Knowledge. (c) Why are decision makers “satisficers”? → Limited info, cognitive ability and time, so they accept a satisfactory solution. (d) What does ETL stand for? → Extraction, Transformation, Loading. |
-| 2 Classification | \(a\) Predicting house price: classification or regression? → Regression (continuous). (b) Zero-R accuracy for 12 Yes/8 No → 12/20 = 60%. (c) Give 2 differences supervised/unsupervised → labels vs none; prediction vs structure discovery. (d) Why must train and test come from the same distribution? → Otherwise the learned model does not generalise. |
-| 3 ID3 | \(a\) Entropy of 7 Yes/7 No → 1. (b) Entropy of (3,1) → 0.811. (c) Gain if split gives entropy 0.692 from 0.940 → 0.248. (d) Which attribute is the root of Play-Golf and why → Outlook, highest gain 0.247. (e) What is a leaf? → Node giving the class, entropy 0. (f) Why does a deep tree overfit, and the fix → memorises noise; pre/post-pruning. |
-| 4 Evaluation | \(a\) 5-fold on 500 rows: size of each test fold → 100. (b) Accuracies 80, 70, 75, 75 → mean 75. (c) When use leave-one-out? → Very small dataset. (d) Why is hold-out “not statistically robust”? → Result depends on one random split. |
-| 5 Metrics/ROC | \(a\) TP=40, FN=10, FP=20, TN=130: accuracy = 170/200 = 0.85; precision = 40/60 = 0.667; recall = 0.8; F1 = 80/(80+30) = 0.727; specificity = 130/150 = 0.867. (b) AUC 0.5 means → random guessing. (c) Point (0,1) on ROC → perfect classifier. (d) Why high accuracy but poor fraud detection? → Imbalanced classes; recall/precision matter. |
-| 6 Ensembles | \(a\) Votes Yes, No, Yes, Yes, No → Yes (3:2). (b) Five predictions 50,52,48,51,49 → average 50. (c) Fraction left out of a bootstrap ≈ 37%. (d) Why random feature subsets? → Make trees diverse/decorrelated. (e) AdaBoost with ε=0.2 → α=0.693; wrong point’s weight rises to 0.5. |
-| 7 Distance | \(a\) A(1,2), B(4,6): Euclidean = 5; Manhattan = 7. (b) Minkowski with p=1 → Manhattan. (c) Why standardise? → Large-scale features dominate the distance. |
-| 8 K-means | \(a\) Data 1,2,9,10, centroids 1 and 10: clusters {1,2}, {9,10}; new centroids 1.5, 9.5; next iteration unchanged → converged. (b) Effect of different initial centroids → different local optimum; run several times. (c) What is K? → number of clusters. |
-| 9 Hierarchical | \(a\) Single/complete/average between {A,B} and {C,D} with AC=8, AD=9, BC=7, BD=8 → 7 / 9 / 8. (b) Divisive starts from → one cluster of all points. (c) How get 2 clusters from a dendrogram → cut at a height crossing 2 branches. |
-| 10 Association | \(a\) 5 baskets ABC, ACD, BCD, ADE, BCE: support of {B,C} → 3/5; confidence B⇒C → 3/3 = 1; lift B⇒C = 1/(4/5) = 1.25. (b) Lift = 1 means → independence. (c) Apriori property → every subset of a frequent itemset is frequent. |
-| 11 BI/OLAP | \(a\) Month → quarter is → roll-up. (b) Region → plant is → drill-down. (c) Fix Product = CellPhone → slice. (d) Rotate Region×Product to Region×Time → pivot. (e) Name 2 OLTP vs OLAP differences → simple fast transactions vs complex aggregations; normalised vs star schema. (f) Strategic/tactical/operational: “where do we open 5 new restaurants?” → strategic. |
+**1 DS/KDD**
 
-## 15. Revision, common mistakes, glossary
+- Which analytics type answers "what should we do?" → Prescriptive.
+- KDD step between pattern evaluation and the end → Knowledge.
+- Why are decision makers "satisficers"? → Limited info, cognitive ability and time, so they accept a satisfactory solution.
+- What does ETL stand for? → Extraction, Transformation, Loading.
+
+**2 Classification**
+
+- Predicting house price: classification or regression? → Regression (continuous).
+- Zero-R accuracy for 12 Yes/8 No → 12/20 = 60%.
+- Give 2 differences supervised/unsupervised → labels vs none; prediction vs structure discovery.
+- Why must train and test come from the same distribution? → Otherwise the learned model does not generalise.
+
+**3 ID3**
+
+- Entropy of 7 Yes/7 No → 1. Entropy of (3,1) → 0.811.
+- Gain if split gives entropy 0.692 from 0.940 → 0.248.
+- Which attribute is the root of Play-Golf and why → Outlook, highest gain 0.247.
+- What is a leaf? → Node giving the class, entropy 0.
+- Why does a deep tree overfit, and the fix → memorises noise; pre/post-pruning.
+
+**4 Evaluation**
+
+- 5-fold on 500 rows: size of each test fold → 100. Accuracies 80, 70, 75, 75 → mean 75.
+- When use leave-one-out? → Very small dataset.
+- Why is hold-out "not statistically robust"? → Result depends on one random split.
+
+**5 Metrics/ROC**
+
+- TP=40, FN=10, FP=20, TN=130: accuracy = 170/200 = 0.85; precision = 40/60 = 0.667; recall = 0.8; F1 = 80/(80+30) = 0.727; specificity = 130/150 = 0.867.
+- AUC 0.5 means → random guessing. Point (0,1) on ROC → perfect classifier.
+- Why high accuracy but poor fraud detection? → Imbalanced classes; recall/precision matter.
+
+**6 Ensembles**
+
+- Votes Yes, No, Yes, Yes, No → Yes (3:2). Five predictions 50,52,48,51,49 → average 50.
+- Fraction left out of a bootstrap ≈ 37%.
+- Why random feature subsets? → Make trees diverse/decorrelated.
+- AdaBoost with ε=0.2 → α=0.693; wrong point's weight rises to 0.5.
+
+**7 Distance**
+
+- A(1,2), B(4,6): Euclidean = 5; Manhattan = 7. Minkowski with p=1 → Manhattan.
+- Why standardise? → Large-scale features dominate the distance.
+
+**8 K-means**
+
+- Data 1,2,9,10, centroids 1 and 10: clusters {1,2}, {9,10}; new centroids 1.5, 9.5; next iteration unchanged → converged.
+- Effect of different initial centroids → different local optimum; run several times. What is K? → number of clusters.
+
+**9 Hierarchical**
+
+- Single/complete/average between {A,B} and {C,D} with AC=8, AD=9, BC=7, BD=8 → 7 / 9 / 8.
+- Divisive starts from → one cluster of all points. How get 2 clusters from a dendrogram → cut at a height crossing 2 branches.
+
+**10 Association**
+
+- 5 baskets ABC, ACD, BCD, ADE, BCE: support of {B,C} → 3/5; confidence B⇒C → 3/3 = 1; lift B⇒C = 1/(4/5) = 1.25.
+- Lift = 1 means → independence. Apriori property → every subset of a frequent itemset is frequent.
+
+**11 BI/OLAP**
+
+- Month → quarter is → roll-up. Region → plant is → drill-down.
+- Fix Product = CellPhone → slice. Rotate Region×Product to Region×Time → pivot.
+- Name 2 OLTP vs OLAP differences → simple fast transactions vs complex aggregations; normalised vs star schema.
+- Strategic/tactical/operational: "where do we open 5 new restaurants?" → strategic.
+
+## 14. Revision, common mistakes, glossary
 
 - Use $\log_2$, not $\log_{10}$, for entropy. Weight each branch by its share of rows.
 - Confusion matrix: Actual = rows, Predicted = columns (check the orientation before computing).
