@@ -17,8 +17,11 @@ button:hover{border-color:var(--ac)}button.on{background:var(--ac);color:#fff;bo
 .ni{white-space:nowrap;border-color:transparent;background:none;text-align:left;display:flex;gap:8px;align-items:baseline;flex:none}.ni.on{background:var(--acs);color:var(--ac);border-color:transparent;font-weight:700}
 .ni .n{font-weight:700;min-width:1.6em}.ni .tt{display:none}.ni.dn .n::after{content:" ✓";color:var(--ok)}
 main{width:100%;max-width:980px;margin:0 auto;padding:22px 16px 80px}
-@media(min-width:900px){.app{flex-direction:row}nav{width:270px;flex:none;height:100vh;border-right:1px solid var(--bd);border-bottom:0;padding:16px 12px;overflow-y:auto;top:0}
-.items{flex-direction:column;overflow:visible;padding-top:12px}.lab{display:block;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);margin:16px 10px 4px}.ni .tt{display:inline;white-space:normal}.ni{white-space:normal}main{padding:36px 40px 80px}}
+@media(min-width:900px){:root{--sdw:250px}.app{flex-direction:column}nav{position:fixed;top:calc(56px + env(safe-area-inset-top,0px));right:0;bottom:0;width:var(--sdw);height:auto;border-right:0;border-left:1px solid var(--bd);border-bottom:0;padding:16px 12px;overflow-y:auto;z-index:9}
+.items{flex-direction:column;overflow:visible;padding-top:12px}.lab{display:block;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);margin:16px 10px 4px}.ni .tt{display:inline;white-space:normal}.ni{white-space:normal}main{padding:36px 40px 80px;margin-right:calc(var(--sdw) + 40px)}}
+/* collapsible sidebar (desktop) */
+.sdt{display:none;min-width:40px;padding:0 8px}
+@media(min-width:900px){.sdt{display:grid;place-items:center}body.sd-cl nav{display:none}body.sd-cl main{margin-right:auto}}
 h1{font-size:30px;line-height:1.15;margin:2px 0 8px;letter-spacing:-.01em}h2{font-size:21px;margin:30px 0 10px}h3{font-size:16px;margin:0 0 4px}
 .eyebrow{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--ac)}.lede{color:var(--mut);margin:0 0 16px;max-width:68ch}.sm{font-size:14px;color:var(--mut)}
 .tabs{display:flex;gap:4px;border-bottom:1px solid var(--bd);margin:14px 0 18px}.tabs button{border:0;border-bottom:3px solid transparent;border-radius:0;background:none;padding:9px 14px;font-weight:600;color:var(--mut)}.tabs button.on{color:var(--ac);border-bottom-color:var(--ac);background:none}
@@ -37,7 +40,7 @@ h1{font-size:30px;line-height:1.15;margin:2px 0 8px;letter-spacing:-.01em}h2{fon
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:12px 0}.fl{flex:1}
 .sc{cursor:pointer;display:flex;flex-direction:column;gap:6px}.sc:hover{border-color:var(--ac)}.sc .n{font-size:12px;font-weight:700;color:var(--ac);letter-spacing:.1em}.sc.dn{background:var(--oks)}
 .hero{background:var(--ac);color:#fff;border-radius:14px;padding:20px 22px;margin:16px 0}.hero button{margin-top:10px;background:#fff;color:var(--ac);border:0;font-weight:700}
-select,input[type=search]{font:inherit;font-size:14px;color:var(--fg);background:var(--card);border:1px solid var(--bd);border-radius:8px;padding:7px 10px}input[type=search]{width:100%;font-size:16px;padding:12px}
+select{font:inherit;font-size:14px;color:var(--fg);background:var(--card);border:1px solid var(--bd);border-radius:8px;padding:7px 10px}
 .fc{perspective:1200px;margin:14px 0;height:260px;cursor:pointer}.fci{position:relative;height:100%;transition:transform .45s;transform-style:preserve-3d}.fc.flip .fci{transform:rotateY(180deg)}
 .face{position:absolute;inset:0;backface-visibility:hidden;border:2px solid var(--ac);border-radius:16px;background:var(--card);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:24px;overflow:auto}.face.bk{transform:rotateY(180deg);background:var(--acs)}.face h3{font-size:24px;color:var(--ac)}.face p{margin:0}
 .opt{display:flex;gap:10px;width:100%;text-align:left;margin:8px 0;padding:12px 14px;font-size:15px}.opt b{color:var(--ac)}.opt.ok{border-color:var(--ok);background:var(--oks)}.opt.no{border-color:var(--no);background:var(--nos)}
@@ -58,7 +61,7 @@ details{background:var(--card);border:1px solid var(--bd);border-radius:10px;pad
 </style><style id="tablet">
 body{font-size:17px}
 button{min-height:44px;padding:9px 16px;font-size:15px;touch-action:manipulation}
-select,input[type=search]{min-height:44px}
+select{min-height:44px}
 .sm{font-size:15px}
 .term{padding:14px 16px}.term h3{font-size:18px;margin-bottom:6px}.term .def{font-size:16.5px;line-height:1.55}
 .src{margin-top:8px;font-size:12.5px;color:var(--mut)}.cover .term:not(.rev) .src{filter:blur(6px)}
@@ -89,7 +92,6 @@ select,input[type=search]{min-height:44px}
  .ni{padding:8px 16px;font-size:15.5px}
  nav .ni{display:none}
  nav[data-g=learn] .ni.g-learn,nav[data-g=prac] .ni.g-prac,nav[data-g=rev] .ni.g-rev{display:flex}
- nav[data-g=srch] .items{display:none}
  html{scroll-padding-top:130px}
  main{padding:18px 20px calc(96px + env(safe-area-inset-bottom,0px))}
  .fc{height:clamp(260px,calc(100dvh - 470px),620px)}
@@ -135,8 +137,7 @@ nav{background:var(--bg);border-bottom:1px solid var(--ln);top:calc(56px + env(s
 .ni .n{color:var(--pg);min-width:2em;font-weight:700}.ni.on .n{color:inherit}
 .ni.dn .n::after{content:" \2713";color:var(--ok)}.ni.on.dn .n::after{color:inherit}
 @media(min-width:900px){
- .app{align-items:flex-start}
- nav{width:250px;top:calc(56px + env(safe-area-inset-top,0px));height:calc(100dvh - 56px - env(safe-area-inset-top,0px));border-bottom:0;border-right:1px solid var(--ln);padding:6px 14px 24px}
+ nav{border-bottom:0;border-right:0;border-left:1px solid var(--ln);background:var(--bg);padding:6px 14px 24px}
  .items{padding-top:0}.lab:first-child{margin-top:6px}
  .ni{border-radius:6px;padding:6px 10px;min-height:42px}
  main{max-width:880px}
@@ -219,9 +220,8 @@ details p{font-family:var(--fs2);margin:0 0 4px}
 .exp b:first-child{display:block;font:700 .75em var(--ft);letter-spacing:.06em;text-transform:uppercase;margin-bottom:4px}
 .exp.ok b:first-child{color:var(--ok)}.exp.no b:first-child{color:var(--no)}
 /* inputs */
-select,input[type=search]{background-color:var(--hl);border:1px solid var(--ln);border-radius:10px;font-family:inherit;color:var(--tx)}
-select:focus,input[type=search]:focus{outline:0;border-color:var(--pg);background-color:var(--bg);box-shadow:0 0 0 3px color-mix(in srgb,var(--pg) 16%,transparent)}
-input[type=search]{height:48px;padding:0 16px 0 44px;font-size:1em;border-radius:12px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238b949e' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:14px center;background-size:18px}
+select{background-color:var(--hl);border:1px solid var(--ln);border-radius:10px;font-family:inherit;color:var(--tx)}
+select:focus{outline:0;border-color:var(--pg);background-color:var(--bg);box-shadow:0 0 0 3px color-mix(in srgb,var(--pg) 16%,transparent)}
 </style><style id="sitecopy">
 /* copied from Tenali-Rama/syllabus-to-papers tool/site/style.css */
 @media(prefers-reduced-motion:reduce){.pb i,.sp i,.fab,.fab .rf{transition:none}.gr button{transition:none}.gr .d,.gr .c,.sheet:not([hidden]) .panel .gr button,.q.flash{animation:none}}
@@ -396,6 +396,7 @@ img,svg{max-width:100%}
 @media(min-width:900px) and (max-width:1199px){.hd .wm{font-size:1em}.cr{display:none}}
 @media(min-width:1400px){
  body{font-size:18px}
+ :root{--sdw:280px}
  nav{width:280px}
  main{max-width:1040px;padding:40px 56px 96px}
  .grid{grid-template-columns:repeat(auto-fill,minmax(320px,1fr))}
@@ -403,6 +404,7 @@ img,svg{max-width:100%}
 }
 @media(min-width:2000px){
  body{font-size:20px}
+ :root{--sdw:320px}
  nav{width:320px}
  main{max-width:1240px}
  .hd{padding:0 40px}
@@ -414,7 +416,7 @@ img,svg{max-width:100%}
 .cram .card{margin:0;min-width:0}
 main,.app>main{min-width:0}
 </style></head><body>
-<header class="hd" id="hd"><button class="wm" data-v="home" aria-label="Home">Business Sustainability</button><div class="cr" id="cr" role="navigation" aria-label="Breadcrumb"></div><div class="mw"></div><button class="tmb" id="tmb" type="button" aria-label="Exam timer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg><span hidden>Timer</span></button><span class="tset" id="tset" hidden><input id="tmin" type="text" inputmode="numeric" placeholder="Minutes, e.g. 90" aria-label="Timer minutes"><button type="button" id="tgo">Start</button></span><span class="rd" id="rd" hidden>0%</span><button class="stb" id="stb" type="button" hidden aria-label="Story mode: swipe through the session one card at a time" title="Story mode"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="3" width="13" height="17" rx="2"/><path d="M4 7v12a2 2 0 0 0 2 2h9"/></svg><span hidden>Cards</span></button><button class="tg" id="tg" type="button" aria-label="Switch light or dark"></button></header><div class="sp" id="sp" hidden><i></i></div><div class="tpop" id="tsheet" hidden><div class="tphead"><span class="tptitle">Exam timer</span><button type="button" class="tclose" id="tclose" aria-label="Close timer">×</button></div><div class="tprun" id="trunrow" hidden><div class="tclock" id="tclock">0:00</div><div class="tstat" id="tstat"></div><div class="tbar"><i id="tbarfill"></i></div><div class="tbtns"><button type="button" id="tpause" hidden>Pause</button><button type="button" id="tresume" class="primary" hidden>Resume</button><button type="button" id="tedit" hidden>Edit</button><button type="button" id="treset" class="danger" hidden>Reset</button></div></div><div class="tpnew" id="tnewrow" hidden><div class="tpchips" id="tpchips"><button type="button" data-min="15">15m</button><button type="button" data-min="25">25m</button><button type="button" data-min="45">45m</button><button type="button" data-min="60">60m</button><button type="button" data-min="90">90m</button></div><div class="trow"><input id="tmin2" type="text" inputmode="numeric" placeholder="Custom minutes" aria-label="New timer minutes"><button type="button" id="tgo2" class="primary">Start</button></div></div><div id="thist" hidden><h4>History</h4><div id="thistbody"></div></div></div><div class="app"><nav id="nav"></nav><main id="main"></main></div><div id="tabbar"></div><script>
+<header class="hd" id="hd"><button class="wm" data-v="home" aria-label="Home">Business Sustainability</button><div class="cr" id="cr" role="navigation" aria-label="Breadcrumb"></div><div class="mw"></div><button class="sdt" id="sdt" type="button" aria-label="Show or hide the navigation sidebar" title="Show or hide navigation">☰</button><button class="tmb" id="tmb" type="button" aria-label="Exam timer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg><span hidden>Timer</span></button><span class="tset" id="tset" hidden><input id="tmin" type="text" inputmode="numeric" placeholder="Minutes, e.g. 90" aria-label="Timer minutes"><button type="button" id="tgo">Start</button></span><span class="rd" id="rd" hidden>0%</span><button class="stb" id="stb" type="button" hidden aria-label="Story mode: swipe through the session one card at a time" title="Story mode"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="3" width="13" height="17" rx="2"/><path d="M4 7v12a2 2 0 0 0 2 2h9"/></svg><span hidden>Cards</span></button><button class="tg" id="tg" type="button" aria-label="Switch light or dark"></button></header><div class="sp" id="sp" hidden><i></i></div><div class="tpop" id="tsheet" hidden><div class="tphead"><span class="tptitle">Exam timer</span><button type="button" class="tclose" id="tclose" aria-label="Close timer">×</button></div><div class="tprun" id="trunrow" hidden><div class="tclock" id="tclock">0:00</div><div class="tstat" id="tstat"></div><div class="tbar"><i id="tbarfill"></i></div><div class="tbtns"><button type="button" id="tpause" hidden>Pause</button><button type="button" id="tresume" class="primary" hidden>Resume</button><button type="button" id="tedit" hidden>Edit</button><button type="button" id="treset" class="danger" hidden>Reset</button></div></div><div class="tpnew" id="tnewrow" hidden><div class="tpchips" id="tpchips"><button type="button" data-min="15">15m</button><button type="button" data-min="25">25m</button><button type="button" data-min="45">45m</button><button type="button" data-min="60">60m</button><button type="button" data-min="90">90m</button></div><div class="trow"><input id="tmin2" type="text" inputmode="numeric" placeholder="Custom minutes" aria-label="New timer minutes"><button type="button" id="tgo2" class="primary">Start</button></div></div><div id="thist" hidden><h4>History</h4><div id="thistbody"></div></div></div><div class="app"><nav id="nav"></nav><main id="main"></main></div><div id="tabbar"></div><script>
 const OB='',VB='',GB='',YB='',SL='';
 const S=[
 {n:1,title:'Business and Society',act:'Simulation: do assumptions shape worldview?. Slide 3 shows the book India@100 and its four pillars: growth focus; inclusive growth for a large middle class; ethical wealth creation; virtuous cycle ignited by private investment.',
@@ -802,9 +804,9 @@ const clean=h=>h.replace(/<p class="note">Source:.*?<\/p>/g,'');
 const strip=h=>h.replace(/<[^>]+>/g,' ').replace(/&[a-z]+;/g,' ');
 const tnote=r=>(r.match(/The Act is usually cited as 2013\./)||[''])[0];
 const scope=()=>S.filter(s=>inScope(s.n));
-const GR=v=>({home:'learn',sess:'learn',fc:'prac',quiz:'prac',wr:'prac',case:'rev',conn:'rev',cram:'rev',srch:'srch'})[v]||'learn';
-const TABS=[['learn','Learn','<path d="M2 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H2z"/><path d="M22 4h-7a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h8z"/>'],['prac','Practice','<rect x="3" y="3" width="18" height="18" rx="3"/><path d="m8 12 3 3 5-6"/>'],['rev','Review','<path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/><path d="m3 18 9 5 9-5"/>'],['srch','Search','<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>']];
-const CRN={home:'Study plan',fc:'Flashcards',quiz:'Quiz',wr:'Written',case:'Cases & videos',conn:'Connections',cram:'Cram sheet',srch:'Search'};
+const GR=v=>({home:'learn',sess:'learn',fc:'prac',quiz:'prac',wr:'prac',case:'rev',conn:'rev',cram:'rev'})[v]||'learn';
+const TABS=[['learn','Learn','<path d="M2 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H2z"/><path d="M22 4h-7a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h8z"/>'],['prac','Practice','<rect x="3" y="3" width="18" height="18" rx="3"/><path d="m8 12 3 3 5-6"/>'],['rev','Review','<path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/><path d="m3 18 9 5 9-5"/>']];
+const CRN={home:'Study plan',fc:'Flashcards',quiz:'Quiz',wr:'Written',case:'Cases & videos',conn:'Connections',cram:'Cram sheet'};
 function nav(){
   const g=GR(st.view);
   const T=(k,l,gr)=>`<button class="ni g-${gr} ${st.view===k?'on':''}" data-v="${k}"><span class="tl">${l}</span></button>`;
@@ -813,7 +815,7 @@ function nav(){
   $('#stb').hidden=st.view!=='sess';
   let h='<div class="items">';
   h+=T('home','Home','learn')+'<div class="lab">Learn</div>'+scope().map(s=>`<button class="ni g-learn ${st.view==='sess'&&st.sn===s.n?'on':''} ${st.done[s.n]?'dn':''}" data-s="${s.n}"><span class="n">S${s.n}</span><span class="tt">${s.title}</span></button>`).join('');
-  h+='<div class="lab">Practice</div>'+T('fc','Flashcards','prac')+T('quiz','Quiz','prac')+T('wr','Written','prac')+'<div class="lab">Review</div>'+T('case','Cases &amp; videos','rev')+T('conn','Connections','rev')+T('cram','Cram sheet','rev')+'<div class="lab">Find</div>'+T('srch','Search','srch');
+  h+='<div class="lab">Practice</div>'+T('fc','Flashcards','prac')+T('quiz','Quiz','prac')+T('wr','Written','prac')+'<div class="lab">Review</div>'+T('case','Cases &amp; videos','rev')+T('conn','Connections','rev')+T('cram','Cram sheet','rev');
   const nv=$('#nav');nv.dataset.g=g;nv.innerHTML=h+'</div>';
   $('#tabbar').innerHTML=TABS.map(([k,l,ic])=>`<button data-g="${k}" class="${g===k?'on':''}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ic}</svg>${l}</button>`).join('');
   const a=$('.ni.on'),p=a&&a.parentNode;if(p&&a.offsetParent)p.scrollLeft=a.offsetLeft-p.offsetLeft-p.clientWidth/2;
@@ -875,13 +877,6 @@ function cram(){
   let h='<h1>Cram sheet</h1><p class="lede">One line per term.</p><div class="cram">';
   [...S].filter(s=>inScope(s.n)).forEach(s=>{h+=`<div class="card"><div class="eyebrow">S${s.n}</div><h3>${s.title}</h3><ul>${s.terms.slice(0,12).map(t=>`<li><b>${t[0]}:</b> ${t[1].split('. ')[0].replace(/\.$/,'')}.</li>`).join('')}</ul></div>`});
   return h+'<div class="card"><div class="eyebrow">Cases</div><h3>One-liners</h3><ul><li>ONDC: network not platform; 3% vs 23-28%; 8% use e-commerce; partial.</li><li>Google: Google.cn 2006, three principles, Baidu 3% to 46%.</li><li>Singur: 997 acres, Oct 3 2008 exit to Sanand, Rs 2,000 cr, $350m, 2011 Act.</li><li>Ganga: 72 hrs, INR 32,000 cr, IPCC 2035 no peer-reviewed basis, ISRO 21%, 8-28% runoff.</li><li>Profit: JRD expanded profit; ownership as responsibility; means and ends; INR 23 Cr game.</li><li>V1: DPI, JAM, UPI, DEPA, open architecture. V2: zero-water illusion, water vs power trade-off.</li></ul></div></div>'}
-function srch(){return `<h1>Search</h1><input id="q" type="search" placeholder="Search all content" value="${(st.q||'').replace(/"/g,'&quot;')}"><div id="res" style="margin-top:14px"></div>`}
-function doSearch(){
-  const q=(st.q||'').toLowerCase().trim(),r=$('#res');if(!r)return;if(q.length<2){r.innerHTML='<p class="sm">Type at least 2 characters.</p>';return}
-  const hits=[],add=(sn,l,t)=>{const p=strip(t),i=p.toLowerCase().indexOf(q);if(i>=0)hits.push(`<div class="card" style="margin:8px 0"><b>S${sn}</b> · ${l}<p class="sm" style="margin:4px 0 8px">…${p.slice(Math.max(0,i-60),i+140)}…</p><button data-s="${sn}">Open session</button></div>`)};
-  S.forEach(s=>{s.terms.forEach(t=>add(s.n,t[0],t[0]+' '+t[1]));add(s.n,'Case and frameworks',s.fw+' '+s.cs);add(s.n,'Questions',s.lq.join(' ')+' '+s.cf.join(' '))});
-  VIDS.forEach(v=>add(v.s,v.id,v.t+' '+v.h));W.forEach(w=>add(w[0],'Written',w[1]+' '+w[2]));Q.forEach(x=>add(x.s,'MCQ',x.q+' '+x.o.join(' ')));
-  r.innerHTML=hits.length?`<p class="sm">${hits.length} results${hits.length>30?' (first 30)':''}</p>`+hits.slice(0,30).join(''):'<p>No matches.</p>'}
 const spf=()=>{const sp=$('#sp'),rd=$('#rd');if(!sp)return;const h=document.documentElement,m=h.scrollHeight-h.clientHeight,sc=m>0?Math.min(1,Math.max(0,scrollY/m)):0;let f=null;
   if(['sess','case','conn','cram','wr'].includes(st.view))f=sc;
   else if(st.view==='fc'){const n=deck().length;if(n)f=Math.min(1,(st.fc.i+1)/n)}
@@ -889,7 +884,7 @@ const spf=()=>{const sp=$('#sp'),rd=$('#rd');if(!sp)return;const h=document.docu
   sp.hidden=f==null;if(f!=null){sp.querySelector('i').style.width=f*100+'%';sp.classList.toggle('started',f>0);sp.classList.toggle('full',f>=1)}
   if(rd){rd.hidden=st.view!=='sess';rd.textContent=Math.round(sc*100)+'%'}};
 addEventListener('scroll',spf,{passive:true});
-function render(){st.last[GR(st.view)]=st.view;save();nav();$('#main').innerHTML=({home,sess,case:cases,conn,fc,quiz,wr,cram,srch})[st.view]();if(st.view==='srch')doSearch();spf()}
+function render(){st.last[GR(st.view)]=st.view;save();nav();$('#main').innerHTML=({home,sess,case:cases,conn,fc,quiz,wr,cram})[st.view]();spf()}
 const go=()=>{render();window.scrollTo(0,0)};
 let tx=0,ty=0,sw=false;
 document.addEventListener('touchstart',e=>{if(st.view==='fc'&&e.target.closest('.fc')){tx=e.touches[0].clientX;ty=e.touches[0].clientY}else tx=0},{passive:true});
@@ -899,7 +894,7 @@ document.addEventListener('click',e=>{
   if(t.classList.contains('term')){if(t.parentNode.classList.contains('cover'))t.classList.toggle('rev');return}
   if(t.classList.contains('fc')){if(!sw)t.classList.toggle('flip');return}
   if(d.j){const e=$('#j-fw');if(e)e.scrollIntoView({behavior:'smooth'});return}
-  if(d.g){const m={learn:'home',prac:'fc',rev:'case',srch:'srch'};st.view=st.last[d.g]||m[d.g];return go()}
+  if(d.g){const m={learn:'home',prac:'fc',rev:'case'};st.view=st.last[d.g]||m[d.g];return go()}
   if(d.fcs){f.s=d.fcs;f.i=0;f.order=null;st.view='fc';return go()}
   if(d.v){st.view=d.v;return go()}
   if(d.s){st.sn=+d.s;st.view='sess';return go()}
@@ -912,12 +907,14 @@ document.addEventListener('click',e=>{
     shuf(){f.order=deck().sort(()=>Math.random()-.5);f.i=0;render()},nx(){f.i++;render()},pv(){f.i=Math.max(0,f.i-1);render()},
     got(){let l=f.order&&f.order.length===deck().length?f.order:deck(),c=l[f.i];if(c)f.known[c.s+'|'+c.t]=true;save();f.i++;render()},
     again(){let l=f.order&&f.order.length===deck().length?f.order:deck(),c=l[f.i];if(c)delete f.known[c.s+'|'+c.t];save();f.i++;render()},
-    qst(){startQuiz(false);render()},rw(){startQuiz(true);render()},qn(){q.sel=null;if(q.i+1<q.list.length)q.i++;else q.fin=true;render()}}[t.id];
+    qst(){startQuiz(false);render()},rw(){startQuiz(true);render()},qn(){q.sel=null;if(q.i+1<q.list.length)q.i++;else q.fin=true;render()},
+    sdt(){sdop=!sdop;try{localStorage.setItem('bs-sd',sdop?'1':'0')}catch(e){};document.body.classList.toggle('sd-cl',!sdop)}}[t.id];
   if(a)a()});
 document.addEventListener('change',e=>{const i=e.target.id;
   if(i==='fcs'){st.fc.s=e.target.value;st.fc.i=0;st.fc.order=null;render()}
   if(i==='qs'){st.qz.s=e.target.value;st.qz.list=[];render()}});
-document.addEventListener('input',e=>{if(e.target.id==='q'){st.q=e.target.value;doSearch()}});
+let sdop=true;try{sdop=localStorage.getItem('bs-sd')!=='0'}catch(e){}
+document.body.classList.toggle('sd-cl',!sdop);
 document.addEventListener('keydown',e=>{if(st.view!=='fc'||['INPUT','SELECT','BUTTON'].includes(e.target.tagName))return;
   if(e.key===' '){e.preventDefault();const b=$('#fcb');if(b)b.classList.toggle('flip')}
   if(e.key==='ArrowRight'){st.fc.i++;render()}if(e.key==='ArrowLeft'){st.fc.i=Math.max(0,st.fc.i-1);render()}});
