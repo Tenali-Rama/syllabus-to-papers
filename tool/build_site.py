@@ -472,7 +472,8 @@ def main():
     main_html = (f'<div id="nav" hidden><div class="lab">Continue</div><div class="rows"><a class="row" href="#">'
                  f'<span><b></b><small></small></span><span class="r"></span></a></div></div>'
                  f'<h1 class="lab" id="cl">Courses</h1><div class="rows" id="lst">{"".join(home_rows)}</div>'
-                 '<p class="sub" id="none" hidden>Nothing matches. Try a course name or tag.</p>')
+                 '<p class="sub" id="none" hidden>Nothing matches. Try a course name or tag.</p>'
+                 f'<p class="sub repo"><a href="{REPO_URL.rsplit("/", 2)[0]}/tree/main" rel="noopener">Source on GitHub</a></p>')
     rail = f'<section><h3>Tags</h3>{tag_list(tag_n, None)}</section>'
     with open(os.path.join(OUT, "index.html"), "w", encoding="utf-8") as f:   # the home search's suggestions
         f.write(page(BRAND, "", main_html, rail, search=True, source="registry.md"))

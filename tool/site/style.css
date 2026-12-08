@@ -66,6 +66,9 @@ mark{background:none;color:var(--tx);font-weight:700;text-decoration:underline;t
 main{padding:28px 0 40px;min-width:0;max-width:800px}
 h1{font-size:1.75em;line-height:1.2;margin:0 0 4px;font-weight:700;letter-spacing:-.01em}
 .sub{color:var(--sub);font-size:.92em}
+.sub.repo{margin-top:2em}
+.sub.repo a{text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--sub)}
+.sub.repo a:hover{color:var(--fg)}
 .lab{font-size:.88em;font-weight:600;color:var(--sub);margin:30px 0 6px}
 .row{display:flex;justify-content:space-between;align-items:center;gap:16px;width:100%;padding:13px 8px;border-bottom:1px solid color-mix(in srgb,var(--ln) 60%,transparent);margin:0;border-radius:8px;transition:background .15s ease}
 .rows{border-top:0}
