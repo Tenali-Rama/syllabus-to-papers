@@ -202,6 +202,10 @@ def main():
     for gpath in sorted(glob.glob(os.path.join(ROOT, "papers", "*", "study-guide", "*.md"))):
         slug = os.path.basename(os.path.dirname(os.path.dirname(gpath)))
         guides.setdefault(slug, gpath)
+    raw_guides = {}          # self-contained HTML guides: copied to the site byte-for-byte, no conversion
+    for gpath in sorted(glob.glob(os.path.join(ROOT, "papers", "*", "study-guide", "*.html"))):
+        slug = os.path.basename(os.path.dirname(os.path.dirname(gpath)))
+        raw_guides.setdefault(slug, gpath)
     samples = {}
     for spath in sorted(glob.glob(os.path.join(ROOT, "papers", "*", "sample-paper", "*.md"))):
         slug = os.path.basename(os.path.dirname(os.path.dirname(spath)))
@@ -305,6 +309,21 @@ def main():
                        source=f'papers/{m["syllabus"]}/{m["run"]}/{files[kind]}')
             with open(os.path.join(OUT, m["syllabus"], m["run"], k_file(kind)), "w", encoding="utf-8") as f:
                 f.write(doc)
+
+    # ---- raw (verbatim) HTML guides: copied unchanged, own styling/JS (flashcards, quizzes) travels with them ----
+    for slug, gpath in sorted(raw_guides.items()):
+        if slug in guides:
+            continue                      # a converted Markdown guide takes precedence
+        title = pretty(slug)
+        gdir = os.path.join(OUT, slug)
+        os.makedirs(gdir, exist_ok=True)
+        shutil.copy(gpath, os.path.join(gdir, "guide.html"))
+        doc_src = open(gpath, encoding="utf-8").read()
+        m = re.search(r"<title>([^<]+)</title>", doc_src)
+        label = m.group(1).strip() if m else "Study guide"
+        search_papers.append({"c": title, "t": "Study guide", "r": "study guide", "u": f"{slug}/guide.html",
+                              "src": f'papers/{slug}/study-guide/{os.path.basename(gpath)}',
+                              "s": (title + " study guide " + label).lower()})
 
     # ---- standalone study-guide pages ----
     GUIDE_HEAD = re.compile(r"^<!--[^>]*-->\n+#[^\n]*\n+(?:>[^\n]*\n+)*")   # repo header comment, H1, "Source:" blockquote(s)
@@ -413,7 +432,7 @@ def main():
     by_slug = {}
     for m in runs:
         by_slug.setdefault(m["syllabus"], []).append(m)
-    for slug in guides:
+    for slug in list(guides) + list(raw_guides):
         by_slug.setdefault(slug, [])
     courses = []
     for slug, rs in by_slug.items():
@@ -444,8 +463,8 @@ def main():
             earlier = '<div class="lab">Earlier runs</div><div class="rows">' + "".join(
                 rows_of(r, f'Run {int(r["run"].split("_")[0][4:])} \u00b7 {r["date"]}') for r in older) + "</div>"
         guide_block = (f'<div class="lab">Guide</div><div class="rows">'
-                       f'<a class="row" href="guide.html"><span><b>Study guide</b></span><span class="r">Read this first</span></a>'
-                       f'</div>') if slug in guides else ""
+                       f'<a class="row" href="guide.html"><span><b>Study guide</b></span><span class="r">Interactive</span></a>'
+                       f'</div>') if slug in guides or slug in raw_guides else ""
         sample_row = (f'<a class="row" href="sample.html"><span><b>Professor\u2019s sample</b></span>'
                       f'<span class="r">{sample_stats[slug]} questions \u00b7 with answers</span></a>') if slug in sample_stats else ""
         if latest:
