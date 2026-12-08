@@ -12,15 +12,15 @@
 <text x="215" y="48" fill="#2e8b57">state carried forward</text>
 <text x="435" y="48" fill="#2e8b57">state carried forward</text>
 <!-- inputs -->
-<path d="M105 110 V 75" stroke="#999"/><path d="M105 75 l-4 8 h8 z" fill="#999"/>
-<path d="M325 110 V 75" stroke="#999"/><path d="M325 75 l-4 8 h8 z" fill="#999"/>
-<path d="M545 110 V 75" stroke="#999"/><path d="M545 75 l-4 8 h8 z" fill="#999"/>
+<path d="M105 110 V 75" stroke="#888"/><path d="M105 75 l-4 8 h8 z" fill="#000"/>
+<path d="M325 110 V 75" stroke="#888"/><path d="M325 75 l-4 8 h8 z" fill="#000"/>
+<path d="M545 110 V 75" stroke="#888"/><path d="M545 75 l-4 8 h8 z" fill="#000"/>
 <text x="105" y="124">x₁ ("Bhomit")</text>
 <text x="325" y="124">x₂ ("is eating")</text>
 <text x="545" y="124">x₃ → predicts next token</text>
 <!-- outputs -->
-<text x="105" y="25" fill="#666">y₁</text>
-<text x="325" y="25" fill="#666">y₂</text>
-<text x="545" y="25" fill="#666">y₃ ("samosa")</text>
-<text x="320" y="25" fill="#666" opacity="0">.</text>
+<text x="105" y="25" fill="#888">y₁</text>
+<text x="325" y="25" fill="#888">y₂</text>
+<text x="545" y="25" fill="#888">y₃ ("samosa")</text>
+<text x="320" y="25" fill="#888" opacity="0">.</text>
 </g></svg>

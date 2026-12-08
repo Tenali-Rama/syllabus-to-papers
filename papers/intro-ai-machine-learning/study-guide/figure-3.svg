@@ -9,5 +9,5 @@
 <rect x="510" y="18" width="40" height="30" fill="#f3e8ff"/><text x="530" y="37">FC</text>
 <rect x="564" y="18" width="70" height="30" fill="#fdeeee"/><text x="599" y="37">Softmax</text>
 <path d="M62 33h14M166 33h14M244 33h14M348 33h14M426 33h14M496 33h14M550 33h14" stroke="#000"/>
-<text x="320" y="63" fill="#666">Softmax gives one probability per class (they sum to 1)</text>
+<text x="320" y="63" fill="#888">Softmax gives one probability per class (they sum to 1)</text>
 </g></svg>

@@ -744,6 +744,19 @@ main img{max-width:100%;height:auto}
 
 /* dark mode: white-filled node circles / boxes become dark cards (text above is already light) */
 html[data-mode=dark] .note figure.fig svg [fill="#fff"]{fill:#1c2128}
+/* dark mode: extra fills/strokes used by the AI-notes guide figures */
+html[data-mode=dark] .note figure.fig svg [fill="#888"]{fill:var(--sub)}
+html[data-mode=dark] .note figure.fig svg [fill="#2e8b57"]{fill:var(--ok)}
+html[data-mode=dark] .note figure.fig svg [stroke="#2e8b57"]{stroke:var(--ok)}
+html[data-mode=dark] .note figure.fig svg [fill="#c0392b"]{fill:var(--no)}
+html[data-mode=dark] .note figure.fig svg [stroke="#c0392b"]{stroke:var(--no)}
+html[data-mode=dark] .note figure.fig svg [fill="#e9f7ec"]{fill:#1e2c22}
+html[data-mode=dark] .note figure.fig svg [fill="#fdeeee"]{fill:#3a2626}
+html[data-mode=dark] .note figure.fig svg [fill="#fff7e0"]{fill:#3d2f1a}
+html[data-mode=dark] .note figure.fig svg [fill="#f3e8ff"]{fill:#2a2338}
+html[data-mode=dark] .note figure.fig svg [stroke="#ccc"]{stroke:#3a4148}
+html[data-mode=dark] .note figure.fig svg [stroke="#9db9e8"]{stroke:#31465e}
+html[data-mode=dark] .note figure.fig svg [stroke="#9dc9ae"]{stroke:#2f4a38}
 /* scroll hint on horizontally scrollable figures too */
 .note figure.fig{
   background:
