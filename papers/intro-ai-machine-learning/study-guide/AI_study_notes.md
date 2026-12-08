@@ -13,6 +13,8 @@
 - **Tensor:** an image 16×16 with R, G, B channels = 16×16×3. Scalar = 1 · Vector = $[1,2,3]$ · Matrix = 2-D grid · Tensor = 3-D or more.
 - First neural network developed: **Feed Forward Neural Network**. Output $\sigma(z)$ of a layer becomes input to the next.
 
+![A feed-forward network: one input neuron per attribute, one output neuron per class; each layer's output σ(z) feeds the next.](figure-1.svg)
+
 ### Single neuron
 
 $$\begin{aligned} z &= (w_1x_1 + w_2x_2) + b_0 \\ \sigma(z) &= \frac{1}{1+e^{-z}} \end{aligned}$$
@@ -28,6 +30,8 @@ Example: $x_1=0.2$, $x_2=0.6$, $w_1=0.5$, $w_2=0.3$ → $z = 0.1 + 0.18 = 0.28$,
 | Hidden layer weights | Output layer weights |
 |----|----|
 | $w_1=.15$ ($I_1{\to}h_1$), $w_2=.20$ ($I_2{\to}h_1$)<br>$w_3=.25$ ($I_1{\to}h_2$), $w_4=.30$ ($I_2{\to}h_2$) | $w_5=.40$ ($h_1{\to}O_1$), $w_6=.45$ ($h_2{\to}O_1$)<br>$w_7=.50$ ($h_1{\to}O_2$), $w_8=.55$ ($h_2{\to}O_2$) |
+
+![The worked-example network (2 inputs → 2 hidden → 2 outputs, sigmoid everywhere) with all initial weights, biases and values.](figure-2.svg)
 
 ### Step 1 · Forward pass
 
@@ -110,6 +114,8 @@ $$\begin{aligned} \text{Cost} &= \text{Loss (e.g. binary cross-entropy)} + \text
 - **Dropout:** a regularisation technique (randomly switches off neurons while training).
 - **Early stopping:** a cross-validation strategy. Keep part of the training set as a validation set. When validation performance starts getting worse, stop training immediately.
 
+![Early stopping: stop training where the validation loss bottoms out — after that, training loss keeps falling but the model is overfitting.](figure-5.svg)
+
 ## 6. Computer vision & CNN
 
 - Computer vision = building machines that can see. Vision = automating the human visual process; an information-processing task; inverting image formation. (David Marr wrote the first CV textbook.) Tasks include object detection and tracking.
@@ -125,6 +131,8 @@ $$\begin{aligned} \text{Cost} &= \text{Loss (e.g. binary cross-entropy)} + \text
 
 Input → Convolution + ReLU → Pooling → Convolution + ReLU → Pooling → Flatten → Fully connected → Softmax
 
+![CNN pipeline: convolutional/ReLU blocks extract features, pooling shrinks them, the flatten + fully-connected layers classify, softmax outputs class probabilities.](figure-3.svg)
+
 ### Convolution example
 
 A 5×4 input convolved with a 3×3 kernel gives a 3×2 output (size = $(5-3+1) \times (4-3+1)$). Slide the kernel; multiply and add at each position.
@@ -132,6 +140,8 @@ A 5×4 input convolved with a 3×3 kernel gives a 3×2 output (size = $(5-3+1) \
 $$\begin{bmatrix} 1 & -1 & 2 & 3 \\ 2 & -2 & 3 & 2 \\ 1 & 2 & 2 & 1 \\ 1 & 1 & 1 & 1 \\ 0 & 2 & 2 & 2 \end{bmatrix} * \begin{bmatrix} 1 & 1 & 1 \\ 1 & 0 & 1 \\ 1 & 1 & 1 \end{bmatrix} = \begin{bmatrix} 12 & 9 \\ 9 & 9 \\ 11 & 13 \end{bmatrix}$$
 
 First cell: $1-1+2+2-0+3+1+2+2 = 12$.
+
+![The 3×3 kernel slides over the 5×4 input; at each position, multiply overlapping values and add them up to get one output cell.](figure-4.svg)
 
 ## 7. Natural language processing
 
@@ -260,6 +270,8 @@ $$\begin{aligned} \text{TF}(t) &= \text{times } t \text{ appears in doc} \; / \;
 
 Modern models use **next-token prediction**. Predicting a next word from earlier ones ("Bhomit is eating samosa. His favourite cuisine is ___") uses **Recurrent Neural Networks**: the state from the previous step (day 1) feeds into the next (day 2), as in stock price 500 → 510 → 540.
 
+![An RNN unrolled over three tokens: the hidden state is carried from step to step, so each prediction sees everything before it.](figure-6.svg)
+
 ### Dot product & cosine similarity
 
 $$\begin{aligned} a \cdot b &= \sum a_i b_i = \lVert a \rVert \lVert b \rVert \cos\theta \\ \lVert x \rVert &= \sqrt{x_0^2 + x_1^2 + \dots + x_{n-1}^2} \end{aligned}$$
@@ -269,6 +281,8 @@ Example: $\text{king} = [2,10,5]$, $\text{queen} = [3,9,6]$:
 $$a \cdot b = 2{\times}3 + 10{\times}9 + 5{\times}6 = 126 \qquad \lVert\text{king}\rVert = \sqrt{129}, \;\; \lVert\text{queen}\rVert = \sqrt{126}$$
 
 $$\cos\theta = \frac{126}{\sqrt{129}\cdot\sqrt{126}} \approx 0.988 \;\; \Rightarrow \text{ very similar}$$
+
+![Word embeddings place related words close together in vector space, so meaning relationships become directions (king − man + woman ≈ queen).](figure-7.svg)
 
 ## 10. Ethical & responsible AI
 

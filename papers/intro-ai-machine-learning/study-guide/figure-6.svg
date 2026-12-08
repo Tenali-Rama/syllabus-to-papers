@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="640" height="130" viewBox="0 0 640 130"><g font-size="11" font-family="Arial" text-anchor="middle">
+<!-- unrolled RNN cells -->
+<g>
+<rect x="60" y="35" width="90" height="40" fill="#e9f7ec" stroke="#2e8b57"/><text x="105" y="60">h (RNN cell)</text>
+<rect x="280" y="35" width="90" height="40" fill="#e9f7ec" stroke="#2e8b57"/><text x="325" y="60">h (RNN cell)</text>
+<rect x="500" y="35" width="90" height="40" fill="#e9f7ec" stroke="#2e8b57"/><text x="545" y="60">h (RNN cell)</text>
+</g>
+<!-- state arrows -->
+<path d="M150 55 h130" stroke="#000"/><path d="M280 55 l-8 -4 v8 z" fill="#000"/>
+<path d="M370 55 h130" stroke="#000"/><path d="M500 55 l-8 -4 v8 z" fill="#000"/>
+<text x="215" y="48" fill="#2e8b57">state carried forward</text>
+<text x="435" y="48" fill="#2e8b57">state carried forward</text>
+<!-- inputs -->
+<path d="M105 110 V 75" stroke="#999"/><path d="M105 75 l-4 8 h8 z" fill="#999"/>
+<path d="M325 110 V 75" stroke="#999"/><path d="M325 75 l-4 8 h8 z" fill="#999"/>
+<path d="M545 110 V 75" stroke="#999"/><path d="M545 75 l-4 8 h8 z" fill="#999"/>
+<text x="105" y="124">x₁ ("Bhomit")</text>
+<text x="325" y="124">x₂ ("is eating")</text>
+<text x="545" y="124">x₃ → predicts next token</text>
+<!-- outputs -->
+<text x="105" y="25" fill="#666">y₁</text>
+<text x="325" y="25" fill="#666">y₂</text>
+<text x="545" y="25" fill="#666">y₃ ("samosa")</text>
+<text x="320" y="25" fill="#666" opacity="0">.</text>
+</g></svg>

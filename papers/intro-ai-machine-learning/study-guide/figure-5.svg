@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="460" height="220" viewBox="0 0 460 220"><g font-size="11" font-family="Arial">
+<!-- axes -->
+<line x1="50" y1="180" x2="430" y2="180" stroke="#333"/><path d="M430 180 l-8 -4 v8 z" fill="#333"/>
+<line x1="50" y1="180" x2="50" y2="20" stroke="#333"/><path d="M50 20 l-4 8 h8 z" fill="#333"/>
+<text x="240" y="205" fill="#666" text-anchor="middle">epochs</text>
+<text x="20" y="100" fill="#666" text-anchor="middle" transform="rotate(-90 20 100)">loss</text>
+<!-- training loss -->
+<path d="M50 40 C 130 70, 200 95, 420 120" stroke="#3d82e6" fill="none" stroke-width="2"/>
+<text x="300" y="138" fill="#3d82e6">training loss</text>
+<!-- validation loss -->
+<path d="M50 55 C 130 90, 190 110, 230 118 C 280 130, 340 150, 420 175" stroke="#c0392b" fill="none" stroke-width="2" stroke-dasharray="6 3"/>
+<text x="330" y="165" fill="#c0392b">validation loss</text>
+<!-- stop point -->
+<line x1="230" y1="118" x2="230" y2="180" stroke="#2e8b57" stroke-dasharray="3 3"/>
+<circle cx="230" cy="118" r="4" fill="#2e8b57"/>
+<text x="230" y="105" fill="#2e8b57" text-anchor="middle">early stop here</text>
+<text x="240" y="35" fill="#666" text-anchor="middle">past this point the model is overfitting:</text>
+<text x="240" y="50" fill="#666" text-anchor="middle">train loss keeps falling, validation loss rises</text>
+</g></svg>
