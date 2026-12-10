@@ -4,6 +4,7 @@
 
 | | Study | Easy | Medium | Hard |
 |---|---|---|---|---|
+| **DSAI-309 Innovation & Entrepreneurship** | [📖 study guide](papers/innovation-and-entrepreneurship/study-guide/README.md) | — | — | — |
 | **Operations Research** | [📖 study guide](papers/operations-research/study-guide/README.md) | — | — | — |
 | **Data Science** | [📖 study guide](papers/data-science/study-guide/README.md) | — | — | — |
 | **DSA: Sorting, Searching & Trees** | [📖 study first](papers/dsa-sorting-searching-trees/run-001_2026-12-04/starter.md) | [open](papers/dsa-sorting-searching-trees/run-001_2026-12-04/easy.md) | [open](papers/dsa-sorting-searching-trees/run-001_2026-12-04/medium.md) | [open](papers/dsa-sorting-searching-trees/run-001_2026-12-04/hard.md) |
