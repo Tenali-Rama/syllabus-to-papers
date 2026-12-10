@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>DSAI-309 Exam Study Guide</title>
+<meta name="claude:search" content="Study guide for the DSAI-309 Innovation and Entrepreneurship semester exam at IIM Sambalpur. Covers entrepreneurship basics, opportunity recognition, feasibility and the Business Model Canvas, IPR, legal forms, financial plan and break-even, business plan, TRLs, prototypes and MVPs, with self-test questions. Looks like a clean revision cheat sheet.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Atkinson+Hyperlegible+Next:wght@400;500;700&amp;display=swap">
+<style>
+:root{--bg:#ffffff;--tx:#1f2328;--sub:#59636e;--ln:#d1d9de;--hl:#f6f8fa;--pg:#3d82e6;--ft:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;--fs2:"Atkinson Hyperlegible Next","Atkinson Hyperlegible",Inter,system-ui,sans-serif;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1117;--tx:#e6edf3;--sub:#8b949e;--ln:#30363d;--hl:#161b22;--pg:#6b9fe9;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0d1117;--tx:#e6edf3;--sub:#8b949e;--ln:#30363d;--hl:#161b22;--pg:#6b9fe9;color-scheme:dark}
+*,*:before,*:after{box-sizing:border-box}
+html{scroll-padding-top:calc(60px + env(safe-area-inset-top,0px))}
+body{margin:0;background:var(--bg);color:var(--tx);font:450 17px/1.55 var(--ft);padding-bottom:56px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:20}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--tx);outline-offset:2px}
+.hd{position:sticky;top:env(safe-area-inset-top,0px);z-index:15;height:56px;background:var(--bg);border-bottom:1px solid var(--ln)}
+.hd .in{max-width:1160px;margin:0 auto;padding:0 20px;height:100%;display:flex;align-items:center;gap:14px}
+.cr{display:flex;align-items:center;font-size:.92em;min-width:0;white-space:nowrap;overflow:hidden}
+.cr a{color:var(--sub);text-decoration:none;font-weight:700;display:inline-flex;min-height:44px;align-items:center}
+.cr i{font-style:normal;margin:0 10px;color:var(--ln);font-size:1.2em}
+.cr b{color:var(--pg);font-weight:600;overflow:hidden;text-overflow:ellipsis}
+.tg{margin-left:auto;width:44px;height:44px;margin-right:-10px;display:flex;align-items:center;justify-content:center;color:var(--sub);font-size:18px}
+.tg:hover{color:var(--tx)}
+.pg{position:absolute;left:0;bottom:-1px;height:2px;width:0;background:linear-gradient(90deg,color-mix(in srgb,var(--pg) 30%,transparent),var(--pg))}
+.wrap{max-width:1160px;margin:0 auto;padding:0 20px;display:flex;gap:48px;align-items:flex-start}
+.toc{display:none;flex:none;width:220px;position:sticky;top:calc(76px + env(safe-area-inset-top,0px));counter-reset:toc;font-size:.88em;padding-top:28px}
+.toc a{counter-increment:toc;display:flex;gap:9px;padding:6px 10px;margin:0 -10px;border-radius:6px;color:var(--sub);text-decoration:none;line-height:1.35}
+.toc a::before{content:counter(toc);flex:none;min-width:1.5em;color:var(--pg);font-weight:600;font-variant-numeric:tabular-nums;font-size:.85em}
+.toc a:hover,.toc a.on{background:var(--hl);color:var(--tx)}
+@media(min-width:1101px){.toc{display:block}}
+.strip{position:sticky;top:calc(56px + env(safe-area-inset-top,0px));z-index:14;background:var(--bg);border-bottom:1px solid var(--ln);display:flex;gap:6px;overflow-x:auto;padding:8px 20px;counter-reset:st}
+.strip a{counter-increment:st;white-space:nowrap;font-size:.82em;font-weight:600;color:var(--sub);text-decoration:none;padding:5px 11px;border:1px solid var(--ln);border-radius:99px}
+.strip a.on{background:var(--pg);border-color:var(--pg);color:#fff}
+@media(min-width:1101px){.strip{display:none}}
+html{--off:0}
+main{flex:1;min-width:0;max-width:760px;padding:28px 0 40px;font-family:var(--fs2)}
+h1{font:700 1.75em/1.2 var(--ft);letter-spacing:-.01em;margin:0 0 4px}
+h2{font:700 1.35em/1.25 var(--ft);letter-spacing:-.01em;margin:0 0 10px}
+h3{font:700 .75em var(--ft);margin:18px 0 6px;text-transform:uppercase;letter-spacing:.06em;color:var(--sub)}
+.sub{color:var(--sub);font-family:var(--ft);font-size:.88em;font-weight:450}
+section{border:0;border-top:1px solid var(--ln);border-radius:0;background:none;padding:26px 0 8px;margin:0}
+section:first-of-type{border-top:0}
+p{margin:8px 0}ul,ol{padding-left:22px}li{margin:4px 0}
+mark{background:color-mix(in srgb,var(--pg) 16%,transparent);color:inherit;padding:0 3px;border-radius:3px}
+.key{margin:14px 0;padding:12px 16px;background:color-mix(in srgb,var(--pg) 7%,var(--bg));border:1px solid var(--ln);border-left:4px solid var(--pg);border-radius:4px 8px 8px 4px}
+.key>b:first-child{display:block;font:700 .75em var(--ft);letter-spacing:.06em;text-transform:uppercase;color:var(--pg);margin-bottom:2px}
+.tw{overflow-x:auto;margin:10px 0;border:1px solid var(--ln);border-radius:8px}
+table{border-collapse:collapse;width:100%;min-width:520px;font:.88em/1.45 var(--ft)}
+th,td{border-bottom:1px solid var(--ln);border-right:1px solid var(--ln);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--hl);font-weight:600}
+tr:last-child td{border-bottom:0}th:last-child,td:last-child{border-right:0}
+details{border:1px solid var(--ln);border-radius:8px;margin:8px 0;padding:10px 14px}
+summary{cursor:pointer;font-weight:600;font-family:var(--ft);font-size:.95em;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"+";display:inline-block;width:1.2em;color:var(--pg);font-weight:700}
+details[open] summary::before{content:"\2212"}
+details[open]>summary{margin-bottom:8px}
+.tag{display:inline-block;font:600 .7em var(--ft);color:var(--pg);border:1px solid var(--ln);border-radius:99px;padding:1px 8px;vertical-align:middle;margin-left:6px}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.9em;background:var(--hl);padding:1px 5px;border-radius:4px}
+@media print{.hd,.strip,.toc{display:none}details{display:block}}
+</style>
+</head>
+<body>
+<header class="hd"><div class="in"><div class="cr"><a href="#top">Papers</a><i>/</i><b>DSAI-309 Study guide</b></div><button class="tg" id="tg" aria-label="Toggle theme">&#9680;</button></div><div class="pg" id="pg"></div></header><div class="strip" id="strip"><a href="#map">Exam map: what to study</a><a href="#s1">What makes someone an entrepreneur</a><a href="#s2">Opportunities &amp; idea generation</a><a href="#s3">Feasibility analysis &amp; Business Model Canvas</a><a href="#s4">Intellectual property rights</a><a href="#s5">Founding team &amp; legal form</a><a href="#s6">Financial plan</a><a href="#s7">The business plan</a><a href="#s8">Technology Readiness Levels (TRL)</a><a href="#s9">Prototypes &amp; MVPs</a><a href="#s10">Common traps &amp; fast distinctions</a><a href="#qa">Self-test</a></div><div class="wrap" id="top"><aside class="toc" id="toc"><a href="#map">Exam map: what to study</a><a href="#s1">What makes someone an entrepreneur</a><a href="#s2">Opportunities &amp; idea generation</a><a href="#s3">Feasibility analysis &amp; Business Model Canvas</a><a href="#s4">Intellectual property rights</a><a href="#s5">Founding team &amp; legal form</a><a href="#s6">Financial plan</a><a href="#s7">The business plan</a><a href="#s8">Technology Readiness Levels (TRL)</a><a href="#s9">Prototypes &amp; MVPs</a><a href="#s10">Common traps &amp; fast distinctions</a><a href="#qa">Self-test</a></aside>
+<main>
+<h1>DSAI-309 Innovation &amp; Entrepreneurship</h1><p class="sub">Semester exam study guide · built from your uploaded course files</p>
+
+<section id="map">
+<h2>Exam map: what to study</h2>
+<div class="tw"><table>
+<tr><th>Part</th><th>Source</th><th>Priority</th></tr>
+<tr><td>1 What is entrepreneurship</td><td>Prof. Janvi, Session 1</td><td>High</td></tr>
+<tr><td>2 Opportunity &amp; idea generation</td><td>Prof. Sanyka handout (Ch. 2); email of 6 Dec says use it for exam prep</td><td>High</td></tr>
+<tr><td>3 Feasibility &amp; Business Model Canvas</td><td>Session 2</td><td>High</td></tr>
+<tr><td>4 IPR</td><td>Session 3</td><td>High</td></tr>
+<tr><td>5 Founding team &amp; legal form</td><td>Session 4</td><td>High</td></tr>
+<tr><td>6 Financial plan (your whiteboard photo)</td><td>Session 5</td><td>High, includes numericals</td></tr>
+<tr><td>7 Business plan</td><td>Sanyka handout (the quiz was based on it)</td><td>Medium-high</td></tr>
+<tr><td>8 TRL</td><td>Sanyka handout, 6 Dec (also says use for exam)</td><td>High</td></tr>
+<tr><td>9 Prototype &amp; MVP</td><td>Sanyka PPT + toolkit</td><td>Medium</td></tr>
+</table></div>
+<div class="key"><b>Format hint:</b> Prof. Sanyka said her questions are <mark>application- and analysis-based, not memorization</mark>. Expect “which IPR fits this?”, “what TRL is this?”, “who pays?”, and a break-even calculation. Learn to apply, not just recite.</div>
+<p class="sub">Not covered: the course outline lists product life cycle, pricing/distribution and AI business propositions (sessions 6, 9, 10), but no slides for them were in your files. Skim your own notes for those.</p>
+</section>
+
+<section id="s1">
+<h2>1. What makes someone an entrepreneur</h2>
+<div class="key"><b>Definition:</b> someone who <mark>recognizes or creates an opportunity</mark> and <mark>takes action to create value</mark> under <mark>uncertainty</mark>. Four words: <b>Opportunity · Action · Value creation · Uncertainty</b>.</div>
+<h3>Entrepreneur vs business owner</h3>
+<p>A business owner may just run an established model; success can come from consistency. An entrepreneur is tied to opportunity recognition, creates value and uses judgment under uncertainty, and may not own a registered business at all (e.g. an <b>intrapreneur</b>). One can exist without the other.</p>
+<h3>Types (beyond the stereotype)</h3>
+<p>Necessity · corporate (intrapreneurs) · social · student · family business · rural/informal · small business · women entrepreneurs. Being male, young, rich or educated does not make you one.</p>
+<h3>Characteristics</h3>
+<p>Researched traits: need for achievement, locus of control, risk propensity, tolerance for ambiguity, creativity, proactiveness. <mark>Caveat: no fixed checklist</mark> (“8 of 10 traits” is wrong). Behaviour emerges from person + cognition + experience + resources + environment + opportunity + action.</p>
+<h3>Resourcefulness: 5 resource types</h3>
+<p><b>Human, Financial, Physical, Knowledge, Institutional.</b> Ask “what do I have?”, not “what do I wish I had?”. Constraints can trigger creativity.</p>
+<h3>Opportunity recognition</h3>
+<p>Problem → Solution → Value → Opportunity. <b>Seven diagnostic questions:</b> who has the problem · how many · how often · how painful · how are they solving it now · will they pay/change · can we realistically solve it?</p>
+<p><b>Idea vs opportunity:</b> an idea is a possibility; an opportunity is a possibility <i>with evidence</i> of customer, problem, demand, feasibility and value. (“Healthy food delivery” = idea. “200 hostel students want affordable healthy meals after 8 p.m.” = opportunity.)</p>
+<p><b>Creativity vs innovation:</b> creativity generates novel, useful possibilities; innovation implements them to create value used by others. People see different opportunities because of different knowledge, experience, networks and cognitive frames.</p>
+<p><b>Swiggy chain:</b> Problem (food from non-delivering restaurants) → Solution (platform) → Business model (commission + delivery fee) → Value.</p>
+</section>
+
+<section id="s2">
+<h2>2. Opportunities &amp; idea generation</h2>
+<p><b>Opportunity</b> = a favorable set of circumstances that creates a need for a new product, service or business. <b>Idea</b> = a thought, impression or notion that may or may not meet the criteria of an opportunity. <span class="sub">(Textbook’s four qualities: attractive, durable, timely, anchored in a product/service that adds value. The slide was an image; verify in your notes.)</span></p>
+<h3>Three ways to identify opportunities</h3>
+<ol>
+<li><b>Observe trends</b>: <b>Economic</b> (weak economy favors money-saving startups), <b>Social</b> (ageing, health &amp; wellness, personalization, mobile use), <b>Technological</b> (created whole industries; H2OAudio waterproof iPhone housings), <b>Political/regulatory</b> (compliance startups; Project SURE, sustainable fashion). Trends must <mark>interconnect</mark> (smartphones = social + tech + economic).</li>
+<li><b>Solve a problem</b>: often a problem you personally faced (e.g. SELCO, solar for the poor; Stanley cup).</li>
+<li><b>Find gaps in the marketplace</b>: a group too small for mainstream firms (Daisy Rock guitars for women).</li>
+</ol>
+<h3>Personal factors that help recognition</h3>
+<ul><li><b>Prior experience</b> in the industry.</li>
+<li><b>Cognitive factors</b>: <mark>entrepreneurial alertness</mark> = noticing things without deliberate search (the “sixth sense”).</li>
+<li><b>Social networks</b>: 40-50% of founders got the idea via social contacts. <mark>Weak ties</mark> (acquaintances) give more new ideas than strong ties, because strong ties are like-minded and reinforce what you already think.</li>
+<li><b>Creativity</b>: generating a novel or useful idea; five stages (textbook: preparation, incubation, insight, evaluation, elaboration).</li></ul>
+<h3>Techniques to generate ideas</h3>
+<ul><li><b>Brainstorming</b>: many ideas fast, on a specific topic. Rules: <mark>no criticism, freewheeling, move quickly, leap-frogging</mark>.</li>
+<li><b>Focus group</b>: 5-10 people with a common relationship, led by a trained moderator.</li>
+<li><b>Library &amp; internet research</b>: reference librarian, trade journals, industry reports (IBISWorld, Mintel, ProQuest, BizMiner); Google alerts.</li>
+<li><b>Other:</b> customer advisory boards; <b>day-in-the-life research</b> (employees spend a day with a customer); a focal point person or an <b>idea bank/vault</b>.</li></ul>
+</section>
+
+<section id="s3">
+<h2>3. Feasibility analysis &amp; Business Model Canvas</h2>
+<p><b>Feasibility analysis</b> = systematic assessment of whether an idea is practical and achievable <i>before</i> committing substantial resources.</p>
+<h3>Four feasibility questions</h3>
+<div class="tw"><table><tr><th>Type</th><th>Question</th></tr>
+<tr><td>Market</td><td>Do people want it? Real, sizeable demand?</td></tr>
+<tr><td>Technical / operational</td><td>Can we deliver it? Capability, tech, processes</td></tr>
+<tr><td>Financial</td><td>Does revenue justify cost and investment?</td></tr>
+<tr><td>Competitive / strategic</td><td>Can we win and hold a position over time?</td></tr></table></div>
+<p><b>Business model</b> = how an organization <mark>creates, delivers and captures value</mark> (not just what it sells).</p>
+<p><b>Who uses ≠ who pays:</b> Instagram/Google = users free, advertisers pay · WhatsApp = individuals free, businesses pay for API tools · Spotify = free users hear ads, premium subscribers pay.</p>
+<h3>The 9 blocks (4 groups)</h3>
+<div class="tw"><table><tr><th>Block</th><th>Meaning / key question</th></tr>
+<tr><td><b>Customer segments</b> (customer side)</td><td>Who are we serving?</td></tr>
+<tr><td><b>Value proposition</b> (value)</td><td>What value do we give? Why choose us?</td></tr>
+<tr><td><b>Channels</b> (customer side)</td><td>How do we reach and deliver to them?</td></tr>
+<tr><td><b>Customer relationships</b> (customer side)</td><td>Personal, automated, community; how to attract/retain</td></tr>
+<tr><td><b>Key activities</b> (infrastructure)</td><td>What must we DO?</td></tr>
+<tr><td><b>Key resources</b> (infrastructure)</td><td>What must we HAVE (physical, human, financial, IP)?</td></tr>
+<tr><td><b>Key partners</b> (infrastructure)</td><td>Suppliers/allies who reduce risk or share resources</td></tr>
+<tr><td><b>Revenue streams</b> (money)</td><td>Who pays us, how, how much?</td></tr>
+<tr><td><b>Cost structure</b> (money)</td><td>All fixed and variable costs</td></tr></table></div>
+<ul><li>Blocks are <mark>interrelated</mark>: change segment (casual → enterprise) and value proposition, channels, relationships and pricing may all change.</li>
+<li><mark>BMC ≠ feasibility</mark>: BMC <i>describes</i> the logic (hypothesis); feasibility <i>tests</i> whether it works (evidence).</li>
+<li><b>Three-way test:</b> <b>Desirability</b> (do people want it?) × <b>Feasibility</b> (can we deliver?) × <b>Viability</b> (can we make money?).</li></ul>
+</section>
+
+<section id="s4">
+<h2>4. Intellectual property rights</h2>
+<p><b>IP</b> = intangible creations of the mind with economic value. <b>IPR</b> = legal rights that protect them. Core warning: <mark>not every valuable asset is protected by the same IPR</mark>. Ask: “What exactly are you protecting?”</p>
+<div class="tw"><table><tr><th>IPR</th><th>One-liner</th><th>Protects</th><th>Remember</th></tr>
+<tr><td><b>Patent</b></td><td>“I invented it”</td><td>Invention: machine, device, process, tech product</td><td><mark>Novel, inventive step (non-obvious), industrial applicability.</mark> Patents Act, 1970. Not an idea or business model (“app connecting students with tutors” doesn’t automatically qualify). Requires <b>disclosure</b>, protection is for a limited period.</td></tr>
+<tr><td><b>Trademark</b></td><td>“This is my brand”</td><td>Sign that distinguishes goods/services: names, logos, symbols, letters, shapes, taglines</td><td>Protects brand identity, <b>not</b> the underlying technology.</td></tr>
+<tr><td><b>Copyright</b></td><td>“I created this expression”</td><td>Original literary, artistic, musical works, films, photos, website content, software</td><td><mark>Expression, not the idea.</mark> “Two students fall in love” is free to all; your screenplay is protected.</td></tr>
+<tr><td><b>Trade secret</b></td><td>“I keep it secret”</td><td>Recipes, formulas, processes, algorithms, customer lists, pricing</td><td>Value comes from secrecy + <b>reasonable steps</b> to keep it secret. Opposite of a patent (no disclosure).</td></tr>
+<tr><td><b>GI</b></td><td>“Quality linked to this place”</td><td>Region-linked products: Darjeeling Tea, Banarasi sarees, Kanchipuram silk, Alphonso, Pochampally Ikat</td><td>Cannot be privately owned by one entrepreneur; authorized producers use it.</td></tr></table></div>
+<div class="key"><b>Don’t confuse:</b> Patent vs copyright (invention vs expression) · Trademark vs copyright (brand source vs creative work; a logo can raise both) · Patent vs trade secret (disclose vs conceal) · Trademark vs GI (one firm’s brand vs place-linked reputation). Registration isn’t the same as ownership in every category.</div>
+</section>
+
+<section id="s5">
+<h2>5. Founding team &amp; legal form</h2>
+<h3>Management team</h3>
+<p>Executes the plan, spots and adapts to change. Needs <b>diverse but complementary skills</b> (marketing, finance, operations, innovation, HR). Strong team: shared vision, trust, flexibility, commitment, communication. <b>Investors look for:</b> full-time commitment, clear leadership, prior collaboration/experience, defined decision authority.</p>
+<h3>Legal forms</h3>
+<div class="tw"><table><tr><th>Factor</th><th>Sole proprietorship</th><th>Partnership</th><th>Company (Pvt/Public Ltd)</th><th>LLC / LLP</th></tr>
+<tr><td>Owners</td><td>One</td><td>Two or more</td><td>One or more shareholders</td><td>Two or more members</td></tr>
+<tr><td>Formation</td><td>Easiest, cheapest</td><td>Partnership agreement</td><td>Complex; ROC registration</td><td>Moderate</td></tr>
+<tr><td>Liability</td><td>Unlimited, personal</td><td>Unlimited (joint &amp; several)</td><td>Limited to invested capital</td><td>Limited to contribution</td></tr>
+<tr><td>Continuity</td><td>Ends with owner</td><td>Ends on partner death/exit</td><td>Perpetual succession</td><td>Perpetual succession</td></tr>
+<tr><td>Capital raising</td><td>Personal funds, loans</td><td>Broader, still limited</td><td>Easiest, can issue shares</td><td>Moderate</td></tr>
+<tr><td>Tax</td><td>Personal income tax</td><td>Partners taxed individually</td><td>Corporate tax + dividend tax (<b>double taxation</b>)</td><td>Pass-through, taxed once</td></tr>
+<tr><td>Regulation / confidentiality</td><td>Minimal / high</td><td>Moderate / moderate</td><td>High / low (public disclosure)</td><td>Moderate / moderate</td></tr>
+<tr><td>Best for</td><td>Very small, low-risk</td><td>Professional/family firms</td><td>Growth-oriented ventures</td><td>SMEs wanting limited liability</td></tr></table></div>
+<p>Other forms: OPC, Section 8 company, co-operative society. Legal form determines ownership, liability, taxation, capital raising and continuity.</p>
+<h3>Organization design</h3>
+<p>Five elements: <b>Structure</b> (functional, divisional, matrix), <b>Roles</b>, <b>Planning &amp; measurement</b> (KPIs), <b>Rewards</b>, <b>Selection &amp; training</b>. Start-ups evolve: flat/informal → functional → departments. Job analysis (duties, skills, reporting) feeds recruitment, appraisal, training; clear roles avoid duplication and conflict.</p>
+<p><b>Board of directors</b> (statutory, fiduciary): approves budgets, sets strategy, evaluates the CEO, oversees risk/compliance, protects shareholders; inside vs outside directors; adds legitimacy with investors and lenders. <b>Board of advisors</b>: informal mentors, <mark>no fiduciary responsibility</mark>, paid by honoraria/equity/goodwill. External advisors: accountants, lawyers, bankers, consultants. <b>Network capital</b> (external relationships) is an intangible asset, vital in rural/resource-poor settings.</p>
+</section>
+
+<section id="s6">
+<h2>6. Financial plan <span class="tag">Your whiteboard</span></h2>
+<p>The professor’s board has four points: <b>① Budgets, ② Forecasting sales, ③ Pro forma statements, ④ Break-even point</b>.</p>
+<h3>① Budgets</h3>
+<ul><li><b>Operating budget</b>: costs for <mark>less than 1 year</mark>: sales, COGS, operating expenses (<b>fixed + variable</b>). Year 1 monthly, then later years.</li>
+<li><b>Capital budget</b>: spending on assets lasting <mark>more than 1 year</mark>: plant, machinery, land, buildings, vehicles.</li>
+<li>Sequence: sales budget → COGS &amp; variable costs → fixed costs → capital needs.</li></ul>
+<h3>② Forecasting sales</h3>
+<p>The starting point of every projection (revenue drives costs, cash, profit). The board shows a <b>per-unit | total</b> split.</p>
+<ul><li><b>Top-down</b>: total market size → your target share. <b>Bottom-up</b>: units per customer × number of customers.</li>
+<li>Methods: historical trends, market survey/expert judgment, industry benchmarks. Factors: market potential, price elasticity, promotion, competitor response, seasonality.</li>
+<li>Year 1 monthly; years 2-3 quarterly/annual; in units and money. Validate by pilot studies.</li></ul>
+<h3>③ Pro forma statements</h3>
+<div class="tw"><table><tr><th>Statement</th><th>Shows</th><th>Key point</th></tr>
+<tr><td>Income statement</td><td>Revenue &amp; costs → net profit</td><td>Expected profitability</td></tr>
+<tr><td>Cash flow</td><td>Cash inflow &amp; outflow</td><td><mark>Cash flow ≠ profit.</mark> A profitable firm can fail if receipts lag payments. Direct vs indirect method. Monthly in year 1.</td></tr>
+<tr><td>Balance sheet</td><td>Snapshot at a point in time</td><td><mark>Assets = Liabilities + Owner’s equity</mark> (board: Liab/Capital | Assets). Debt vs equity funding.</td></tr></table></div>
+<h3>④ Break-even point</h3>
+<div class="key"><code>BEP (units) = Fixed costs ÷ (Selling price per unit − Variable cost per unit)</code><br>Denominator = <b>contribution margin per unit</b>. BEP in rupees = BEP units × price.</div>
+<p><b>Worked example:</b> fixed costs ₹60,000; price ₹500; variable cost ₹300. Contribution = 200. BEP = 60,000 ÷ 200 = <b>300 units</b> (₹1,50,000 sales). At 400 units, margin of safety = (400 − 300) ÷ 400 = 25%. To earn ₹20,000 profit: (60,000 + 20,000) ÷ 200 = 400 units.</p>
+<p><b>Limits:</b> assumes constant price and costs, linear sales, single or homogeneous product. <b>Use:</b> minimum performance and margin of safety.</p>
+<h3>Sources &amp; applications of funds; software</h3>
+<p><b>Sources:</b> operations, new owner investment, long-term borrowing, asset sales. <b>Uses:</b> asset purchases, retiring debt, reducing equity, dividends. Tools: Excel/Sheets, Tally/QuickBooks/Zoho Books, PlanGuru/LivePlan. Benefit: speed, what-if analysis; caution: <mark>garbage in, garbage out</mark>. Emerging: AI forecasting, cloud dashboards.</p>
+</section>
+
+<section id="s7">
+<h2>7. The business plan</h2>
+<p>A written narrative, typically <b>25-35 pages</b>, <mark>dual-use</mark> (inside the firm and outside). Two audiences: <b>employees</b> (operate in sync) and <b>investors/external stakeholders</b> (is this a good use of funds?). Follow a conventional structure, avoid a canned boilerplate plan, show excitement, expect the plan to change as you write.</p>
+<p><b>Three types:</b> summary plan, full plan, operational plan.</p>
+<h3>The 8 sections</h3>
+<ol>
+<li><b>Executive summary</b>: ≤2 pages; <mark>arguably the most important section</mark>; investors read it first and ask for the full plan only if convinced.</li>
+<li><b>Company description</b>: history, mission, products, status, legal status/ownership, partners. Shows you can turn an idea into a business.</li>
+<li><b>Industry analysis</b>: size, growth, structure (concentrated/fragmented), participants, key success factors (6-10), trends, long-term prospects.</li>
+<li><b>Market analysis</b>: segmentation and target market, buyer behavior, competitor analysis.</li>
+<li><b>Marketing plan</b>: strategy, positioning, differentiation; then product, price, promotion, distribution.</li>
+<li><b>Management team &amp; structure</b>: team, board of directors, board of advisers. Investors go here right after the summary.</li>
+<li><b>Operations plan</b>: “backstage” (unseen) vs “front stage” (seen by customer) activities; location, facilities, equipment. Keep short.</li>
+<li><b>Product/service design &amp; development plan</b>: status, challenges and risks, IP.</li>
+<li><b>Financial projections</b> (come last, they translate everything into money): sources &amp; uses, assumptions sheet, pro forma income/balance/cash flow, ratio analysis.</li></ol>
+<p class="sub">The source numbers sections 1-8 but lists nine items; know the order above.</p>
+<p><b>Oral pitch:</b> follow the time limit, rehearse, uncluttered slides, anticipate investor questions. <b>12 slides:</b> Title · Problem · Solution · Opportunity &amp; target market · Technology · Competition · Marketing &amp; sales · Management team · Financial projections · Current status · Financing sought · Summary.</p>
+</section>
+
+<section id="s8">
+<h2>8. Technology Readiness Levels (TRL)</h2>
+<p>A <b>nine-level scale</b> (from NASA, 1995) assessing technology maturity based on <mark>demonstrated evidence, not how exciting it sounds</mark>. Founders use it to plan milestones, see technical risk, talk to investors/grant bodies.</p>
+<div class="tw"><table><tr><th>Stage</th><th>TRL</th><th>Question</th><th>Meaning</th></tr>
+<tr><td rowspan="3"><b>Research &amp; discovery</b></td><td>1</td><td rowspan="3">Does it work in principle?</td><td>Basic principles observed</td></tr>
+<tr><td>2</td><td>Concept / application formulated</td></tr>
+<tr><td>3</td><td><b>Proof of concept</b> (experimental)</td></tr>
+<tr><td rowspan="3"><b>Technology development</b></td><td>4</td><td rowspan="3">Can we build and demonstrate it?</td><td>Validated in laboratory</td></tr>
+<tr><td>5</td><td>Validated in relevant environment</td></tr>
+<tr><td>6</td><td><b>Working prototype</b> demonstrated in relevant environment</td></tr>
+<tr><td rowspan="3"><b>Deployment &amp; qualification</b></td><td>7</td><td rowspan="3">Does it work reliably in real use?</td><td>System prototype in operational environment</td></tr>
+<tr><td>8</td><td>System complete and qualified</td></tr>
+<tr><td>9</td><td><b>Proven</b> in real operation</td></tr></table></div>
+<div class="key"><b>Anchors:</b> TRL 3 = proof of concept · TRL 6 = working prototype · TRL 9 = proven operational use.<br><b>Technology readiness ≠ market readiness.</b> A TRL 9 product can still fail commercially. Market readiness asks: do customers have the problem, will they pay, is there product-market fit, can we reach them, is the model viable?</div>
+<p><b>AI example (driver-fatigue wearable):</b> TRL 1-3 research signals + initial model on sample data; 4-6 validate sensors/model in lab, build wearable, test in driving simulator; 7-9 near-final system in real settings, qualification, reliable deployment. An accurate AI model alone isn’t a complete product: integration, reliability, safety, privacy and user testing matter.</p>
+<p><b>Class challenge (smart water bottle):</b> researched tech, built sensor, linked to app, integrated system tested in lab, no real-condition user testing → about <b>TRL 4</b>. Next: test in relevant environment (TRL 5), then demonstrate a working prototype with real users (TRL 6). Not ready to launch.</p>
+</section>
+
+<section id="s9">
+<h2>9. Prototypes &amp; MVPs</h2>
+<p><b>Why:</b> they test your proof of concept, viability, effectiveness and demand; help find <b>product-market fit</b> and get user/stakeholder feedback. Key for tech ventures with heavy R&amp;D.</p>
+<ul><li><b>Prototype</b>: gives tangible form to the idea (sketch → digital → functional). Like the packaging of an empty box: shows what it looks like, may not work underneath. It is <b>not</b> necessarily finished, and not proof of market success.</li>
+<li><b>MVP (Minimum Viable Product)</b>: the bare-minimum version that still <mark>solves the customer’s problem</mark>. <b>Dropbox</b> used an explainer video to demonstrate a product that didn’t yet exist.</li>
+<li><b>Difference:</b> prototype = communicates design/form; MVP = real minimal offering used to learn from customers.</li></ul>
+<h3>Prototype formats (pick by what you need to learn)</h3>
+<p>Sketch/storyboard · paper prototype · physical mock-up · digital/clickable (Figma, Canva, Proto.io, Adobe XD) · role-play/service simulation · functional proof-of-concept. <b>Decision rule:</b> “Can users understand the sequence?” → paper may do. “Can the mechanism work?” → functional proof-of-concept.</p>
+<h3>Toolkit cycle</h3>
+<p><b>Frame → Choose → Build → Test → Improve.</b> Principles: start with the user; prototype to learn; keep it simple; <mark>observe behaviour</mark> (what users do beats what they say); iterate. Key assumption template: “We believe [user] has [problem] and will find [solution] useful because [reason].”</p>
+<p><b>Feature priority (MoSCoW-style):</b> Must-have (solves core problem) · Should-have (usability/reliability) · Could-have (later). <b>Testing roles:</b> tester, observer, facilitator/note-taker. Observe first action, comprehension, friction, task completion, reaction. Separate observation from interpretation. Decide Keep / Change / Investigate and log versions.</p>
+</section>
+
+<section id="s10">
+<h2>10. Common traps &amp; fast distinctions</h2>
+<div class="tw"><table><tr><th>Pair</th><th>Difference</th></tr>
+<tr><td>Idea vs opportunity</td><td>Opportunity has evidence of customer, demand and value</td></tr>
+<tr><td>Creativity vs innovation</td><td>Generate vs implement for value</td></tr>
+<tr><td>Entrepreneur vs business owner</td><td>Opportunity + uncertainty vs running a going concern</td></tr>
+<tr><td>BMC vs feasibility</td><td>Describes logic vs tests it</td></tr>
+<tr><td>User vs payer</td><td>Who gets value vs who funds it</td></tr>
+<tr><td>Profit vs cash flow</td><td>Accounting concept vs actual receipts/payments</td></tr>
+<tr><td>Operating vs capital budget</td><td>&lt;1 year costs vs &gt;1 year assets</td></tr>
+<tr><td>Top-down vs bottom-up forecast</td><td>Market share of total vs units × customers</td></tr>
+<tr><td>Board of directors vs advisors</td><td>Statutory, fiduciary vs informal, none</td></tr>
+<tr><td>Prototype vs MVP</td><td>Form to communicate vs minimum product that solves the problem</td></tr>
+<tr><td>TRL vs market readiness</td><td>Technology maturity vs customers/willingness to pay</td></tr>
+<tr><td>Strong vs weak ties</td><td>Strong reinforce what you know; weak spark new ideas</td></tr></table></div>
+</section>
+
+<section id="qa">
+<h2>Self-test <span class="sub">(tap to reveal)</span></h2>
+<details><summary>A student plans an app matching students with tutors and wants a patent. Advice?</summary>An app concept is an idea/business model, not automatically an invention. A patent needs novelty, inventive step and industrial applicability. Protect brand with a trademark, content/code with copyright, algorithms as trade secrets.</details>
+<details><summary>A firm’s logo is copied but its technology isn’t. Which right is relevant?</summary>Trademark (and possibly copyright for the artwork). Trademark protects brand identity, not the underlying invention.</details>
+<details><summary>Fixed costs ₹90,000, price ₹250, variable cost ₹150. Find BEP.</summary>90,000 ÷ (250 − 150) = 900 units, or ₹2,25,000 in sales.</details>
+<details><summary>A startup shows profit but can’t pay suppliers. Why?</summary>Cash flow ≠ profit. Customers pay late, so receipts lag disbursements; liquidity fails despite accounting profit.</details>
+<details><summary>An accurate AI sleep-tracker model runs only on a laptop with sample data. TRL?</summary>Around TRL 3 (proof of concept). Next: integrate sensors and validate in lab (4), test in relevant conditions (5), demo a working prototype (6).</details>
+<details><summary>Why can a TRL 9 product still fail?</summary>Technology readiness isn’t market readiness: customers may not have the problem, not pay, or the business model may not be viable.</details>
+<details><summary>Why do weak ties give more new business ideas?</summary>Acquaintances aren’t like-minded, so they expose you to new information; strong ties mostly reinforce existing ideas.</details>
+<details><summary>Can one entrepreneur trademark “Darjeeling Tea” as a private brand?</summary>No. It’s a GI tied to the region and its authorized producers, not a single owner.</details>
+<details><summary>Which legal form suits a growth venture seeking investors, and why?</summary>Private/Public Limited company: limited liability, perpetual succession, can issue shares. Cost: more regulation, public disclosure, double taxation.</details>
+<details><summary>Why is the executive summary so important?</summary>Investors read it first and request the full plan only if it convinces them.</details>
+<details><summary>Dropbox used a demo video before building. Which concept, and why?</summary>MVP-style validation: test demand for the value proposition cheaply, before full development.</details>
+<details><summary>A company changes target from casual users to enterprises. What else changes?</summary>Value proposition, channels, customer relationships and revenue streams; BMC blocks are interrelated.</details>
+<p class="sub">Good luck tomorrow! Do a final pass on sections 6 and 8, as the numericals and TRL application questions are the likeliest to be applied.</p>
+</section>
+</main></div>
+<script>
+(function(){var R=document.documentElement,L=[].slice.call(document.querySelectorAll('#toc a,#strip a')),S=[].slice.call(document.querySelectorAll('main section'));
+document.getElementById('tg').onclick=function(){var d=R.getAttribute('data-theme')==='dark'||(R.getAttribute('data-theme')!=='light'&&matchMedia('(prefers-color-scheme:dark)').matches);R.setAttribute('data-theme',d?'light':'dark')};
+function f(){var h=document.documentElement,p=h.scrollTop/Math.max(1,h.scrollHeight-h.clientHeight);document.getElementById('pg').style.width=(p*100)+'%';var c='';S.forEach(function(x){if(x.getBoundingClientRect().top<130)c=x.id});L.forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+c)});var o=document.querySelector('#strip a.on');if(o)o.scrollIntoView({inline:'center',block:'nearest'})}
+addEventListener('scroll',f,{passive:true});f()})();
+</script>
+</body>
+</html>
