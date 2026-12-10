@@ -73,7 +73,9 @@ $$\begin{aligned} \theta_{\text{new}} &= \theta_{\text{old}} - \alpha \cdot \fra
 
 ### Adaptive learning rate (circled "ADAM" in notes)
 
-$$\begin{aligned} a_{-1} &= 0.\ \text{At each step } t: \\ a_t &= a_{t-1} + g_t^2 \quad \text{(add square of gradient: keeps history)} \\ \theta_{t+1} &= \theta_t - \frac{\eta}{\sqrt{a_t} + \varepsilon}\cdot g_t \quad \varepsilon = 10^{-8} \text{ (avoids divide by zero)} \end{aligned}$$
+$$a_{-1} = 0, \qquad \text{at each step } t:$$
+
+$$\begin{aligned} a_t &= a_{t-1} + g_t^2 && \text{(add square of gradient: keeps history)} \\ \theta_{t+1} &= \theta_t - \frac{\eta}{\sqrt{a_t} + \varepsilon}\cdot g_t && \varepsilon = 10^{-8} \text{ (avoids divide by zero)} \end{aligned}$$
 
 - Idea: **divide the learning rate by the root of past squared gradients**, so the learning rate changes with the situation instead of staying constant, and converges faster.
 - ⚠ Strictly, the formula you wrote is AdaGrad. Adam also adds momentum. Write what your notes say; mention "adaptive learning rate" in the answer.
