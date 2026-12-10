@@ -14,8 +14,10 @@
 8. [The business plan](#7-the-business-plan)
 9. [Technology Readiness Levels (TRL)](#8-technology-readiness-levels-trl)
 10. [Prototypes & MVPs](#9-prototypes--mvps)
-11. [Common traps & fast distinctions](#10-common-traps--fast-distinctions)
-12. [Self-test](#self-test)
+11. [Product, technology & market life cycles; innovation diffusion](#10-product-technology--market-life-cycles-innovation-diffusion)
+12. [The PulseAI case: diagnosing a life-cycle stage & choosing strategy](#11-the-pulseai-case-diagnosing-a-life-cycle-stage--choosing-strategy)
+13. [Common traps & fast distinctions](#12-common-traps--fast-distinctions)
+14. [Self-test](#self-test)
 
 ## Exam map: what to study
 
@@ -30,14 +32,18 @@
 | 7 Business plan | Sanyka handout (the quiz was based on it) | Medium-high |
 | 8 TRL | Sanyka handout, 6 Dec (also says use for exam) | High |
 | 9 Prototype & MVP | Sanyka PPT + toolkit | Medium |
+| 10 Life cycles: PLC, TLC, MLC + innovation diffusion | Lecture 2 handouts (PLC, TLC, MLC) | High |
+| 11 PulseAI case: life-cycle diagnosis & strategy | Lecture 2 PULSE AI handout | High — case + numericals |
+
+*(Also in the pack: Assignment 2 — AI product concept note (1,000–1,500 words) + prototype, 5–6 slides, due 3 Nov 9 PM. Its question scaffolding — user vs. payer, UVP, alternatives, prototype steps — mirrors the lecture frameworks above.)*
 
 > **Format hint:** Prof. Sanyka said her questions are **application- and analysis-based, not memorization**. Expect "which IPR fits this?", "what TRL is this?", "who pays?", and a break-even calculation. Learn to apply, not just recite.
 
-*Not covered: the course outline lists product life cycle, pricing/distribution and AI business propositions (sessions 6, 9, 10), but no slides for them were in your files. Skim your own notes for those.*
+*Previously "not covered": product life cycle, pricing/distribution and AI business propositions (sessions 6, 9, 10). These are now in the pack — the Lecture 2 PLC/TLC/MLC and PULSE AI handouts — and are covered in sections 10 and 11 below.*
 
 ## 1. What makes someone an entrepreneur
 
-> **Definition:** someone who **recognizes or creates an opportunity** and **takes action to create value** under **uncertainty**. Four words: **Opportunity · Action · Value creation · Uncertainty**.
+> **Definition:** someone who **recognizes or creates an opportunity** and **takes action to create value** under **uncertainty**. Four words: **Opportunity · Action · Value creation · Uncertainty**. Value can be **economic, social, environmental or cultural**.
 
 ### Entrepreneur vs business owner
 
@@ -71,7 +77,7 @@ Problem → Solution → Value → Opportunity. **Seven diagnostic questions:** 
 
 ### Three ways to identify opportunities
 
-1. **Observe trends**: **Economic** (weak economy favors money-saving startups), **Social** (ageing, health & wellness, personalization, mobile use), **Technological** (created whole industries; H2OAudio waterproof iPhone housings), **Political/regulatory** (compliance startups; Project SURE, sustainable fashion). Trends must **interconnect** (smartphones = social + tech + economic).
+1. **Observe trends**: **Economic** (weak economy favors money-saving startups; watch personal income, interest rates, gas prices), **Social** (ageing, health & wellness, personalization, mobile use), **Technological** (created whole industries; H2OAudio waterproof iPhone housings), **Political/regulatory** (compliance startups; Project SURE, sustainable fashion). Trends must **interconnect** (smartphones = social + tech + economic). The textbook adds the **window of opportunity**: the time a window stays open before the market fills up.
 2. **Solve a problem**: often a problem you personally faced (e.g. SELCO, solar for the poor; Stanley cup).
 3. **Find gaps in the marketplace**: a group too small for mainstream firms (Daisy Rock guitars for women).
 
@@ -86,7 +92,7 @@ Problem → Solution → Value → Opportunity. **Seven diagnostic questions:** 
 
 - **Brainstorming**: many ideas fast, on a specific topic. Rules: **no criticism, freewheeling, move quickly, leap-frogging**.
 - **Focus group**: 5-10 people with a common relationship, led by a trained moderator.
-- **Library & internet research**: reference librarian, trade journals, industry reports (IBISWorld, Mintel, ProQuest, BizMiner); Google alerts.
+- **Library & internet research**: reference librarian, trade journals, industry reports (IBISWorld, Mintel, ProQuest, BizMiner, LexisNexis Academic); Google alerts.
 - **Other:** customer advisory boards; **day-in-the-life research** (employees spend a day with a customer); a focal point person or an **idea bank/vault**.
 
 ## 3. Feasibility analysis & Business Model Canvas
@@ -126,7 +132,7 @@ Problem → Solution → Value → Opportunity. **Seven diagnostic questions:** 
 
 ## 4. Intellectual property rights
 
-**IP** = intangible creations of the mind with economic value. **IPR** = legal rights that protect them. Core warning: **not every valuable asset is protected by the same IPR**. Ask: "What exactly are you protecting?"
+**IP** = intangible creations of the mind with economic value. **IPR** = legal rights that protect them. The chain: create something valuable → the law grants rights → protect / commercialize / capture value. Entrepreneurial assets come in four categories — **physical, financial, human, intellectual** — and the core warning is: **not every valuable asset is protected by the same IPR**. Match asset to mechanism: Invention → Patent · Brand → Trademark · Creative expression → Copyright · Confidential know-how → Trade Secret · Place-linked product → GI. Ask: "What exactly are you protecting?"
 
 | IPR | One-liner | Protects | Remember |
 |---|---|---|---|
@@ -155,6 +161,8 @@ Executes the plan, spots and adapts to change. Needs **diverse but complementary
 | Capital raising | Personal funds, loans | Broader, still limited | Easiest, can issue shares | Moderate |
 | Tax | Personal income tax | Partners taxed individually | Corporate tax + dividend tax (**double taxation**) | Pass-through, taxed once |
 | Regulation / confidentiality | Minimal / high | Moderate / moderate | High / low (public disclosure) | Moderate / moderate |
+| Control / decision-making | Owner decides everything | Shared among partners | Board + professional managers | Members, per agreement |
+| Ease of transfer of ownership | Hard (sale of business) | Moderate (consent needed) | Easy (shares transferable) | Moderate (agreement rules) |
 | Best for | Very small, low-risk | Professional/family firms | Growth-oriented ventures | SMEs wanting limited liability |
 
 Other forms: OPC, Section 8 company, co-operative society. Legal form determines ownership, liability, taxation, capital raising and continuity.
@@ -163,7 +171,9 @@ Other forms: OPC, Section 8 company, co-operative society. Legal form determines
 
 Five elements: **Structure** (functional, divisional, matrix), **Roles**, **Planning & measurement** (KPIs), **Rewards**, **Selection & training**. Start-ups evolve: flat/informal → functional → departments. Job analysis (duties, skills, reporting) feeds recruitment, appraisal, training; clear roles avoid duplication and conflict.
 
-**Board of directors** (statutory, fiduciary): approves budgets, sets strategy, evaluates the CEO, oversees risk/compliance, protects shareholders; inside vs outside directors; adds legitimacy with investors and lenders. **Board of advisors**: informal mentors, **no fiduciary responsibility**, paid by honoraria/equity/goodwill. External advisors: accountants, lawyers, bankers, consultants. **Network capital** (external relationships) is an intangible asset, vital in rural/resource-poor settings.
+**Board of directors** (statutory, fiduciary): approves budgets, sets strategy, evaluates the CEO, oversees risk/compliance, protects shareholders; inside vs outside directors; selected for expertise, credibility, independence and diversity; adds legitimacy with investors and lenders. **Board of advisors**: informal mentors, **no fiduciary responsibility**, paid by honoraria/equity/goodwill. External advisors: accountants, lawyers, bankers, consultants. **Network capital** (external relationships) is an intangible asset, vital in rural/resource-poor settings.
+
+**Culture** also matters: strong entrepreneurial cultures show open communication, risk tolerance, team orientation and innovation; team building works through meetings, cross-functional projects, shared rewards and recognition programs.
 
 ## 6. Financial plan *(your whiteboard)*
 
@@ -267,7 +277,68 @@ Sketch/storyboard · paper prototype · physical mock-up · digital/clickable (F
 
 **Feature priority (MoSCoW-style):** Must-have (solves core problem) · Should-have (usability/reliability) · Could-have (later). **Testing roles:** tester, observer, facilitator/note-taker. Observe first action, comprehension, friction, task completion, reaction. Separate observation from interpretation. Decide Keep / Change / Investigate and log versions.
 
-## 10. Common traps & fast distinctions
+## 10. Product, technology & market life cycles; innovation diffusion
+
+**Life Cycle Management (LCM)** = managing a product strategically across its entire lifespan, inception → decline, to keep it sustainable, efficient and profitable. Challenges: uncertainty, market dynamics, competitive pressures.
+
+### Product Life Cycle (PLC) — 5 stages + strategies
+
+| Stage | What happens | Strategies | Example |
+|---|---|---|---|
+| **Introduction** | High dev costs, low sales, heavy marketing spend, low awareness, high risk | Heavy marketing, target early adopters, **penetration or premium pricing** | EVs early 2010s (Tesla Roadster) |
+| **Growth** | Sales rise rapidly, competitors enter, profitability climbs | Product improvement/differentiation, market expansion, competitive pricing | Smartwatches (Apple Watch 2015–18) |
+| **Maturity** | Peak profitability, intense competition, price wars, brand loyalty matters | Variations/upgrades, loyalty programs, cost-cutting | Smartphones (iPhone, Samsung Galaxy) |
+| **Saturation** | Growth stagnates, market full, margins decline, innovation crucial | Segmentation, diversification/add-ons, partnerships | Streaming (Netflix, Spotify) |
+| **Decline** | Falling sales/share, shifting consumer interest, technological replacement | Discontinue/reinvent, cost-cutting/consolidation, asset sales/mergers | DVD players (replaced by streaming) |
+
+(Handout 2 uses the 4-stage conventional curve — Introduction → Growth → Maturity → Decline — and stresses: **PLC is a diagnostic framework, not a fixed law**; assess sales, revenue, margins, retention and competition together.)
+
+### Technology Life Cycle (TLC) — 4 stages
+
+**Innovation/Emergence → Adoption & Commercialization/Growth → Saturation & Standardization/Maturity → Obsolescence & Replacement/Decline.**
+
+| | PLC | TLC |
+|---|---|---|
+| Focus | An individual product | The overall technology innovation |
+| Duration | Shorter | Usually longer |
+| Key driver | Market demand & competition | Scientific advancement & R&D |
+| Key indicators | Sales, revenue, margins, share | Performance, cost, reliability, technical limits, adoption |
+| Strategic decision | Launch / grow / defend / reposition / discontinue | Improve / adopt / replace / invest |
+| Example | iPhone 15 | Mobile communication technology |
+
+### Market Life Cycle (MLC) — 5 stages
+
+**Emergence → Growth → Shakeout → Maturity → Decline.** Compare: focus, stages, drivers and duration differ across PLC/TLC/MLC (iPhone series vs. mobile communication tech vs. e-commerce industry).
+
+### Innovation Diffusion Theory
+
+**Everett M. Rogers, 1962** (*Diffusion of Innovations*): how new ideas/technologies spread through a social system. Key elements: **communication channels, social system, time**; adoption speed depends on innovation characteristics, channels, time and the social structure of adopters. Know the **Innovation-Diffusion Curve** (adopter categories curve) as a diagram.
+
+*Key takeaway: different stages demand different marketing and pricing strategies, and innovation extends a life cycle.*
+
+## 11. The PulseAI case: diagnosing a life-cycle stage & choosing strategy
+
+A fictional AI wearable wristband company (founder Aditi Rao) — the course's worked case, and the only numerical case data in the pack. **Use the exhibits as evidence; don't assume facts the case doesn't give.**
+
+**The numbers (2023 → 2025, with H1 2026):** units 6,800 → 7,100 (**+4.41%**: (7,100 − 6,800) ÷ 6,800 × 100); revenue ₹204.0 lakh → ₹198.1 lakh (**−2.89%**); gross margin 38% → 29%; CAC ₹650 → ₹1,050; retention 62% → 48%; comparable brands 3 → 8; annual revenue flat at ~₹419.9 lakh despite units 12,000 → 14,000; ASP ₹3,499 (2024) → ₹2,999 (2025) → ₹2,790 (H1 2026); 3 institutional pilot discussions, no signed contracts.
+
+**Diagnosis:** revenue falling while units rise = **monetization/pricing warning** (more units ≠ stronger economics). Slower growth ≠ decline — **triangulate** multiple signals. Verdict: **late growth / maturity with early decline signals**, not proven decline. Product-component view: wearable sensors (mature), AI personalization (evolving), PulseAI wristband (commercially mature), institutional dashboard (evolving/unvalidated). A product can mature while its enabling technology keeps improving — technology novelty alone ≠ value proposition; test customer value and willingness to pay first.
+
+**Three strategic paths** (name: target customer, value proposition, develop/reuse/defer, and three KPIs each):
+
+| Path | Strategy | KPIs |
+|---|---|---|
+| **A — Defend** | Cost reduction, profitable segments, retention | Gross margin, CAC payback, retention |
+| **B — Innovate** | Personalization & integrations | Feature adoption, retention lift, incremental contribution margin |
+| **C — Pivot** | Institutional analytics dashboard (universities/corporate wellness) | Paid pilots, pilot-to-paid conversion, activation/engagement |
+
+(Option C was the instructor's defensible answer — kept as a hypothesis, needing behavioural/commercial evidence, not just interest.)
+
+**Riskiest-assumption testing:** run a low-cost test — interviews, a clickable mock-up/sample report, a paid-pilot offer with scope/price/success criteria/timeline — and set a **pre-agreed go/no-go rule**.
+
+**Two-minute pitch structure:** Diagnosis → Strongest evidence → Strategy → Execution → Validation.
+
+## 12. Common traps & fast distinctions
 
 | Pair | Difference |
 |---|---|
@@ -283,6 +354,9 @@ Sketch/storyboard · paper prototype · physical mock-up · digital/clickable (F
 | Prototype vs MVP | Form to communicate vs minimum product that solves the problem |
 | TRL vs market readiness | Technology maturity vs customers/willingness to pay |
 | Strong vs weak ties | Strong reinforce what you know; weak spark new ideas |
+| PLC vs TLC | One product's market life vs the underlying technology's life |
+| Revenue vs units | Units can grow while revenue falls — a pricing/monetization warning |
+| Technology novelty vs value proposition | New tech ≠ customer value; test willingness to pay first |
 
 ## Self-test
 
@@ -310,5 +384,13 @@ Sketch/storyboard · paper prototype · physical mock-up · digital/clickable (F
     MVP-style validation: test demand for the value proposition cheaply, before full development.
 12. **A company changes target from casual users to enterprises. What else changes?**
     Value proposition, channels, customer relationships and revenue streams; BMC blocks are interrelated.
+13. **Units rose from 6,800 to 7,100 but revenue fell from ₹204.0 lakh to ₹198.1 lakh. What does this signal?**
+    Units +4.41%, revenue −2.89% — revenue falling while units rise is a monetization/pricing warning (ASP is dropping). Don't read slower growth as decline by itself; triangulate sales, revenue, margins, retention and competition.
+14. **A product's sales are stagnating but the underlying technology keeps improving. Which life cycle are you in, and why does it matter?**
+    The product (PLC) may be in maturity/saturation while the TLC continues — a product can mature while its enabling technology improves. Technology novelty alone isn't a value proposition; test customer value and willingness to pay before investing.
+15. **Name Rogers' Innovation Diffusion Theory and its key elements.**
+    Everett M. Rogers, 1962, *Diffusion of Innovations*: how new ideas/technologies spread through a social system; key elements are communication channels, social system and time.
+16. **In the PulseAI case, why was the pivot (Option C) only a hypothesis?**
+    A pivot needs behavioural and commercial evidence — signed pilots, conversion data — not just interest from 3 institutional discussions. Strategy = diagnosis + choice + measurable execution + disciplined learning (pre-agreed go/no-go rule).
 
-*Good luck tomorrow! Do a final pass on sections 6 and 8, as the numericals and TRL application questions are the likeliest to be applied.*
+*Good luck tomorrow! Do a final pass on sections 6, 8, 10 and 11 — the numericals (break-even and the PulseAI case) and the TRL/life-cycle application questions are the likeliest to be applied.*
