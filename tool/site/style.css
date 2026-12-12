@@ -785,3 +785,16 @@ html[data-mode=dark] .tpop{box-shadow:0 1px 0 rgba(255,255,255,.04) inset,0 16px
 /* give tableaux air so prose doesn't blur into them */
 .note table{margin:1.1em auto .2em}
 .note table:first-child{margin-top:0}
+
+/* ---- PATCH-guide-readability: student reading fixes for long study guides ---- */
+/* 1. stop mid-word breaks in table cells ("respons e", "ValueE rror", "Mark s"):
+      .note sets overflow-wrap:anywhere for long data tokens; cells inherit it, letting
+      the layout shrink columns below word width. break-word keeps words whole. */
+.note td,.note th,.front td,.front th,.qx td,.qx th,.ans td,.ans th{overflow-wrap:break-word;word-break:normal;hyphens:auto}
+@media(max-width:759px){
+  /* 2. phones: smaller table text + tighter padding so most tables fit the screen */
+  .note table{font-size:.85em}
+  .note td,.note th{padding:5px 7px}
+  /* 3. phones: slightly smaller code so fewer blocks need side-scrolling */
+  pre{font-size:.8em;padding:10px 12px}
+}
