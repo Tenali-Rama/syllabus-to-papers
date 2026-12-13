@@ -305,9 +305,8 @@ body{background:#010409;font-size:17px}
 .sf .ct{color:#6e7681;font-size:.85rem}
 .hint{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);background:rgba(48,54,61,.92);color:#e6edf3;font-size:.82rem;padding:7px 16px;border-radius:99px;pointer-events:none;transition:opacity .7s;white-space:nowrap}
 
-/* arrows only on big mouse-driven screens */
-.nv{display:none}
-@media(min-width:1300px) and (pointer:fine){.nv{display:block}}
+/* arrows only in the footer; the outer pair is never shown */
+.nv{display:none!important}
 
 /* table of contents slide: a plain, readable list */
 nav.toc{columns:2;column-gap:44px;margin:0;padding:0;background:none;border:0}
@@ -397,7 +396,8 @@ html[data-mode="light"] #menuBtn{background:#f6f8fa;color:#1f2328;border-color:#
 html[data-mode="light"] .top{background:#ffffff;color:#1f2328;border-color:#d0d7de;box-shadow:0 4px 14px rgba(31,35,40,.15)}
 
 /* ---- theme toggle (top-right corner of the sidebar, beside "Start here") ---- */
-#themeBtn{position:fixed;top:calc(var(--hdr) + 8px);left:calc(var(--side) - 44px);z-index:36;width:34px;height:34px;
+#side{scrollbar-width:none}#side::-webkit-scrollbar{display:none}
+#themeBtn{position:fixed;top:calc(var(--hdr) + 7px);left:calc(var(--side) - 50px);z-index:36;width:34px;height:34px;
   border-radius:50%;border:1px solid #30363d;background:#161b22;color:#e6edf3;font-size:1.05rem;line-height:1;
   cursor:pointer;padding:0;display:flex;align-items:center;justify-content:center}
 #themeBtn:hover{border-color:#58a6ff;color:#58a6ff}
