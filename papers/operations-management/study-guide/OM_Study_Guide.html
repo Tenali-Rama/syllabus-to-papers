@@ -2807,12 +2807,13 @@ At EOQ, annual ordering cost = annual holding cost.</div>
   slides.forEach(function(s,i){
     var d=document.createElement('div');d.className='sl'+(s.cover?' cover':'');
     s.els.forEach(function(e){d.appendChild(e);if(e.id)idMap[e.id]=i;[].forEach.call(e.querySelectorAll('[id]'),function(x){idMap[x.id]=i})});
-    sls.appendChild(d);s.node=d;d.addEventListener('scroll',function(){updateProg()},{passive:true});
+    sls.appendChild(d);s.node=d;
   });
 
   /* 4. navigation */
-  var KEY='om-story-v2',st={pos:0,cov:0};
-  try{var r=JSON.parse(localStorage.getItem(KEY)||'null');if(r){st.pos=Math.min(r.pos|0,N-1);st.cov=Math.min(+r.cov||0,N)}}catch(e){}
+  var KEY='om-story-v2',st={pos:0};
+  var saved=false;
+  try{var r=JSON.parse(localStorage.getItem(KEY)||'null');if(r){st.pos=Math.min(r.pos|0,N-1);saved=true}}catch(e){}
   var pos=-1;
   function go(i,dir){
     i=Math.max(0,Math.min(N-1,i));if(i===pos)return;var hh=document.querySelector('.hint');if(hh&&pos>=0)hh.remove();
@@ -2821,7 +2822,7 @@ At EOQ, annual ordering cost = annual holding cost.</div>
     var n=slides[i].node;n.scrollTop=0;n.classList.remove('fr','fl');void n.offsetWidth;
     n.classList.add('on',d>0?'fr':'fl');
     pos=i;
-    render();updateProg(true);setTimeout(updateProg,900);
+    render();updateProg(true);
   }
   function render(){
     var sl=slides[pos],s=secs[sl.sec],idx=pos-s.first;
@@ -2839,19 +2840,16 @@ At EOQ, annual ordering cost = annual holding cost.</div>
     var it=itemEls[sl.sec],a=it.getBoundingClientRect(),b=side.getBoundingClientRect();
     if(a.top<b.top+30||a.bottom>b.bottom-30)side.scrollTop+=a.top-b.top-b.height/3;
   }
-  /* progress = how far through the guide you have actually read (slides passed + scroll depth in the current one) */
+  /* progress = how far through the guide you are (slide position / total), as in the repo's story mode */
   var lastP=-1;
   function updateProg(force){
     if(pos<0)return;
-    var n=slides[pos].node,m=n.scrollHeight-n.clientHeight;
-    var f=m>8?Math.min(1,n.scrollTop/m):1;
-    var c=pos+f;if(c>st.cov)st.cov=c;
-    var p=Math.round(Math.min(1,st.cov/N)*100);
+    var p=Math.round((pos+1)/N*100);
     if(p!==lastP||force){
       lastP=p;
       document.getElementById('pfill').style.width=p+'%';
       document.getElementById('ppct').textContent=p+'%';
-      try{localStorage.setItem(KEY,JSON.stringify({pos:pos,cov:st.cov}))}catch(e){}
+      try{localStorage.setItem(KEY,JSON.stringify({pos:pos}))}catch(e){}
     }
   }
   window.addEventListener('resize',function(){updateProg()});
@@ -2887,7 +2885,7 @@ At EOQ, annual ordering cost = annual holding cost.</div>
     var t=document.getElementById(id);if(t&&t.tagName!=='H2')t.scrollIntoView();
   });
 
-  var first=st.pos===0&&st.cov===0,start=st.pos;
+  var first=!saved,start=st.pos;
   if(location.hash&&location.hash.slice(1) in idMap)start=idMap[location.hash.slice(1)];
   go(start,1);
   if(first){var hn=document.createElement('div');hn.className='hint';hn.textContent='Tap the right edge for next · left edge for back · or swipe';sls.appendChild(hn);
