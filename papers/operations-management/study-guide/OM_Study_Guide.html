@@ -2794,6 +2794,14 @@ At EOQ, annual ordering cost = annual holding cost.</div>
     else if(tm===null&&matchMedia('(prefers-color-scheme: light)').matches)document.documentElement.dataset.mode='light';
   }catch(e){}
   themeIcon();document.body.appendChild(themeBtn);
+  /* align the toggle with the first sidebar row ("Start here"), measured not guessed */
+  function placeThemeBtn(){
+    if(window.innerWidth<900||!itemEls.length){themeBtn.style.top='';themeBtn.style.left='';return}
+    var r=itemEls[0].getBoundingClientRect();if(r.height<4)return;
+    themeBtn.style.top=Math.round(r.top+r.height/2-17)+'px';
+    themeBtn.style.left=Math.round(r.right-44)+'px';
+  }
+  placeThemeBtn();window.addEventListener('resize',placeThemeBtn);window.addEventListener('load',placeThemeBtn);
 
   var sls=document.getElementById('sls'),idMap={};
   slides.forEach(function(s,i){
