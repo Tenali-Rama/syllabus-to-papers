@@ -4,6 +4,7 @@
 
 | | Study | Easy | Medium | Hard |
 |---|---|---|---|---|
+| **Operations Management** | [📖 study guide](papers/operations-management/study-guide/OM_Study_Guide.html) | — | — | — |
 | **DSAI-309 Innovation & Entrepreneurship** | [📖 study guide](papers/innovation-and-entrepreneurship/study-guide/README.md) | — | — | — |
 | **Operations Research** | [📖 study guide](papers/operations-research/study-guide/README.md) | — | — | — |
 | **Data Science** | [📖 study guide](papers/data-science/study-guide/README.md) | — | — | — |
