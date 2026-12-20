@@ -8,6 +8,8 @@ duration_hours: not specified in the source
 modules_covered: 10
 question_types: [short-answer, numerical, coding]
 source: 'Practice set built on the Invariant move (cue: "operation", "can you make X", "possible?") from the ICPC Amritapuri 2027 study guide, section 2 (Ad-hoc & constructive math)'
+paper_label: Practice Set
+paper_label_short: practice set
 ---
 # The Invariant Method — Practice Set
 **Practice set · 10 questions · full worked answers included**

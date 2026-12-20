@@ -207,9 +207,13 @@ def main():
         slug = os.path.basename(os.path.dirname(os.path.dirname(gpath)))
         raw_guides.setdefault(slug, gpath)
     samples = {}
+    sample_labels = {}       # slug -> (h1 label, short label); overridable per course via sample.md frontmatter
     for spath in sorted(glob.glob(os.path.join(ROOT, "papers", "*", "sample-paper", "*.md"))):
         slug = os.path.basename(os.path.dirname(os.path.dirname(spath)))
         samples.setdefault(slug, spath)
+        fm = split_frontmatter(open(spath, encoding="utf-8").read())[0]
+        if fm.get("paper_label"):
+            sample_labels[slug] = (str(fm["paper_label"]), str(fm.get("paper_label_short", fm["paper_label"])))
 
     files = {"study": "starter.md", "easy": "easy.md", "medium": "medium.md", "hard": "hard.md"}
     for m in runs:
@@ -368,7 +372,8 @@ def main():
         h = inline_svgs(h, slug)
         h = callouts(h)
         h = unwrap_figs(h)
-        nx = '<a class="nx" href="sample.html"><span>Next: the professor\u2019s sample paper</span><span>\u203a</span></a>' if slug in samples else ""
+        s_lab = sample_labels.get(slug, ("professor\u2019s sample paper", "professor\u2019s sample"))
+        nx = f'<a class="nx" href="sample.html"><span>Next: the {s_lab[0]}</span><span>\u203a</span></a>' if slug in samples else ""
         main_html = f'<article class="note"><h1>Study guide</h1>{h}{nx}</article>{TM_SHEET}'
         rail = ('<section><h3>In this guide</h3><div class="toc">'
                 + "".join(f'<a href="#h{i}" data-h="{i}">{t}</a>' for i, t in enumerate(toc)) + "</div></section>")
@@ -389,6 +394,7 @@ def main():
     sample_stats = {}
     for slug, spath in sorted(samples.items()):
         title = pretty(slug)
+        h1_lab, s_lab = sample_labels.get(slug, ("Professor\u2019s Sample Paper", "professor\u2019s sample"))
         _, body = split_frontmatter(open(spath, encoding="utf-8").read())
         head_md, key_md = practice.split_key(body)
         meta, table, questions = practice.front_matter(head_md)
@@ -406,7 +412,7 @@ def main():
                         lambda m: f'<figure class="fig"><img src="{m.group(1)}" alt="{html.escape(m.group(2))}">'
                                   f'<figcaption>{html.escape(m.group(2))}</figcaption></figure>',
                         md_to_html(front + "\n\n" + q_md, hlb=False))
-        main_html = (f'<h1>Professor\u2019s Sample Paper</h1>' + q_html +
+        main_html = (f'<h1>{h1_lab}</h1>' + q_html +
                      '<button type="button" class="rs" data-r="1" hidden>Reset this paper</button>'
                      f'<button type="button" class="fab" data-g="1" aria-label="Question list, 0 of {st["n"]} answered">{ring}<span>0/{st["n"]}</span></button>'
                      f'<div class="sheet qsheet" hidden><div class="scrim" data-g="0"></div><div class="panel"><h3>{counted}</h3>{bar}<div class="gr">{cells}</div></div></div>'
@@ -414,19 +420,19 @@ def main():
         rail = f'<section><h3>{counted}</h3>{bar}<div class="gr">{cells}</div></section>'
         body_html, n_math = render_math(main_html, f"{slug}/sample")
         total_math += n_math
-        doc = page(f"{title}, Professor\u2019s Sample", "../", body_html, rail, math=True,
-                   main_attrs=f' data-kind="paper" data-course="{html.escape(title, quote=True)}" data-paper="Professor\u2019s sample"',
+        doc = page(f"{title}, {h1_lab}", "../", body_html, rail, math=True,
+                   main_attrs=f' data-kind="paper" data-course="{html.escape(title, quote=True)}" data-paper="{html.escape(h1_lab, quote=True)}"',
                    extra_hd=TM_HD,
-                   crumbs=[(BRAND, "../index.html"), (title, "index.html"), ("Professor\u2019s sample", None)],
+                   crumbs=[(BRAND, "../index.html"), (title, "index.html"), (s_lab.capitalize(), None)],
                    source=f'papers/{slug}/sample-paper/{os.path.basename(spath)}')
         os.makedirs(os.path.join(OUT, slug), exist_ok=True)
         for f in glob.glob(os.path.join(ROOT, "papers", slug, "sample-paper", "*.png")):
             shutil.copy(f, os.path.join(OUT, slug))
         with open(os.path.join(OUT, slug, "sample.html"), "w", encoding="utf-8") as f:
             f.write(doc)
-        search_papers.append({"c": title, "t": "Professor\u2019s sample", "r": "professor\u2019s sample", "u": f"{slug}/sample.html",
+        search_papers.append({"c": title, "t": s_lab.capitalize(), "r": s_lab, "u": f"{slug}/sample.html",
                               "src": f'papers/{slug}/sample-paper/{os.path.basename(spath)}',
-                              "s": (title + " professor sample sample paper").lower()})
+                              "s": (title + " " + s_lab + " sample paper").lower()})
 
     # ---- course pages + course list ----
     by_slug = {}
@@ -465,7 +471,8 @@ def main():
         guide_block = (f'<div class="lab">Guide</div><div class="rows">'
                        f'<a class="row" href="guide.html"><span><b>Study guide</b></span><span class="r">Interactive</span></a>'
                        f'</div>') if slug in guides or slug in raw_guides else ""
-        sample_row = (f'<a class="row" href="sample.html"><span><b>Professor\u2019s sample</b></span>'
+        _sh = sample_labels.get(slug, ("", "professor\u2019s sample"))[1]
+        sample_row = (f'<a class="row" href="sample.html"><span><b>{_sh.capitalize()}</b></span>'
                       f'<span class="r">{sample_stats[slug]} questions \u00b7 with answers</span></a>') if slug in sample_stats else ""
         if latest:
             papers_block = f'<div class="rows">{sample_row}{rows_of(latest)}</div>'
@@ -482,7 +489,7 @@ def main():
 
         n_q = sum(latest["pages"][k]["nq"] for k in latest["pages"] if k != "study") if latest else 0
         if not latest:
-            right = "Study guide \u00b7 Prof sample" if slug in sample_stats else "Study guide"
+            right = f"Study guide \u00b7 {_sh.capitalize()}" if slug in sample_stats else "Study guide"
         else:
             right = f'{n_q + sample_stats.get(slug, 0)} question{"s" if (n_q + sample_stats.get(slug, 0)) != 1 else ""}'
         home_rows.append(f'<a class="row" data-c="{slug}" data-n="{html.escape(title, quote=True)}" data-s="{html.escape((title + " " + " ".join(tags)).lower(), quote=True)}" href="{slug}/index.html">'

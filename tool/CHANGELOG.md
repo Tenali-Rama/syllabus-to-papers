@@ -12,6 +12,9 @@ on 2026-11-28, each a separate commit with its own verification notes.
 ## 2026-12-20 — syntax highlighting for code blocks
 - Pandoc was already emitting skylighting `sourceCode` token spans (kw/st/co/…), but no stylesheet styled them, so every code block rendered in plain text colour. `tool/site/style.css` now styles all token classes with a GitHub-ish palette, light and dark (`html[data-mode=dark]` overrides), scoped to `.sourceCode` so inline `code` and non-highlighted `<pre>` blocks are untouched. Applies repo-wide (paper pages, study guides, sample papers); new guides get highlighting for free from fenced blocks with a language tag.
 
+## 2026-12-20 — per-course sample-paper label
+- Sample papers are titled "Professor's Sample Paper" site-wide; that name doesn't fit every sample (e.g. contest practice sets). A sample.md can now override it with frontmatter: `paper_label:` (page h1, title, question sheet) and `paper_label_short:` (breadcrumbs, search index, course cards, home rows, and the study guide's "Next" link). Default remains the professor wording, so existing courses are unchanged. First user: the ICPC practice set ("Practice Set" / "practice set").
+
 ## 2026-11-28 — UX overhaul (site v1 redesign)
 
 ### Added
