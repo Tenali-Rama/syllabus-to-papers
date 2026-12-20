@@ -9,6 +9,9 @@ on 2026-11-28, each a separate commit with its own verification notes.
 
 ---
 
+## 2026-12-20 — syntax highlighting for code blocks
+- Pandoc was already emitting skylighting `sourceCode` token spans (kw/st/co/…), but no stylesheet styled them, so every code block rendered in plain text colour. `tool/site/style.css` now styles all token classes with a GitHub-ish palette, light and dark (`html[data-mode=dark]` overrides), scoped to `.sourceCode` so inline `code` and non-highlighted `<pre>` blocks are untouched. Applies repo-wide (paper pages, study guides, sample papers); new guides get highlighting for free from fenced blocks with a language tag.
+
 ## 2026-11-28 — UX overhaul (site v1 redesign)
 
 ### Added

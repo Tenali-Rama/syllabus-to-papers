@@ -798,3 +798,25 @@ html[data-mode=dark] .tpop{box-shadow:0 1px 0 rgba(255,255,255,.04) inset,0 16px
   /* 3. phones: slightly smaller code so fewer blocks need side-scrolling */
   pre{font-size:.8em;padding:10px 12px}
 }
+
+/* ---- syntax highlighting: pandoc/skylighting token spans (sourceCode) ---- */
+/* md_to_html emits <div class="sourceCode"><pre class="sourceCode python">… with
+   token spans (kw, st, co, …). Colours follow the site's light/dark themes via
+   html[data-mode=dark] overrides; GitHub-ish palette in both modes. */
+.sourceCode{margin:.7em 0}
+.sourceCode pre{margin:0;line-height:1.55;tab-size:4}
+.sourceCode span.kw,.sourceCode span.cf{color:#cf222e;font-weight:600}
+.sourceCode span.fu,.sourceCode span.im{color:#8250df}
+.sourceCode span.dt,.sourceCode span.ot,.sourceCode span.pp{color:#953800}
+.sourceCode span.dv,.sourceCode span.bn,.sourceCode span.fl,.sourceCode span.cn,.sourceCode span.bu{color:#0550ae}
+.sourceCode span.ch,.sourceCode span.st,.sourceCode span.sc,.sourceCode span.vs,.sourceCode span.ss{color:#116329}
+.sourceCode span.co,.sourceCode span.do,.sourceCode span.cv{color:#6e7781;font-style:italic}
+.sourceCode span.er{color:#cf222e;text-decoration:underline}
+.sourceCode span.al{color:#cf222e;font-weight:600}
+.sourceCode span.re{font-weight:600}
+html[data-mode=dark] .sourceCode span.kw,html[data-mode=dark] .sourceCode span.cf,html[data-mode=dark] .sourceCode span.al,html[data-mode=dark] .sourceCode span.er{color:#ff7b72}
+html[data-mode=dark] .sourceCode span.fu,html[data-mode=dark] .sourceCode span.im{color:#d2a8ff}
+html[data-mode=dark] .sourceCode span.dt,html[data-mode=dark] .sourceCode span.ot,html[data-mode=dark] .sourceCode span.pp{color:#ffa657}
+html[data-mode=dark] .sourceCode span.dv,html[data-mode=dark] .sourceCode span.bn,html[data-mode=dark] .sourceCode span.fl,html[data-mode=dark] .sourceCode span.cn,html[data-mode=dark] .sourceCode span.bu{color:#79c0ff}
+html[data-mode=dark] .sourceCode span.ch,html[data-mode=dark] .sourceCode span.st,html[data-mode=dark] .sourceCode span.sc,html[data-mode=dark] .sourceCode span.vs,html[data-mode=dark] .sourceCode span.ss{color:#a5d6ff}
+html[data-mode=dark] .sourceCode span.co,html[data-mode=dark] .sourceCode span.do,html[data-mode=dark] .sourceCode span.cv{color:#8b949e;font-style:italic}
